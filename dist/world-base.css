@@ -1,0 +1,169 @@
+.fw-stage {
+  width: min(100%, 800px);
+  min-height: 100dvh;
+  margin: auto;
+  padding: 0 0 calc(4.5rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+}
+.fw-head {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  min-height: 51px;
+}
+.fw-head h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 925;
+  font-style: italic;
+  line-height: 1.1;
+  font-size: clamp(1.07rem, 4.65vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+.fw-icon {
+  flex: none;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+.fw-body {
+  padding: 0.8rem 0.75rem 1.1rem;
+}
+.fw-body > * + * {
+  margin-top: 0.55rem;
+}
+.fw-body select,
+.fw-body input:not([type="checkbox"]) {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 0.6rem 0.66rem;
+}
+.fw-body button {
+  min-height: 38px;
+  touch-action: manipulation;
+}
+.fw-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  margin: clamp(3.3rem, 12vh, 7rem) auto 2rem;
+  color: var(--muted);
+  max-width: 35rem;
+  padding: 0 0.9rem;
+}
+.fw-empty-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 3.9rem;
+  height: 3.9rem;
+  background: var(--panel);
+  font-size: 1.8rem;
+}
+.fw-empty p {
+  margin: 1.05rem 0 0;
+  line-height: 1.45;
+}
+.fw-empty p.fw-empty-detail {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+}
+
+/* Consistent tournament pages: no tinted cards or bright green blanket selection. */
+.fw-stage {
+  background: var(--bg);
+  color: var(--text);
+}
+.fw-head {
+  min-height: 51px;
+  padding: 7px 15px;
+  gap: 9px;
+}
+.fw-head h1 {
+  font-style: italic;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.04rem, 4.65vw, 1.4rem);
+}
+.fw-stage .fc-panel {
+  padding: 0;
+}
+.fw-stage :is(.fc-tabs, .fws-tabs, .fwo-tabs, .fwa-tabs) {
+  background: #1c1c1e;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
+}
+.fw-stage :is(.fc-tabs, .fws-tabs, .fwo-tabs, .fwa-tabs) button {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  position: relative;
+  min-height: 35px;
+  font-weight: 550;
+}
+.fw-stage
+  :is(.fc-tabs, .fws-tabs, .fwo-tabs, .fwa-tabs)
+  button[aria-pressed="true"] {
+  background: #39383d;
+  color: var(--text);
+  border: 0;
+}
+.fw-stage
+  :is(.fc-tabs, .fws-tabs, .fwo-tabs, .fwa-tabs)
+  button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 39%;
+  right: 39%;
+  height: 2px;
+  bottom: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.fw-stage .fws {
+  color: var(--text);
+}
+.fw-stage .fws :is(select, input) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+  border-radius: 8px;
+}
+.fw-stage .fws li {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+}
+.fw-stage .fws li:nth-child(even) {
+  background: #1b1b1e;
+}
+.fw-stage .fws :is(small, p) {
+  color: var(--muted);
+}
+.fw-stage .fws :is(th, td) {
+  border-color: var(--line);
+}
+.fw-stage .fc-big {
+  background: none;
+  border: 0;
+  text-align: center;
+  min-height: 15rem;
+}
+.fw-stage .fc-big > span {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+}

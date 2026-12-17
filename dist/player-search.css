@@ -1,0 +1,77 @@
+.fps {
+  max-width: 58rem;
+  margin: auto;
+  padding: 0.8rem 0.7rem 6rem;
+  color: #eaf5f0;
+}
+.fps h1 {
+  font-size: 1.2rem;
+}
+.fps p {
+  color: #c2d5ca;
+  font-size: 0.8rem;
+}
+.fps-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+.fps form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.48rem;
+  background: #172b25;
+  border: 1px solid #405953;
+  padding: 0.55rem;
+  border-radius: 0.55rem;
+}
+.fps form[hidden] {
+  display: none;
+}
+.fps label {
+  font-size: 0.78rem;
+  min-width: 0;
+}
+.fps input:not([type="checkbox"]),
+.fps select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.22rem;
+}
+.fps button,
+.fps input:not([type="checkbox"]),
+.fps select {
+  background: #1d322c;
+  color: inherit;
+  border: 1px solid #57766b;
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+  min-width: 0;
+}
+.fps button[aria-pressed="true"],
+.fps [type="submit"] {
+  background: #baf49e;
+  color: #122015;
+}
+.fps input[type="checkbox"] {
+  accent-color: #baf49e;
+}
+.fps fieldset {
+  grid-column: 1/-1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  border: 1px solid #57766b;
+}
+.fps article {
+  background: #172b25;
+  border: 1px solid #405953;
+  border-radius: 0.5rem;
+  margin: 0.4rem 0;
+  padding: 0.55rem;
+}
+.fps article button {
+  margin-top: 0.35rem;
+}

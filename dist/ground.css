@@ -1,0 +1,107 @@
+.fl-ground {
+  min-height: 100svh;
+  background: #151517;
+  color: #f4f4f6;
+  padding: 22px max(14px, calc((100% - 720px) / 2)) 96px;
+}
+.fl-ground header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.fl-ground header span {
+  color: #7ade97;
+  font-size: 1.6rem;
+}
+.fl-ground h1 {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-style: italic;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 900;
+}
+.fl-ground small {
+  margin-left: auto;
+  border: 1px solid #56585c;
+  border-radius: 4px;
+  padding: 3px 6px;
+  color: #cfcfd6;
+}
+.fl-ground-view,
+.fl-ground-card {
+  border: 1px solid #383a40;
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+.fl-ground-view {
+  background: radial-gradient(ellipse at center, #546f63, #223531);
+  overflow: hidden;
+}
+.fl-ground-view[data-night="true"] {
+  background: radial-gradient(ellipse at center, #29373f, #151b2b);
+}
+.fl-ground-view[data-night="true"] .fl-ground-lights {
+  stroke: #e6fdfc;
+  filter: drop-shadow(0 0 5px #dbfdfa);
+  stroke-width: 5;
+}
+.fl-ground-view svg {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+}
+.fl-ground-model {
+  transform-origin: 240px 141px;
+  transition: transform 0.24s ease;
+}
+.fl-ground-controls {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 8px 10px;
+}
+.fl-ground-card {
+  background: #242426;
+  padding: 12px;
+}
+.fl-ground-card h2,
+.fl-ground dialog h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+.fl-ground p {
+  margin: 4px 0;
+  color: #c2c4cb;
+  font-size: 0.83rem;
+}
+.fl-ground button {
+  background: #263a2e;
+  border: 1px solid #465e4d;
+  color: #b4ecc2;
+  border-radius: 5px;
+  padding: 8px 10px;
+  min-height: 36px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+.fl-ground-card button,
+.fl-ground dialog button {
+  margin-top: 7px;
+}
+.fl-ground dialog {
+  width: min(calc(100% - 32px), 390px);
+  background: #252528;
+  color: #fff;
+  border: 1px solid #4d5055;
+  border-radius: 8px;
+}
+.fl-ground dialog::backdrop {
+  background: #000a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-ground-model {
+    transition: none;
+  }
+}

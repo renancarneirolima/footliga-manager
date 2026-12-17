@@ -1,0 +1,172 @@
+/* Mobile rhythm calibrated against the Home, Novo Jogo and Elenco references. */
+:root:not([data-theme="blue"]):not([data-colorblind="on"]) {
+  --green: #78c34e;
+}
+:root:not([data-theme="night"]):not([data-contrast="on"]) {
+  --panel: #232329;
+}
+.fh-home {
+  padding-inline: clamp(14px, 5.3vw, 35px);
+  background-color: #0b0b0d;
+}
+.fh-wrap {
+  padding-top: clamp(70px, 14.4svh, 152px);
+}
+.fh-brand {
+  margin-bottom: clamp(24px, 4.1svh, 44px);
+}
+.fh-brand h1 {
+  width: clamp(175px, 49vw, 280px);
+  margin-top: 17px;
+  font-size: clamp(28px, 7.9vw, 50px);
+}
+.fh-brand h1 b {
+  background: var(--accent);
+}
+.fh-brand h1 span {
+  color: #151719 !important;
+}
+.fh-ball {
+  width: clamp(40px, 14vw, 62px);
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 4px #000);
+}
+.fh-mode {
+  padding: 11px;
+  background: var(--panel);
+}
+.fh-mode h2 {
+  margin: 11px 0 4px;
+  line-height: 1.12;
+  font-size: clamp(14px, 4.2vw, 23px);
+}
+.fh-mode p {
+  font-size: clamp(10px, 2.8vw, 15px);
+  line-height: 1.16;
+  margin-bottom: 16px;
+}
+.fh-mode button {
+  border-radius: 8px;
+}
+.fh-settings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  text-align: left;
+  font-size: 0.9rem !important;
+  border: 0 !important;
+}
+.fh-settings i {
+  font-style: normal;
+  margin-left: auto;
+  color: #a4a4aa;
+}
+.fh-footer {
+  margin-top: 36px;
+}
+.flw h2 {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+.flw .w-top {
+  padding: 9px 15px;
+  gap: 12px;
+}
+.flw .w-top button {
+  padding: 4px 3px;
+  min-width: 44px;
+}
+.flw .w-top div > small {
+  font-size: 11px;
+  margin-top: 4px;
+}
+.flw .w-top h1 {
+  font-size: clamp(19px, 5.1vw, 28px);
+  font-weight: 950;
+}
+.flw .w-body {
+  padding: 15px 15px 8px;
+}
+.flw .w-progress i:not(.on) {
+  width: 7px;
+  height: 7px;
+}
+.flw .w-progress i.on {
+  width: 15px;
+  height: 7px;
+}
+.flw .w-presets button,
+.flw .w-country:has(:checked),
+.flw .w-choice:has(:checked) {
+  background: color-mix(in srgb, var(--accent) 16%, #0c221a);
+}
+.flw .w-presets button:first-child {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.flw .w-country,
+.flw .w-choice,
+.flw .w-field {
+  padding: 10px 11px;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.flw .w-country small,
+.flw .w-choice small,
+.flw .w-field small {
+  font-size: 0.72rem;
+}
+.flw .w-count {
+  margin-block: 11px;
+}
+.flw .w-foot {
+  padding: 10px 15px max(10px, env(safe-area-inset-bottom));
+}
+.fl-nav button {
+  min-height: 60px;
+}
+
+/* Keep feedback snappy, and stay still when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-simple="on"]) #app[data-screen] > :first-child {
+    animation: fl-enter 140ms ease-out both;
+  }
+  #app button:not(:disabled),
+  .fl-game-menu button {
+    transition:
+      background-color 110ms ease-out,
+      border-color 110ms ease-out,
+      color 110ms ease-out;
+  }
+}
+@keyframes fl-enter {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#app :is(input[type="text"], input[type="search"], select, textarea) {
+  scroll-margin-block: 85px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Route focus announces the next screen; only controls need a visible focus ring. */
+#app h1[tabindex="-1"]:focus {
+  outline: none;
+}
+@media (max-width: 580px) {
+  .fl-nav button {
+    min-height: 65px;
+  }
+}

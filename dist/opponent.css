@@ -1,0 +1,83 @@
+.fop {
+  max-width: 55rem;
+  margin: auto;
+  padding: 0.75rem 0.7rem 6rem;
+  color: #eef5f1;
+}
+.fop header,
+.fop-match,
+.fop-pitch > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.fop h1 {
+  font-size: 1.1rem;
+}
+.fop h2,
+.fop h3 {
+  font-size: 0.93rem;
+  margin: 0.25rem 0;
+}
+.fop p,
+.fop small {
+  font-size: 0.78rem;
+  color: #c2d3cb;
+}
+.fop section,
+.fop button {
+  background: #192e28;
+  border: 1px solid #426357;
+  border-radius: 0.45rem;
+  padding: 0.55rem;
+  color: inherit;
+  margin: 0.4rem 0;
+}
+.fop button:disabled {
+  opacity: 0.5;
+}
+.fop-match div {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+.fop-chip {
+  color: #bbf69d;
+}
+.fop-sector {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0;
+  font-size: 0.74rem;
+}
+.fop-sector div {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.fop-sector meter {
+  width: 100%;
+  min-width: 0;
+}
+.fop-pitch {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  background: #324b42;
+  border: 1px solid #8caaa0;
+  border-radius: 0.4rem;
+}
+.fop-pitch > div {
+  justify-content: space-around;
+}
+.fop-pitch span {
+  background: #243931;
+  border: 1px solid #9cb8aa;
+  border-radius: 0.3rem;
+  font-size: 0.62rem;
+  padding: 0.2rem;
+  text-align: center;
+}

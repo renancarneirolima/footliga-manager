@@ -1,0 +1,693 @@
+.fr-app {
+  background: #151517;
+  color: #f6f6f6;
+  min-height: 100dvh;
+  max-width: 980px;
+  margin: auto;
+  padding-bottom: 4.6rem;
+}
+.fr-app button,
+.fr-app select {
+  font: inherit;
+  cursor: pointer;
+}
+.fr-app button:focus-visible,
+.fr-app select:focus-visible {
+  outline: 2px solid #93d971;
+  outline-offset: -3px;
+}
+.fr-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(125deg, #060607 25%, #19191b 76%, #090909);
+  padding: 13px 15px 0;
+  border-bottom: 2px solid #888;
+  min-height: 154px;
+}
+.fr-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 66%;
+  margin-top: 0.5rem;
+}
+.fr-heading h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 5vw, 3rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.fr-heading p {
+  margin: 4px 0;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.fr-muted {
+  color: #bcbcc0;
+}
+.fr-kit {
+  position: absolute;
+  z-index: -1;
+  right: -8px;
+  bottom: 8px;
+  width: 42%;
+  max-width: 335px;
+  opacity: 0.85;
+}
+.fr-kit svg {
+  display: block;
+  width: 100%;
+}
+.fr-crest {
+  font-weight: 900;
+  background: linear-gradient(90deg, #222 35%, #fff 35%, #fff 64%, #222 64%);
+  color: #111;
+  border: 2px solid white;
+  border-radius: 5px 5px 48% 48%;
+  text-shadow: 1px 1px white;
+  padding: 12px 3px;
+  flex: none;
+}
+.fr-season {
+  position: absolute;
+  right: 10px;
+  top: 9px;
+  color: #ccc;
+  font-size: 0.68rem;
+}
+.fr-tag {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: #a8a8ad;
+  margin: 1rem 0;
+}
+.fr-actions {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.4rem 0;
+}
+.fr-actions button {
+  color: #e5e5e7;
+  background: #101012c9;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px 0.35rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.fr-actions .fr-sort {
+  margin-left: auto;
+}
+.fr-stats {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  background: #0c0c0d;
+  padding: 9px 12px;
+  border-bottom: 1px solid #242426;
+  font-weight: 750;
+  font-size: 0.75rem;
+}
+.fr-cash {
+  margin-left: auto;
+  border-left: 1px solid #333;
+  padding-left: 8px;
+  color: #bfbfc3;
+}
+.fr-filter {
+  padding: 6px 11px;
+  background: #151517;
+}
+.fr-filter select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #414148;
+  border-radius: 10px;
+  background: #242429;
+  color: #fff;
+  font-weight: 750;
+}
+.fr-group {
+  background: #1d1d1d;
+  color: #90d365;
+  font-size: 0.88rem;
+  margin: 0;
+  padding: 9px 11px;
+  letter-spacing: 0.06em;
+}
+.fr-group.fr-cyan {
+  color: #84cfea;
+}
+.fr-player {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 43px;
+  padding: 4px 8px;
+  gap: 6px;
+  background: #151517;
+  border: 0;
+  border-bottom: 1px solid #2b2b2d;
+  text-align: left;
+  color: #fff;
+}
+.fr-player:hover {
+  background: #222225;
+}
+.fr-avatar {
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #424245, #222226 69%);
+  color: #9b9b9f;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.fr-body {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.fr-main,
+.fr-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.fr-main strong {
+  font-size: 0.79rem;
+  overflow-wrap: anywhere;
+}
+.fr-number {
+  font-size: 0.68rem;
+  color: #bbb;
+  text-align: center;
+  width: 16px;
+  flex: none;
+}
+.fr-pos {
+  font-size: 0.64rem;
+  display: inline-block;
+  background: #303035;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+.fr-pos.fr-goal {
+  color: #ffdd51;
+  background: #36311b;
+}
+.fr-sub {
+  white-space: nowrap;
+  font-size: 0.65rem;
+  color: #b6b6bc;
+}
+.fr-traits {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fr-foot {
+  margin-left: auto;
+}
+.fr-age {
+  color: #e9bf69;
+}
+.fr-wage {
+  color: #a5cb77;
+}
+.fr-strength {
+  display: grid;
+  text-align: right;
+  white-space: nowrap;
+  min-width: 29px;
+}
+.fr-strength strong {
+  font-size: 0.97rem;
+}
+.fr-strength small {
+  color: #a4df6c;
+  font-size: 0.67rem;
+}
+.fr-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: flex;
+  width: min(100%, 980px);
+  background: #1d1d1e;
+  border-top: 1px solid #343437;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 5;
+}
+.fr-nav button {
+  flex: 1 1 0;
+  min-width: 0;
+  color: #b7b7bc;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: transparent;
+  padding: 4px 0 9px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+.fr-nav button span {
+  font-size: 1.25rem;
+}
+.fr-nav button small {
+  font-size: 0.56rem;
+}
+.fr-nav button[aria-current] {
+  border-top-color: #79c64e;
+  color: #96d96f;
+}
+.fr-dialog {
+  background: #242429;
+  color: #fff;
+  border: 1px solid #515158;
+  border-radius: 10px;
+  max-width: calc(100vw - 30px);
+}
+.fr-dialog::backdrop {
+  background: #0009;
+}
+.fr-dialog button {
+  background: #79c64e;
+  color: #10170c;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+.fr-empty {
+  padding: 1rem;
+}
+@media (min-width: 680px) {
+  .fr-hero {
+    min-height: 200px;
+    padding: 18px 24px 0;
+  }
+  .fr-actions button,
+  .fr-stats {
+    font-size: 1rem;
+  }
+  .fr-player {
+    min-height: 61px;
+    padding: 6px 15px;
+    gap: 10px;
+  }
+  .fr-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  .fr-main strong {
+    font-size: 1.04rem;
+  }
+  .fr-sub {
+    font-size: 0.8rem;
+    gap: 0.7rem;
+  }
+  .fr-group {
+    padding: 11px 15px;
+  }
+  .fr-strength strong {
+    font-size: 1.26rem;
+  }
+}
+/* Roster reference: a compact club/fixture masthead above the dense squad list. */
+.fr-fixture {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  margin: 8px 0 3px;
+  min-height: 55px;
+}
+.fr-fixture > div {
+  display: grid;
+  line-height: 1.13;
+}
+.fr-fixture small {
+  font-size: 9px;
+  color: #d2d2d5;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+.fr-fixture strong {
+  font-size: 17px;
+  margin-top: 3px;
+}
+.fr-fixture span {
+  font-size: 10px;
+  color: #d2d2d5;
+  margin-top: 3px;
+}
+.fr-hero {
+  background:
+    radial-gradient(ellipse at 66% 25%, #24242670, transparent 68%),
+    linear-gradient(125deg, #060607 25%, #19191b 76%, #090909);
+}
+.fr-hero .fr-crest {
+  max-width: 42px;
+}
+@media (max-width: 679px) {
+  .fr-hero {
+    padding: 9px 12px 0;
+    min-height: 158px;
+  }
+  .fr-kit {
+    width: 45%;
+    bottom: 5px;
+    opacity: 0.76;
+  }
+  .fr-heading {
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .fr-heading h1 {
+    font-weight: 900;
+  }
+  .fr-heading p {
+    font-size: 0.67rem;
+    margin: 3px 0;
+  }
+  .fr-season {
+    font-size: 0.58rem;
+    top: 7px;
+  }
+  .fr-actions {
+    gap: 4px;
+    padding: 2px 0 3px;
+  }
+  .fr-actions button {
+    font-size: 0.66rem;
+    min-height: 26px;
+    padding: 3px 5px;
+  }
+  .fr-stats {
+    min-height: 44px;
+    padding: 6px 10px;
+    gap: 7px;
+    font-size: 0.67rem;
+  }
+  .fr-cash {
+    font-weight: 850;
+    white-space: nowrap;
+  }
+  .fr-filter {
+    padding: 6px 8px 4px;
+  }
+  .fr-filter select {
+    padding: 7px 10px;
+    min-height: 33px;
+    font-size: 0.76rem;
+  }
+  .fr-group {
+    padding: 6px 8px;
+    font-size: 0.73rem;
+  }
+  .fr-player {
+    padding-inline: 7px;
+  }
+  .fr-main strong {
+    line-height: 1.1;
+  }
+  .fr-sub {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .fr-sub .fr-foot,
+  .fr-sub .fr-value {
+    display: none;
+  }
+  .fr-season {
+    font-size: 0.52rem;
+  }
+}
+
+/* Measured with the supplied 983 × 2048 Ceará roster. Distances are
+   proportional up to phone width; names and controls remain real DOM. */
+.fr-icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: -0.12em;
+}
+.fr-real-kit {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fr-season,
+.fr-hero .fr-muted,
+.fr-actions button,
+.fr-fixture span,
+.fr-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.34em;
+}
+.fr-hero .fr-muted,
+.fr-fixture span,
+.fr-season {
+  color: #cbcbcd;
+}
+.fr-stats .fr-icon {
+  color: #99999b;
+  flex: none;
+}
+.fr-stat {
+  white-space: nowrap;
+}
+.fr-cash {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 0;
+  color: #f7f7f8;
+  line-height: 1.1;
+}
+.fr-cash small {
+  font-size: 0.59rem;
+  letter-spacing: 0.1em;
+  color: #a3a3a6;
+}
+.fr-cash b {
+  font-size: 1rem;
+}
+.fr-avatar {
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+@media (max-width: 679px) {
+  .fr-hero {
+    height: clamp(155px, 42.3vw, 192px);
+    min-height: 0;
+    padding: clamp(9px, 2.4vw, 12px) clamp(12px, 3.55vw, 19px) 0;
+    border-bottom: 2px solid #737377;
+  }
+  .fr-heading {
+    align-items: flex-start;
+    max-width: 52%;
+    gap: clamp(8px, 2.6vw, 13px);
+    margin: 0;
+  }
+  .fr-heading > img {
+    width: clamp(34px, 10.6vw, 46px) !important;
+    height: clamp(34px, 10.6vw, 46px) !important;
+  }
+  .fr-heading h1 {
+    font-size: clamp(19px, 5.5vw, 27px);
+    font-weight: 780;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fr-heading > div {
+    min-width: 0;
+  }
+  .fr-hero .fr-muted {
+    font-size: 0.7rem;
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 0.36em 0;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fr-season {
+    font-weight: 610;
+    right: clamp(12px, 4vw, 22px);
+    top: clamp(8px, 2.6vw, 14px);
+    font-size: clamp(0.56rem, 2.5vw, 0.76rem);
+  }
+  .fr-kit {
+    width: 41%;
+    right: 0;
+    bottom: 6%;
+    opacity: 1;
+  }
+  .fr-fixture {
+    position: absolute;
+    top: 42%;
+    bottom: 20%;
+    left: 3.8%;
+    align-items: end;
+    margin: 0;
+    gap: clamp(8px, 2.6vw, 16px);
+    min-height: 0;
+  }
+  .fr-fixture > img {
+    width: clamp(30px, 9vw, 43px) !important;
+    height: clamp(30px, 9vw, 43px) !important;
+  }
+  .fr-fixture > div {
+    height: 100%;
+    align-content: space-between;
+  }
+  .fr-fixture small {
+    font-size: clamp(0.56rem, 2.4vw, 0.71rem);
+    color: #a7a7aa;
+  }
+  .fr-fixture strong {
+    font-size: clamp(0.92rem, 4.4vw, 1.25rem);
+    margin: 0;
+  }
+  .fr-fixture span {
+    font-size: clamp(0.65rem, 2.9vw, 0.84rem);
+    margin: 0;
+    font-weight: 600;
+  }
+  .fr-actions {
+    position: absolute;
+    left: 15.7%;
+    right: 2.6%;
+    bottom: 0;
+    align-items: center;
+    gap: clamp(5px, 1.7vw, 12px);
+    height: 21%;
+    padding: 0;
+  }
+  .fr-actions button {
+    background: none;
+    padding: 1px 0;
+    height: 100%;
+    font-size: clamp(0.64rem, 2.7vw, 0.83rem);
+    font-weight: 610;
+  }
+  .fr-actions button.fr-sort {
+    font-size: clamp(0.59rem, 2.5vw, 0.8rem);
+  }
+  .fr-stats {
+    height: clamp(43px, 11.8vw, 56px);
+    padding: 3px 2.7%;
+    gap: 0;
+    justify-content: space-between;
+    background: #0b0b0d;
+  }
+  .fr-stat {
+    padding: 0.12em 0.33em;
+    font-size: clamp(0.59rem, 2.48vw, 0.81rem);
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+  .fr-stat + .fr-stat {
+    border-left: 1px solid #28282b;
+  }
+  .fr-stats .fr-cash {
+    margin-left: 0;
+  }
+  .fr-filter {
+    padding: clamp(5px, 1.5vw, 7px) 2.9%;
+  }
+  .fr-filter select {
+    height: clamp(33px, 8.75vw, 41px);
+    padding: 0 10px;
+    font-size: clamp(0.74rem, 3.1vw, 0.93rem);
+    font-weight: 700;
+  }
+  .fr-group {
+    height: clamp(27px, 7.65vw, 37px);
+    display: flex;
+    align-items: center;
+    padding: 0 2.8%;
+    font-size: clamp(0.7rem, 3.02vw, 0.85rem);
+    letter-spacing: 0.065em;
+  }
+  .fr-player {
+    height: clamp(43px, 11vw, 53px);
+    padding: 2px 2%;
+    gap: clamp(5px, 1.6vw, 8px);
+  }
+  .fr-avatar {
+    width: clamp(29px, 8.65vw, 41px);
+    height: clamp(29px, 8.65vw, 41px);
+  }
+  .fr-body {
+    gap: 2px;
+  }
+  .fr-main {
+    gap: 5px;
+  }
+  .fr-main strong {
+    font-size: clamp(0.73rem, 3.07vw, 0.94rem);
+    font-weight: 730;
+  }
+  .fr-number {
+    font-size: 0.7rem;
+  }
+  .fr-pos {
+    font-size: 0.62rem;
+    line-height: 1.05;
+    min-width: 20px;
+    text-align: center;
+  }
+  .fr-sub {
+    font-size: clamp(0.53rem, 2.07vw, 0.68rem);
+    gap: 4px;
+  }
+  .fr-traits {
+    letter-spacing: -0.015em;
+  }
+  .fr-sub .fr-age,
+  .fr-sub .fr-value,
+  .fr-sub .fr-wage {
+    min-width: 2.7em;
+    text-align: right;
+  }
+  .fr-strength {
+    min-width: 32px;
+  }
+  .fr-strength small {
+    font-size: 0.59rem;
+  }
+}
+@media (max-width: 350px) {
+  .fr-stats .fr-stat:nth-child(5) {
+    display: none;
+  }
+  .fr-heading {
+    max-width: 54%;
+  }
+  .fr-actions .fr-sort {
+    font-size: 0.55rem;
+  }
+  .fr-sub .fr-foot,
+  .fr-sub .fr-value {
+    display: none;
+  }
+}

@@ -1,0 +1,109 @@
+.fl-training {
+  min-height: 100svh;
+  background: #151517;
+  color: #f4f4f6;
+  padding: 22px max(14px, calc((100% - 720px) / 2)) 90px;
+}
+.fl-training header,
+.fl-training-level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.fl-training h1 {
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 900;
+  margin: 0;
+}
+.fl-training h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+.fl-training section {
+  background: #242426;
+  border: 1px solid #383a40;
+  border-radius: 7px;
+  margin: 8px 0;
+  padding: 12px;
+}
+.fl-training .fl-training-map {
+  background: radial-gradient(ellipse, #526b5c, #21382f);
+  padding: 0;
+  overflow: hidden;
+}
+.fl-training .is-night {
+  background: radial-gradient(ellipse, #304a56, #111a29);
+}
+.fl-training .is-night .fl-training-lights {
+  stroke: #eafff7;
+  filter: drop-shadow(0 0 5px #f1fff7);
+  stroke-width: 5;
+}
+.fl-training svg {
+  display: block;
+  width: 100%;
+  max-height: 270px;
+}
+.fl-training-scene {
+  transform-origin: 210px 115px;
+  transition: transform 0.2s ease;
+}
+.fl-training-controls {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 8px 9px;
+}
+.fl-training button {
+  background: #293b31;
+  color: #b8edc4;
+  border: 1px solid #465e4d;
+  border-radius: 5px;
+  padding: 7px 9px;
+  min-height: 36px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.fl-training ul,
+.fl-training-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 9px;
+}
+.fl-training li {
+  background: #19191c;
+  padding: 7px;
+  font-size: 0.8rem;
+}
+.fl-training p {
+  font-size: 0.84rem;
+  color: #c3c5cb;
+  margin: 7px 0;
+}
+.fl-training small {
+  border: 1px solid #56585c;
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+.fl-training dialog {
+  width: min(calc(100% - 32px), 390px);
+  border-radius: 7px;
+  border: 1px solid #414347;
+  background: #242426;
+  color: #fff;
+}
+.fl-training dialog::backdrop {
+  background: #000a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-training-scene {
+    transition: none;
+  }
+}

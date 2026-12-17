@@ -1,0 +1,110 @@
+.fl-club-ranking {
+  min-height: 100dvh;
+  background: #151517;
+  color: #f7f7fa;
+}
+.fl-club-ranking header {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.9em 1em;
+  border-bottom: 1px solid #3a3a40;
+}
+.fl-club-ranking header svg {
+  color: #84ca5d;
+  flex: none;
+}
+.fl-club-ranking h1 {
+  font-size: 1.22em;
+  text-transform: uppercase;
+  font-style: italic;
+  margin: 0;
+  font-weight: 900;
+}
+.fl-club-ranking main {
+  max-width: 760px;
+  margin: auto;
+  padding: 0.6em 0.73em 5em;
+}
+.fcr-switch {
+  display: grid;
+  grid-template-columns: 1fr 1.32fr 1fr;
+  gap: 0.15em;
+  padding: 0.18em;
+  background: #202022;
+  border-radius: 0.7em;
+}
+.fcr-switch button,
+.fl-club-ranking select {
+  font: inherit;
+  color: inherit;
+  min-height: 43px;
+  cursor: pointer;
+}
+.fcr-switch button {
+  border: 0;
+  border-radius: 0.6em;
+  background: none;
+  color: #b5b3bc;
+  font-size: 0.83em;
+  line-height: 1.15;
+}
+.fcr-switch button[aria-pressed="true"] {
+  background: #36363d;
+  color: #fff;
+  font-weight: 700;
+}
+.fl-club-ranking select {
+  width: 100%;
+  border: 1px solid #505057;
+  border-radius: 0.65em;
+  padding: 0.4em 0.6em;
+  background: #26262b;
+  margin-top: 0.6em;
+}
+.fcr-note,
+.fcr-head,
+.fl-club-ranking small,
+.fcr-index {
+  color: #b0afb7;
+}
+.fcr-note,
+.fcr-head {
+  font-size: 0.75em;
+}
+.fcr-head {
+  display: grid;
+  grid-template-columns: 2.35em minmax(0, 1fr) auto;
+  gap: 0.45em;
+  padding: 0.3em 0.5em;
+}
+.fcr-head[hidden] {
+  display: none;
+}
+.fl-club-ranking ol {
+  display: grid;
+  gap: 0.18em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.fl-club-ranking li {
+  display: grid;
+  grid-template-columns: 1.45em 1.4em minmax(0, 1fr) auto;
+  gap: 0.33em;
+  align-items: center;
+  padding: 0.4em 0.52em;
+  min-height: 2.65em;
+  background: #25252b;
+  border-radius: 0.57em;
+}
+.fcr-badge {
+  color: #9ba9bb;
+}
+.fl-club-ranking small {
+  display: block;
+  font-size: 0.71em;
+}
+.fcr-points {
+  text-align: right;
+}

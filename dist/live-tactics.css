@@ -1,0 +1,165 @@
+.flt-dialog {
+  width: min(calc(100% - 14px), 540px);
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #363640;
+  border-radius: 13px;
+  background: #1b1b1e;
+  color: #f5f5f6;
+  overscroll-behavior: contain;
+  font:
+    13px/1.28 system-ui,
+    sans-serif;
+}
+.flt-dialog::backdrop {
+  background: #000b;
+}
+.flt-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  background: #232329;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.flt-dialog header b {
+  margin-right: auto;
+}
+.flt-dialog header span {
+  background: #263c25;
+  color: #a8df8c;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.flt-dialog button {
+  cursor: pointer;
+  color: inherit;
+  border: 1px solid #393941;
+  background: #27272d;
+  border-radius: 6px;
+  padding: 6px;
+  font: inherit;
+}
+.flt-dialog header button {
+  min-width: 33px;
+  min-height: 33px;
+}
+.flt-score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+}
+.flt-score strong {
+  font-size: 16px;
+}
+.flt-score i {
+  display: grid;
+  place-items: center;
+}
+.flt-score span:last-child {
+  color: #a6db8c;
+}
+.flt-dialog nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.flt-dialog nav button {
+  font-size: 13px;
+  border-radius: 0;
+  border-width: 0 0 1px;
+  min-height: 39px;
+}
+.flt-dialog nav button[aria-current] {
+  background: #233b29;
+  color: #abe48d;
+}
+.flt-dialog small {
+  display: block;
+  color: #b9bdbe;
+  font-size: 10px;
+}
+.flt-dialog h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #d7d9d9;
+}
+.flt-metrics,
+.flt-section {
+  padding: 9px 10px;
+  border-bottom: 1px solid #34343c;
+}
+.flt-metrics div {
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  align-items: center;
+  min-height: 24px;
+  background: linear-gradient(90deg, #89908e var(--left), #79c64e var(--left))
+    bottom/100% 2px no-repeat;
+}
+.flt-metrics div small {
+  text-align: center;
+  margin: 0;
+}
+.flt-metrics div span:last-child {
+  text-align: right;
+  color: #a6db8c;
+}
+.flt-form {
+  width: 100%;
+  text-align: left;
+}
+.flt-form span {
+  float: right;
+}
+.flt-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.flt-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flt-choices button {
+  min-height: 30px;
+  font-size: 11px;
+}
+.flt-choices button[aria-pressed="true"] {
+  background: #213b28;
+  border-color: #315039;
+  color: #c6eeb5;
+}
+.flt-dialog {
+  max-height: calc(100svh - 14px);
+}
+.flt-dialog nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.flt-dialog nav button,
+.flt-choices button {
+  min-height: 42px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.flt-dialog button:focus-visible {
+  outline: 2px solid #afe680;
+  outline-offset: -2px;
+}
+@media (max-width: 380px) {
+  .flt-dialog nav button {
+    font-size: 0.72rem;
+    padding-inline: 2px;
+  }
+  .flt-choices button {
+    padding-inline: 3px;
+  }
+}

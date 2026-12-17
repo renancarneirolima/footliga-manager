@@ -1,0 +1,77 @@
+.fwa-select {
+  display: grid;
+  gap: 0.25rem;
+  color: #b9b9c2;
+  font-weight: 650;
+  margin: 0.5rem 0;
+}
+.fwa-select select,
+.fwa-tabs button,
+.fwa-info,
+.fwa-example {
+  background: #242428;
+  border: 1px solid #3a3a40;
+  border-radius: 0.55rem;
+  padding: 0.65rem;
+  color: #f1f3f1;
+  font: inherit;
+  min-width: 0;
+}
+.fwa-grid,
+.fwa-tabs {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fwa-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.6rem 0;
+}
+.fwa-tabs button,
+.fwa-select select,
+.fwa-info summary {
+  cursor: pointer;
+}
+.fwa-tabs button[aria-pressed="true"] {
+  color: #a0df7a;
+  border-color: #5d8a4b;
+}
+.fwa-info p,
+.fwa-example p {
+  color: #b9b9c2;
+  margin: 0.4rem 0;
+}
+.fwa-example h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.fwa-row {
+  padding: 0.45rem 0;
+  border-top: 1px solid #3a3a40;
+  color: #a7e28b;
+}
+.fw-head .fwa-info {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  position: relative;
+}
+.fw-head .fwa-info summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 9px;
+  background: var(--panel);
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+.fw-head .fwa-info p {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  width: min(75vw, 250px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}

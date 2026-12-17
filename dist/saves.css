@@ -1,0 +1,365 @@
+.fs-screen {
+  max-width: 800px;
+  margin: auto;
+  padding: clamp(16px, 4vw, 44px);
+  color: #f4f4f1;
+  overflow-wrap: anywhere;
+}
+.fs-screen button {
+  font: inherit;
+  cursor: pointer;
+}
+.fs-back {
+  color: #91d76b;
+  background: transparent;
+  border: 0;
+  padding: 10px 0;
+}
+.fs-kicker {
+  font-size: 0.73rem;
+  letter-spacing: 0.14em;
+  color: #91d76b;
+  font-weight: 750;
+  margin: 25px 0 4px;
+}
+.fs-title {
+  font-size: clamp(2rem, 7vw, 3.7rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin: 0 0 22px;
+}
+.fs-muted,
+.fs-details dt {
+  color: #bcbec4;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.fs-panel,
+.fs-row {
+  background: #242429;
+  border: 1px solid #414147;
+  border-radius: 9px;
+  color: inherit;
+}
+.fs-panel {
+  padding: clamp(18px, 4vw, 32px);
+}
+.fs-panel h2 {
+  margin: 0;
+  font-size: 1.22rem;
+}
+.fs-main {
+  background: #79c64e;
+  color: #10170c;
+  border: 0;
+  border-radius: 5px;
+  padding: 11px 20px;
+  margin-top: 8px;
+  font-weight: 700 !important;
+}
+.fs-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.fs-row {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 16px 20px;
+}
+.fs-row:hover {
+  border-color: #79c64e;
+}
+.fs-info {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.fs-arrow {
+  font-size: 1.4rem;
+  color: #91d76b;
+}
+.fs-screen button:focus-visible {
+  outline: 3px solid #9ce96f;
+  outline-offset: 3px;
+}
+.fs-details {
+  margin: 12px 0 0;
+}
+.fs-details div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 2fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #414147;
+}
+.fs-details dd {
+  margin: 0;
+  font-weight: 650;
+}
+.fc-screen {
+  max-width: 980px;
+  margin: auto;
+  background: #151517;
+  color: #fff;
+  min-height: 100dvh;
+  padding-bottom: 4.8rem;
+}
+.fc-screen button,
+.fc-screen select {
+  font: inherit;
+  cursor: pointer;
+}
+.fc-screen :is(button, select, summary):focus-visible {
+  outline: 2px solid #96d96f;
+  outline-offset: 2px;
+}
+.fc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #343439;
+}
+.fc-head h1 {
+  font-size: clamp(0.95rem, 3.75vw, 1.5rem);
+  margin: 0;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.fc-head .fc-share,
+.fc-market {
+  border: 0;
+  background: #222226;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 0.8rem;
+}
+.fc-share {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.fc-back {
+  color: #91d76b;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+}
+.fc-content {
+  padding: 12px;
+}
+.fc-trophy {
+  border-radius: 20px;
+  background: linear-gradient(110deg, #3b3217, #252526);
+  padding: 16px;
+}
+.fc-score {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+.fc-medal {
+  grid-row: span 2;
+  padding: 12px;
+  background: #5b4b1d;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+.fc-score strong {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.fc-score span:last-child {
+  text-transform: uppercase;
+  color: #d1cdc3;
+  font-size: 0.75rem;
+  letter-spacing: 0.085em;
+}
+.fc-identity {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fc-muted {
+  color: #bdbdc2;
+  line-height: 1.42;
+  font-size: 0.86rem;
+}
+.fc-market {
+  background: #1b1b1e;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  white-space: normal;
+}
+.fc-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+}
+.fc-box {
+  background: #242429;
+  border-radius: 12px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.fc-metrics .fc-box {
+  text-align: center;
+  padding: 8px 2px;
+  display: grid;
+  gap: 4px;
+}
+.fc-metrics strong {
+  font-size: 1.2rem;
+}
+.fc-metrics span {
+  font-size: 0.66rem;
+}
+.fc-block {
+  margin: 20px 0;
+}
+.fc-block h2 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+}
+.fc-goal {
+  display: grid;
+  border-top: 1px solid #343439;
+  padding: 10px 0 0;
+  margin-top: 10px;
+}
+.fc-goal small {
+  color: #a3d776;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  margin-top: 3px;
+}
+.fc-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.fc-filters select {
+  width: 100%;
+  min-width: 0;
+  background: #242429;
+  color: #fff;
+  border: 1px solid #46464c;
+  border-radius: 9px;
+  font-weight: 700;
+  padding: 10px 6px;
+  font-size: 0.8rem;
+}
+.fc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.fc-chips span {
+  padding: 6px 7px;
+  background: #222225;
+  color: #ddd;
+  border-radius: 6px;
+  font-size: 0.76rem;
+}
+.fc-details summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+/* Career panel proportions from the compact mobile layout. */
+.fc-head {
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  min-height: 3.1rem;
+}
+.fc-head h1 {
+  font-size: clamp(0.93rem, 4.15vw, 1.6rem);
+  letter-spacing: -0.02em;
+}
+.fc-head .fc-share {
+  padding: 0.55rem 0.65rem;
+  min-height: 2.15rem;
+}
+.fc-head .fc-back {
+  font-size: 1.2rem;
+  padding: 0;
+}
+.fc-content {
+  padding: clamp(0.7rem, 3vw, 1.25rem);
+}
+.fc-trophy {
+  padding: clamp(0.88rem, 4vw, 1.35rem);
+  border-radius: 18px;
+  background: linear-gradient(110deg, #3f3519, #252526);
+}
+.fc-score {
+  column-gap: 0.8rem;
+}
+.fc-score strong {
+  font-size: 2.55rem;
+  color: #a8a7a3;
+}
+.fc-medal {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  color: #aba69b;
+}
+.fc-score span:last-child {
+  font-weight: 650;
+}
+.fc-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  margin: 0.85rem 0 0.4rem;
+}
+.fc-identity .fl-real-crest {
+  flex: none;
+}
+.fc-market {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fc-metrics {
+  gap: 6px;
+}
+.fc-metrics .fc-box {
+  padding: 0.45rem 0.24rem;
+}
+.fc-block {
+  margin: 1.1rem 0;
+}
+.fc-block h2 {
+  font-size: 0.86rem;
+  letter-spacing: -0.012em;
+}
+@media (max-width: 345px) {
+  .fc-head .fc-share {
+    font-size: 0.66rem;
+    padding: 0.42rem;
+  }
+  .fc-head h1 {
+    font-size: 0.83rem;
+  }
+  .fc-metrics span {
+    font-size: 0.58rem;
+  }
+}

@@ -1,0 +1,524 @@
+.fl-settings {
+  --fs-green: var(--accent, #83cd60);
+  --fs-card: #25252b;
+  background: #161619;
+  color: #efeff1;
+  min-height: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.fl-settings * {
+  box-sizing: border-box;
+}
+.fl-settings button,
+.fl-settings select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.fs-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #202024;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.7em max(1em, calc((100% - 730px) / 2));
+  border-bottom: 1px solid #38383d;
+}
+.fs-head h1 {
+  font-size: 1.45em;
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.fs-head i {
+  color: var(--fs-green);
+  font-size: 1.65em;
+}
+.fs-head button,
+.fs-opt button,
+.fs-volume button {
+  background: none;
+  border: 0;
+  color: var(--fs-green);
+  min-width: 40px;
+  min-height: 38px;
+  font-size: 1.3em;
+}
+.fs-body {
+  max-width: 760px;
+  margin: auto;
+  padding: 0.65em 1em 3em;
+}
+.fs-body h2 {
+  font-size: 1.14em;
+  margin: 0.6em 0 1em;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid #434349;
+}
+.fs-group h3 {
+  text-transform: uppercase;
+  font-size: 0.76em;
+  letter-spacing: 0.07em;
+  color: #c1c0c6;
+  margin: 1.55em 0 0.55em;
+}
+.fs-box {
+  border-radius: 0.65em;
+  background: var(--fs-card);
+  overflow: hidden;
+}
+.fs-row,
+.fs-volume,
+.fs-lang,
+.fs-opt,
+.fs-command,
+.fs-sub {
+  padding: 0.72em 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid #39393f;
+}
+.fs-name,
+.fs-volume > span,
+.fs-opt label,
+.fs-lang select {
+  flex: 1;
+}
+.fs-name small,
+.fs-sub small,
+.fs-note {
+  display: block;
+  font-size: 0.82em;
+  color: #babac1;
+  margin: 0.25em 0 0;
+}
+.fs-icon {
+  width: 1.7em;
+  height: 1.7em;
+  display: grid;
+  place-items: center;
+  background: #34343b;
+  border-radius: 0.35em;
+  color: #bfd6ac;
+}
+.fs-switch {
+  appearance: none;
+  flex: none;
+  width: 2.45em;
+  height: 1.4em;
+  background: #55545a;
+  border-radius: 1em;
+  position: relative;
+  cursor: pointer;
+}
+.fs-switch:after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  height: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ddd;
+}
+.fs-switch:checked {
+  background: var(--fs-green);
+}
+.fs-switch:checked:after {
+  left: auto;
+  right: 8%;
+  background: #17220f;
+}
+.fs-sub {
+  display: block;
+  font-weight: 600;
+}
+.fs-sub small {
+  font-weight: 400;
+}
+.fs-opt {
+  padding: 0.15em 0.9em;
+}
+.fs-opt label {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 42px;
+  cursor: pointer;
+}
+.fs-opt input {
+  accent-color: var(--fs-green);
+}
+.fs-flag {
+  background: #247344;
+  color: #ffdf58;
+  line-height: 1;
+  text-align: center;
+  width: 1.6em;
+  padding: 0.03em;
+}
+.flag-2,
+.flag-0 {
+  border-radius: 0.22em;
+}
+.flag-0 {
+  transform: skewY(-8deg);
+}
+.flag-3,
+.flag-4,
+.flag-5 {
+  width: 1.12em;
+}
+.flag-4,
+.flag-5 {
+  border-radius: 100%;
+}
+.flag-5 {
+  outline: 1px solid #aaa;
+}
+.fs-command {
+  width: 100%;
+  background: none;
+  text-align: left;
+  justify-content: space-between;
+}
+.fs-command span {
+  color: var(--fs-green);
+}
+.fs-volume output {
+  font-variant-numeric: tabular-nums;
+}
+.fs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  padding: 0.65em 0.9em;
+}
+.fs-chips button,
+.fs-lang select {
+  padding: 0.45em;
+  background: #303036;
+  border: 1px solid #505055;
+  border-radius: 0.35em;
+}
+.fs-chips button[aria-pressed="true"] {
+  color: #15200e;
+  background: var(--fs-green);
+}
+.fs-note {
+  padding: 0.65em 1em;
+}
+.fs-lang select {
+  min-width: 0;
+}
+.fl-settings :focus-visible {
+  outline: 2px solid var(--fs-green);
+  outline-offset: -2px;
+}
+@media (max-width: 360px) {
+  .fs-head {
+    gap: 0.46rem;
+    padding-inline: 0.65rem;
+  }
+  .fs-head h1 {
+    font-size: clamp(1.05rem, 7vw, 1.45rem);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* Preferences preserve the compact stack and green radio tiles of the game UI. */
+.fl-settings {
+  --fs-green: var(--accent, #7ac44e);
+  --fs-card: #242429;
+  background: #151517;
+}
+.fs-head {
+  background: #1d1d20;
+  padding-block: 0.62em;
+  gap: 0.53em;
+}
+.fs-head h1 {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.fs-head i {
+  font-style: normal;
+}
+.fs-body h2 {
+  font-weight: 800;
+}
+.fs-body h2 span {
+  display: inline-block;
+  margin-right: 0.28em;
+  color: #a9a9b1;
+}
+.fs-group h3 {
+  padding-inline: 0.3em;
+  font-weight: 550;
+  color: #a5a5ae;
+}
+.fs-box {
+  border-radius: 0.84em;
+}
+.fs-row {
+  min-height: 3em;
+  gap: 0.7em;
+  padding: 0.6em 0.85em;
+  cursor: pointer;
+}
+.fs-icon {
+  color: #b1b1ba;
+  background: #303035;
+  flex: none;
+}
+.fs-switch {
+  appearance: none;
+  font-size: inherit;
+  margin: 0;
+  background: #46464c;
+}
+.fs-switch:after,
+.fs-switch:checked:after {
+  background: #fff;
+}
+.fs-opt {
+  border: 0;
+  border-radius: 0.7em;
+  background: #1d1d20;
+  margin: 0.22em 0.32em;
+  min-height: 2.68em;
+  padding: 0 0.63em;
+}
+.fs-opt:has(input:checked) {
+  background: color-mix(in srgb, var(--fs-green) 24%, #121d18);
+}
+.fs-opt label {
+  font-weight: 650;
+  min-height: 2.65em;
+}
+.fs-opt input {
+  appearance: none;
+  border: 1px solid #909099;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  border-radius: 50%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.fs-opt input:checked {
+  border-color: var(--fs-green);
+}
+.fs-opt input:checked:after {
+  content: "";
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: var(--fs-green);
+}
+.fs-flag {
+  box-sizing: border-box;
+  width: 1.55em;
+  height: 1.04em;
+  background: #137341;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.fs-flag:before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  background: #fbd843;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.fs-flag:after {
+  content: "";
+  position: absolute;
+  width: 0.48em;
+  height: 0.48em;
+  border-radius: 50%;
+  background: linear-gradient(
+    20deg,
+    #263f9d 46%,
+    #fff 47%,
+    #fff 54%,
+    #263f9d 55%
+  );
+}
+.flag-3,
+.flag-4,
+.flag-5 {
+  width: 1.04em;
+}
+.fs-opt button,
+.fs-volume button {
+  background: #35353a;
+  border-radius: 0.55em;
+  color: #fff;
+}
+.fs-volume {
+  background: #1d1d20;
+}
+.fs-volume output {
+  font-weight: 800;
+}
+.fs-note {
+  margin: 0.45em 0.34em;
+  padding: 0;
+}
+.fs-static {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 3em;
+  padding: 0.6em 0.85em;
+}
+.fs-chips button {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  background: #303036;
+}
+.fs-chips button[aria-pressed="true"] {
+  color: #fff;
+  background: color-mix(in srgb, var(--fs-green) 24%, #121d18);
+}
+.fs-saves-title {
+  margin-top: 1.6em !important;
+}
+
+/* Mobile reference geometry: 51px bar, 15px outer gutters, 48px list rows. */
+.fl-settings .fs-head {
+  min-height: 51px;
+  padding-block: 4px;
+  padding-inline: max(13px, calc((100% - 730px) / 2));
+  gap: 7px;
+}
+.fl-settings .fs-head button {
+  display: grid;
+  place-content: center;
+  min-width: 24px;
+  width: 24px;
+  height: 42px;
+  position: relative;
+  font-size: 1.25rem;
+}
+.fl-settings .fs-head button:before {
+  content: "";
+  position: absolute;
+  inset: 0 -5px;
+}
+.fl-settings .fs-head i {
+  font-size: 1.22rem;
+}
+.fl-settings .fs-head h1 {
+  font-size: clamp(1.12rem, 4.8vw, 1.4rem);
+  font-weight: 900;
+  line-height: 1.04;
+}
+.fs-body {
+  padding: 9px 15px 3rem;
+}
+.fs-body h2 {
+  font-size: 1rem;
+  margin: 3px 0 13px;
+  padding-bottom: 8px;
+}
+.fs-group h3 {
+  font-size: 0.66rem;
+  margin: 14px 0 5px;
+  letter-spacing: 0.06em;
+}
+.fs-body .fs-row {
+  min-height: 47px;
+  padding: 9px 14px;
+  gap: 11px;
+}
+.fs-name,
+.fs-opt label,
+.fs-command,
+.fs-volume > span,
+.fs-sub,
+.fs-lang,
+.fs-static {
+  font-size: 0.846rem;
+  line-height: 1.25;
+}
+.fs-name {
+  font-weight: 500;
+}
+.fs-opt label,
+.fs-sub {
+  font-weight: 510;
+}
+.fs-name small,
+.fs-sub small,
+.fs-note {
+  font-weight: 400;
+  font-size: 0.73rem;
+  line-height: 1.38;
+  color: #a5a4ab;
+}
+.fs-row .fs-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+}
+.fs-switch {
+  width: 38px;
+  height: 21px;
+}
+.fs-switch:checked:after {
+  background: #fff;
+}
+.fs-sub {
+  padding: 10px 6px 5px;
+  border: 0;
+}
+.fs-opt {
+  min-height: 41px;
+  margin: 3px 6px;
+  padding-inline: 12px;
+  border-radius: 8px;
+}
+.fs-opt label {
+  min-height: 41px;
+  gap: 10px;
+}
+.fs-opt input {
+  font-size: 15px;
+}
+.fs-row {
+  border-bottom-color: #2e2d32;
+}
+.fs-row:last-child {
+  border: 0;
+}
+.fs-flag {
+  width: 24px;
+  height: 16px;
+}
+.fs-flag.flag-3,
+.fs-flag.flag-4,
+.fs-flag.flag-5 {
+  width: 17px;
+  height: 17px;
+}
+.fs-body .fs-opt:has(input:checked) {
+  background: #1d3a26;
+}
+[data-theme="blue"] .fs-body .fs-opt:has(input:checked),
+[data-colorblind="on"] .fs-body .fs-opt:has(input:checked) {
+  background: var(--selected);
+}

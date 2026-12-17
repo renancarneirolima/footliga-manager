@@ -1,0 +1,175 @@
+.fwh {
+  padding: 8px 4px;
+}
+.fwh-recap {
+  padding-top: clamp(34px, 10vh, 130px);
+}
+.fwh-transfers {
+  padding-top: clamp(12px, 3vh, 44px);
+}
+.fwh-result {
+  padding-top: clamp(28px, 9vh, 120px);
+}
+.fwh-info {
+  margin: 0 0 7px auto;
+  text-align: right;
+  color: #bbbcc3;
+  font-size: 0.76rem;
+}
+.fwh-info summary {
+  cursor: pointer;
+  display: inline-block;
+  background: #242429;
+  border: 1px solid #414147;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.fwh-info p {
+  text-align: left;
+  line-height: 1.45;
+}
+.fwh-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  background: #1d1d1e;
+  padding: 4px;
+  border-radius: 10px;
+}
+.fwh-tabs button {
+  font: inherit;
+  font-size: clamp(0.62rem, 2.3vw, 0.94rem);
+  font-weight: 700;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c0c0c5;
+  padding: 8px 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.fwh-tabs button[aria-pressed="true"] {
+  background: #38383e;
+  color: white;
+  box-shadow: inset 0 -2px #79c64e;
+}
+.fwh :is(button, summary):focus-visible {
+  outline: 2px solid #a9df85;
+  outline-offset: 2px;
+}
+
+/* Mobile reference: history header 51px; recap icon at y142; transfer icon at y74. */
+.fw-head:has(+ .fw-body .fwh) {
+  height: auto;
+  min-height: 51px;
+  padding: 7px 15px;
+  gap: 9px;
+}
+.fw-head:has(+ .fw-body .fwh) h1 {
+  font-size: clamp(1.04rem, 4.65vw, 1.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  min-width: 0;
+}
+.fw-icon:has(svg) {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.fw-empty-icon:has(svg) svg {
+  width: 38%;
+  height: 38%;
+}
+.fw-body:has(.fwh) {
+  padding: 0 12px;
+}
+.fwh {
+  padding: 0;
+}
+.fwh .fw-empty {
+  max-width: 28rem;
+  line-height: 1.35;
+  margin: 0 auto;
+  color: #a4a3a8;
+  padding: 0 8px;
+}
+.fwh .fw-empty-icon {
+  width: 4.32rem;
+  height: 4.32rem;
+  background: #242329;
+}
+.fwh .fw-empty p,
+.fwh .fw-empty p.fw-empty-detail {
+  font-size: 0.79rem;
+  line-height: 1.4;
+  margin: 19px auto 0;
+  max-width: 20rem;
+}
+.fwh-recap .fw-empty {
+  padding-top: clamp(56px, 11.15dvh, 120px);
+}
+.fwh-transfers .fw-empty {
+  padding-top: clamp(18px, 2.83dvh, 38px);
+  padding-inline: 0;
+}
+.fwh-transfers .fw-empty-icon {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+.fwh-transfers .fw-empty p {
+  max-width: none;
+  margin-top: 16px;
+}
+.fwh-transfers .fw-empty p.fw-empty-detail {
+  margin-top: 29px;
+  font-size: 0.725rem;
+}
+.fwh-info {
+  position: relative;
+  flex: none;
+  margin: 0 0 0 auto;
+}
+.fwh-info p {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  width: min(265px, 78vw);
+  background: var(--panel);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.fwh-tabs {
+  margin: 12px 0 0;
+  min-height: 43px;
+  background: #1c1c1e;
+  padding: 4px;
+  border-radius: 10px;
+}
+.fwh-tabs button {
+  position: relative;
+  min-height: 34px;
+  line-height: 1.1;
+  font-size: clamp(0.54rem, 2.38vw, 0.79rem);
+  font-weight: 550;
+}
+.fwh-tabs button[aria-pressed="true"] {
+  background: #39383d;
+  box-shadow: none;
+}
+.fwh-tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 39%;
+  right: 39%;
+  height: 2px;
+  bottom: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.fwh-result {
+  padding-top: clamp(60px, 12.2dvh, 145px);
+}
+:root:not([data-contrast="on"]) .fw-stage:has(.fwh) {
+  background: #141416;
+}

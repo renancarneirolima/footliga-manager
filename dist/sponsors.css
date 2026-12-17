@@ -1,0 +1,223 @@
+.fl-sponsors {
+  background: #151517;
+  color: #f8f8fa;
+  min-height: 100dvh;
+  --fsp-green: #a4e268;
+  --fsp-muted: #b1afb8;
+}
+.fl-sponsors header {
+  display: flex;
+  align-items: center;
+  gap: 0.62em;
+  padding: 0.9em 1em;
+  border-bottom: 1px solid #37373c;
+}
+.fl-sponsors header span {
+  color: var(--fsp-green);
+}
+.fl-sponsors header h1 {
+  margin: 0;
+  font-size: 1.2em;
+  text-transform: uppercase;
+  font-style: italic;
+}
+.fl-sponsors main {
+  box-sizing: border-box;
+  max-width: 680px;
+  margin: auto;
+  padding: 1.1rem 1rem 6rem;
+}
+.fsp-summary {
+  text-align: center;
+  margin-bottom: 1.3rem;
+  color: var(--fsp-muted);
+}
+.fsp-summary small,
+.fl-sponsors main h2,
+.fsp-offer > small,
+.fsp-goal small {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.fsp-summary p {
+  margin: 0.4em 0;
+}
+.fsp-summary p strong {
+  font-size: 2.2em;
+  color: var(--fsp-green);
+}
+.fsp-summary div {
+  font-size: 0.83em;
+}
+.fsp-summary div span {
+  color: #67666d;
+  margin-right: 0.55em;
+}
+.fsp-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45em;
+}
+.fl-sponsors button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fsp-slots button {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  min-height: 90px;
+  padding: 0.55em 0.25em;
+  border: 1px solid #4a494e;
+  border-radius: 0.75em;
+  background: none;
+  color: #c5c3c9;
+  text-align: center;
+  font-size: 0.82em;
+  line-height: 1.15;
+}
+.fsp-slots button[aria-pressed="true"] {
+  background: #37373e;
+  color: #fff;
+  border-bottom: 3px solid #82c956;
+}
+.fsp-slots button i {
+  font-size: 1.35em;
+  font-style: normal;
+}
+.fsp-slots button small,
+.fsp-place,
+.fl-sponsors main h2,
+.fsp-offer small,
+.fsp-footnote {
+  color: var(--fsp-muted);
+}
+.fsp-place,
+.fsp-footnote {
+  font-size: 0.82em;
+}
+.fl-sponsors main h2 {
+  font-size: 0.76em;
+  margin: 1.5em 0 0.65em;
+}
+.fsp-offer {
+  background: #202022;
+  border-radius: 0.9em;
+  padding: 0.85em;
+  margin-bottom: 0.73em;
+}
+.fsp-brand,
+.fsp-offer dl > div,
+.fsp-goal,
+.fsp-offer footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+.fsp-brand > span {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.45em;
+  font-weight: 900;
+}
+.brand-0 {
+  background: #ffce1c;
+  color: #aa180f;
+}
+.brand-1 {
+  background: #fff;
+  color: #134e81;
+}
+.brand-2 {
+  background: #111;
+  color: #ff8d3c;
+}
+.fsp-brand > div {
+  flex: 1;
+}
+.fsp-brand h3 {
+  margin: 0;
+  font-size: 1em;
+}
+.fsp-brand em {
+  font-size: 0.64em;
+  text-transform: uppercase;
+  color: #ffdb4d;
+  font-style: normal;
+  text-align: right;
+}
+.fsp-offer dl {
+  margin: 0.8em 0;
+}
+.fsp-offer dl > div {
+  padding: 0.5em 0;
+  border-bottom: 1px solid #38383c;
+}
+.fsp-offer dl > div:last-child {
+  border-bottom: 0;
+}
+.fsp-offer dt,
+.fsp-offer footer span {
+  color: var(--fsp-muted);
+  font-size: 0.87em;
+}
+.fsp-offer dd {
+  margin: 0;
+  font-weight: 750;
+}
+.fsp-offer dl > div:first-child dd,
+.fsp-goal strong,
+.fsp-offer footer strong,
+.fsp-offer footer button {
+  color: var(--fsp-green);
+}
+.fsp-offer > small,
+.fsp-goal small {
+  font-size: 0.67em;
+}
+.fsp-goal {
+  background: #29292e;
+  border-radius: 0.55em;
+  padding: 0.58em;
+  margin-top: 0.4em;
+  font-size: 0.84em;
+}
+.fsp-goal small {
+  display: block;
+  margin-bottom: 0.2em;
+}
+.fsp-goal strong {
+  white-space: nowrap;
+}
+.fsp-offer footer button {
+  border: 0;
+  background: none;
+  font-weight: 700;
+  min-height: 44px;
+}
+.fsp-dialog {
+  box-sizing: border-box;
+  background: #222227;
+  color: #f8f8fa;
+  border: 1px solid #494950;
+  border-radius: 1em;
+  width: min(88vw, 26rem);
+  padding: 1.1rem;
+}
+.fsp-dialog::backdrop {
+  background: #000a;
+}
+.fsp-dialog button {
+  padding: 0.55em 1em;
+  background: #364d2b;
+  border: 1px solid #8aca61;
+  border-radius: 0.55em;
+}
+.fl-sponsors button:focus-visible {
+  outline: 2px solid var(--fsp-green, #a4e268);
+  outline-offset: 2px;
+}

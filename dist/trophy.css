@@ -1,0 +1,94 @@
+.fl-trophy {
+  min-height: 100svh;
+  background: #151517;
+  color: #f4f4f6;
+  padding: 22px max(14px, calc((100% - 720px) / 2)) 90px;
+}
+.fl-trophy header,
+.fl-trophy nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fl-trophy h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 900;
+}
+.fl-trophy small {
+  color: #d3be96;
+}
+.fl-trophy nav button,
+.fl-trophy select,
+.fl-trophy-stage button {
+  color: #fff;
+  background: #29282c;
+  border: 1px solid #49454a;
+  border-radius: 5px;
+  min-height: 38px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.fl-trophy nav button {
+  flex: 1;
+}
+.fl-trophy nav button[aria-pressed="true"] {
+  border-color: #b9904e;
+  color: #ffdfa0;
+  background: #443627;
+}
+.fl-trophy-options {
+  margin-bottom: 10px;
+}
+.fl-trophy select {
+  margin-left: 6px;
+}
+.fl-trophy-stage {
+  min-height: 350px;
+  border: 1px solid #4c4032;
+  border-radius: 7px;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #745431,
+    #3f2a21 35%,
+    #191518 74%
+  );
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  text-align: center;
+  touch-action: pan-y;
+}
+.fl-trophy-stage button {
+  font-size: 1.4rem;
+  padding: 0 10px;
+}
+.fl-trophy-display {
+  grid-column: 2;
+  min-width: 0;
+}
+.fl-trophy-display svg {
+  display: block;
+  margin: auto;
+  width: min(100%, 250px);
+  max-height: 260px;
+  filter: drop-shadow(0 0 14px #b87e41aa);
+}
+.fl-trophy-stage[data-variant="estadual"] svg {
+  transform: scaleX(0.84);
+  filter: sepia(0.5) drop-shadow(0 0 14px #b87e41aa);
+}
+.fl-trophy-display h2 {
+  font-size: 1rem;
+  margin: 6px 0;
+}
+.fl-trophy-display p {
+  color: #f5dfb5;
+  margin: 3px 0;
+}

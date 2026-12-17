@@ -1,0 +1,114 @@
+.fc-panel {
+  padding: 10px 0;
+  color: #fafafa;
+}
+.fc-tabs {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 12px;
+}
+.fc-tabs button {
+  white-space: nowrap;
+  flex: 1;
+  cursor: pointer;
+  min-height: 39px;
+  color: #ddd;
+  background: #29292f;
+  border: 1px solid #41414b;
+  border-radius: 20px;
+  font: inherit;
+  font-size: clamp(10px, 2.75vw, 14px);
+  padding: 4px;
+}
+.fc-tabs button[aria-pressed="true"] {
+  color: #111b0d;
+  background: #79c64e;
+  border-color: #79c64e;
+  font-weight: 750;
+}
+.fc-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px;
+}
+.fc-tools label {
+  display: grid;
+  gap: 3px;
+  color: #bbc1c2;
+  font-size: 11px;
+}
+.fc-tools input,
+.fc-tools select {
+  min-width: 0;
+  color: #fafafa;
+  background: #24242a;
+  border: 1px solid #3d3e47;
+  border-radius: 6px;
+  padding: 7px;
+  font: inherit;
+  font-size: 13px;
+}
+.fc-tools .fc-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  grid-column: 1/-1;
+}
+.fc-check input {
+  accent-color: #79c64e;
+}
+.fc-note {
+  color: #bfc4c7;
+  font-size: 11px;
+}
+.fc-table,
+.fc-empty {
+  border: 1px solid #3e3e48;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #222229;
+}
+.fc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, 23px);
+  align-items: center;
+  min-height: 47px;
+  padding: 4px 10px;
+  text-align: center;
+  font-size: 12px;
+}
+.fc-row > div,
+.fc-row > span:first-child {
+  text-align: left;
+}
+.fc-heading,
+.fc-row:nth-child(odd) {
+  background: #2a2a32;
+}
+.fc-table small,
+.fc-big small {
+  display: block;
+  color: #c0c4c7;
+  margin-top: 3px;
+  font-size: 11px;
+}
+.fc-summary {
+  padding: 9px 11px;
+  border-bottom: 1px solid #3e3e48;
+}
+.fc-empty {
+  padding: 24px 10px;
+  text-align: center;
+  color: #c2c5cb;
+  font-size: 13px;
+}
+.fc-big {
+  display: grid;
+  place-content: center;
+  min-height: 180px;
+  gap: 5px;
+}
+.fc-big span {
+  font-size: 28px;
+  color: #a5d78b;
+}

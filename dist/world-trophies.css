@@ -1,0 +1,83 @@
+.wt {
+  display: grid;
+  gap: 9px;
+  color: inherit;
+}
+.wt h2,
+.wt h3,
+.wt p {
+  margin: 0;
+}
+.wt h2 {
+  font-size: 1rem;
+}
+.wt h3 {
+  font-size: 0.9rem;
+}
+.wt p {
+  color: #bfc2c9;
+  font-size: 0.8rem;
+}
+.wt article,
+.wt ol {
+  background: #252629;
+  border: 1px solid #37393e;
+  border-radius: 6px;
+  padding: 10px;
+}
+.wt article p {
+  margin-top: 4px;
+}
+.wt-results {
+  display: grid;
+  gap: 6px;
+}
+.wt-tabs,
+.wt-filters {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wt button,
+.wt select,
+.wt input {
+  font: inherit;
+  font-size: 0.76rem;
+  color: #f6f7f8;
+  background: #26272a;
+  border: 1px solid #44474d;
+  border-radius: 5px;
+  padding: 7px;
+  min-height: 36px;
+}
+.wt button {
+  flex: 1;
+  cursor: pointer;
+}
+.wt [aria-pressed="true"] {
+  background: #304236;
+  border-color: #649572;
+}
+.wt-filters label {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  font-size: 0.74rem;
+}
+.wt-filters label:last-child {
+  flex-basis: 100%;
+}
+.wt ol {
+  margin: 0;
+  padding-left: 30px;
+}
+.wt li {
+  padding: 6px 0;
+}
+.wt li + li {
+  border-top: 1px solid #38393d;
+}
+.wt li strong {
+  float: right;
+  color: #e9d199;
+}

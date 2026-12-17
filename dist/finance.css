@@ -1,0 +1,79 @@
+.f-fin {
+  max-width: 58rem;
+  margin: auto;
+  padding: 1rem 0.75rem 6rem;
+  color: #eef6f2;
+}
+.f-fin h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.f-fin h2 {
+  font-size: 1rem;
+  margin: 0.1rem 0 0.45rem;
+}
+.f-fin small,
+.f-fin p {
+  color: #c3d6cd;
+}
+.f-fin-hero,
+.f-fin-card {
+  padding: 0.8rem;
+  background: #142622;
+  border: 1px solid #36514b;
+  border-radius: 0.75rem;
+  margin: 0.6rem 0;
+}
+.f-fin-hero {
+  background: #163b2b;
+}
+.f-fin-hero > strong {
+  display: block;
+  font-size: 1.8rem;
+  color: #c6ffa5;
+}
+.f-fin-hero div,
+.f-fin dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.45rem 0 0;
+}
+.f-fin-hero span,
+.f-fin dl div {
+  flex: 1;
+  min-width: 4.5rem;
+  font-size: 0.72rem;
+}
+.f-fin-hero b,
+.f-fin dd {
+  display: block;
+  font-size: 0.85rem;
+  margin: 0;
+}
+.f-fin > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.f-fin > nav button,
+.f-fin select {
+  background: #192f2a;
+  color: inherit;
+  border: 1px solid #54736a;
+  border-radius: 0.45rem;
+  padding: 0.45rem;
+  font-size: 0.75rem;
+}
+.f-fin > nav button {
+  flex: 1 0 auto;
+}
+.f-fin > nav button[aria-pressed="true"] {
+  background: #aef082;
+  color: #152115;
+}
+.f-fin-card p,
+.f-fin-card li,
+.f-fin-card label {
+  font-size: 0.8rem;
+}

@@ -1,0 +1,7 @@
+.env
+.env.*
+node_modules/
+dist/__qa/
+dist/__visual_check.html
+__pycache__/
+.DS_Store

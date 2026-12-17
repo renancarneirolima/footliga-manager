@@ -1,0 +1,209 @@
+.fl-game-menu {
+  position: fixed;
+  z-index: 180;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #202022;
+  color: #f8f8fa;
+  border-radius: clamp(14px, 4vw, 22px);
+  padding: clamp(10px, 2vw, 17px);
+  box-shadow: 0 8px 35px #0005;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  font-family: system-ui, sans-serif;
+}
+.fl-game-menu h3 {
+  color: #a3a2a8;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 0.3rem 0 0.35rem;
+}
+.fl-game-menu section + section {
+  margin-top: 0.45rem;
+}
+.fl-game-menu .fgm-divider {
+  border-top: 1px solid #424246;
+  padding-top: 0.25rem;
+}
+.fl-game-menu button {
+  color: inherit;
+  background: none;
+  border: 0;
+  display: grid;
+  grid-template-columns: 1.28em minmax(0, 1fr);
+  gap: 0.95em;
+  align-items: center;
+  min-height: 42px;
+  width: 100%;
+  border-radius: 0.45em;
+  padding: 0.3em 0.1em;
+  text-align: left;
+  font: inherit;
+  font-weight: 560;
+  line-height: 1.22;
+  cursor: pointer;
+}
+.fl-game-menu button span {
+  color: #afafb4;
+  text-align: center;
+  font-size: 1.2em;
+}
+.fl-game-menu button:hover,
+.fl-game-menu button:focus-visible {
+  background: #ffffff12;
+}
+.fl-game-menu button:focus-visible {
+  outline: 2px solid #8ccd59;
+  outline-offset: -2px;
+}
+.fl-game-menu p {
+  font-size: 0.94em;
+  margin: 0.4rem 0 0.45rem;
+  color: #dedee2;
+}
+.fl-game-menu .fgm-online button {
+  background: #82c953;
+  color: #172911;
+  padding: 0.68em;
+}
+.fl-game-menu .fgm-online button span {
+  color: inherit;
+}
+.fl-game-menu .fgm-online button:focus-visible {
+  outline-color: #15200f;
+}
+.fl-game-menu[data-menu] {
+  background: #1d1d1f;
+}
+.fl-game-menu :is(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 620px) {
+  .fl-game-menu[data-menu] {
+    padding: clamp(12px, 4vw, 19px);
+    border-radius: clamp(14px, 5vw, 24px);
+  }
+  .fl-game-menu[data-menu] h3 {
+    font-size: clamp(0.62rem, 2.85vw, 0.88rem);
+    letter-spacing: 0.065em;
+  }
+  .fl-game-menu[data-menu] button {
+    font-size: clamp(0.85rem, 4vw, 1.17rem);
+    font-weight: 630;
+    min-height: clamp(38px, 10.5vw, 54px);
+    gap: 0.95em;
+  }
+}
+
+/* Popovers measured on a 983 × 2048 frame (390 × 813 CSS). */
+.fl-game-menu[data-menu] {
+  background: #1c1c1e;
+  scrollbar-width: none;
+}
+.fl-game-menu[data-menu] .fgm-count {
+  position: absolute;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  background: #bf181a;
+  color: white;
+  border-radius: 50%;
+  min-width: 1.08rem;
+  height: 1.08rem;
+  font:
+    750 0.72rem/1 system-ui,
+    sans-serif;
+}
+.fl-game-menu[data-menu] button {
+  position: relative;
+}
+@media (max-width: 620px) {
+  .fl-game-menu[data-menu] {
+    padding: 8px clamp(12px, 4.34vw, 18px) 5px;
+    border-radius: clamp(13px, 4.2vw, 18px);
+  }
+  .fl-game-menu[data-menu] h3 {
+    font-size: 0.64rem;
+    line-height: 1.25;
+    margin: 4px 0 3px;
+    letter-spacing: 0.075em;
+    color: #a1a1a5;
+    font-weight: 650;
+  }
+  .fl-game-menu[data-menu] button {
+    grid-template-columns: 1.1rem 1fr;
+    column-gap: 1.13rem;
+    font-size: 0.92rem;
+    font-weight: 550;
+    min-height: clamp(39px, 10.6vw, 46px);
+    line-height: 1.18;
+    padding: 3px 0;
+  }
+  .fl-game-menu[data-menu] button :is(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .fl-game-menu[data-menu] section + section {
+    margin-top: 9px;
+  }
+  .fl-game-menu[data-menu] .fgm-divider {
+    margin-top: 0;
+  }
+  .fl-game-menu[data-menu="settings"] {
+    padding: 7px;
+    border-radius: 16px;
+  }
+  .fl-game-menu[data-menu="settings"] section:not(.fgm-online) {
+    padding-inline: 10px;
+  }
+  .fl-game-menu[data-menu="settings"] h3 {
+    margin: 16px 0 4px;
+  }
+  .fl-game-menu[data-menu="settings"] button {
+    min-height: 49px;
+  }
+  .fl-game-menu[data-menu="settings"] .fgm-online button {
+    padding: 0 11px;
+    border-radius: 10px;
+  }
+  .fl-game-menu[data-menu="settings"] .fgm-online button::after {
+    content: "›";
+    position: absolute;
+    right: 14px;
+    font-size: 1.1rem;
+  }
+  .fl-nav:has([aria-expanded="true"])
+    [aria-current]:not([aria-expanded="true"]) {
+    color: #a7a7ab;
+    border-color: transparent;
+  }
+  .fl-nav [aria-expanded="true"] {
+    color: var(--accent);
+    border-top-color: var(--accent);
+  }
+}
+/* Pass 2: reference/world captured side by side at 390 × 813. */
+@media (max-width: 620px) {
+  .fl-game-menu[data-menu] button {
+    font-weight: 480;
+  }
+  .fl-game-menu[data-menu="world"] button,
+  .fl-game-menu[data-menu="football"] button {
+    min-height: clamp(39px, 10.8vw, 46px);
+  }
+  .fl-game-menu[data-menu="world"] section + section,
+  .fl-game-menu[data-menu="football"] section + section {
+    margin-top: 11px;
+  }
+}
+.fl-game-menu[data-keyboard="false"] button:focus-visible {
+  outline: 0;
+  background: none;
+}
+.fl-game-menu[data-keyboard="false"] .fgm-online button:focus-visible {
+  background: var(--accent);
+}

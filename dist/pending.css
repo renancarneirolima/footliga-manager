@@ -1,0 +1,126 @@
+.fl-pend {
+  min-height: 100svh;
+  background: #151517;
+  color: #f2f2f3;
+  padding: 28px max(16px, calc((100% - 720px) / 2)) 96px;
+}
+.fl-pend header,
+.fl-pend-title,
+.fl-pend article {
+  display: flex;
+  align-items: center;
+}
+.fl-pend header,
+.fl-pend article {
+  justify-content: space-between;
+  gap: 12px;
+}
+.fl-pend-title {
+  gap: 10px;
+}
+.fl-pend-title i {
+  color: #80de95;
+  font-style: normal;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+}
+.fl-pend h1 {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-style: italic;
+  margin: 0;
+}
+.fl-pend h2 {
+  margin: 20px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.fl-pend h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.fl-pend p {
+  margin: 4px 0 0;
+  color: #b7b7c0;
+  font-size: 0.8rem;
+}
+.fl-pend small {
+  border: 1px solid #55565f;
+  border-radius: 4px;
+  padding: 3px 6px;
+  color: #c8c9ce;
+}
+.fl-pend article {
+  margin: 6px 0;
+  padding: 12px;
+  background: #242426;
+  border: 1px solid #303033;
+  border-radius: 6px;
+}
+.fl-pend article span {
+  color: #79d691;
+  font-size: 1.25rem;
+}
+.fl-pend button {
+  background: #27392e;
+  border: 1px solid #406048;
+  border-radius: 5px;
+  color: #a0e9b3;
+  padding: 7px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  min-height: 36px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fl-pend button:hover {
+  background: #384e40;
+}
+.fl-pend-dialog {
+  width: min(calc(100% - 32px), 380px);
+  border: 1px solid #494a50;
+  border-radius: 8px;
+  background: #252528;
+  color: #fff;
+  padding: 20px;
+}
+.fl-pend-dialog h2 {
+  margin-top: 0;
+}
+.fl-pend-dialog p {
+  margin-bottom: 16px;
+}
+.fl-pend-dialog::backdrop {
+  background: #000a;
+}
+.fl-pend {
+  padding-top: 0;
+}
+.fl-pend header {
+  min-height: 51px;
+  border-bottom: 1px solid var(--line);
+}
+.fl-pend h1 {
+  font-size: clamp(1rem, 4.65vw, 1.4rem);
+  letter-spacing: -0.035em;
+}
+.fl-pend-title i {
+  border-radius: 3px;
+  font-size: 13px;
+  width: 17px;
+  height: 17px;
+  line-height: 15px;
+}
+.fl-pend h2 {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.035em;
+  color: var(--muted);
+}

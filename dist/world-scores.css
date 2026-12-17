@@ -1,0 +1,83 @@
+.fws {
+  color: #e9f5ef;
+}
+.fws-tabs,
+.fws-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0;
+}
+.fws-tabs button,
+.fws input,
+.fws select {
+  padding: 0.45rem;
+  border-radius: 0.4rem;
+  border: 1px solid #506e64;
+  background: #1a312a;
+  color: inherit;
+}
+.fws-tabs button[aria-pressed="true"] {
+  background: #bbf79d;
+  color: #142019;
+}
+.fws-controls label {
+  font-size: 0.75rem;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.fws-controls select,
+.fws-controls input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.23rem;
+}
+.fws ul {
+  padding: 0;
+  list-style: none;
+}
+.fws li {
+  background: #192d27;
+  border: 1px solid #3d584e;
+  border-radius: 0.5rem;
+  padding: 0.55rem;
+  margin: 0.35rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem;
+}
+.fws li strong,
+.fws li small {
+  grid-column: 1;
+}
+.fws li span {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+}
+.fws li span,
+.fws p,
+.fws li small {
+  font-size: 0.75rem;
+  color: #c6d8ce;
+}
+.fws table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8rem;
+}
+.fws caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.55rem 0.25rem;
+}
+.fws th,
+.fws td {
+  padding: 0.55rem 0.3rem;
+  border-bottom: 1px solid #3b554b;
+}
+.fws th {
+  background: #192d27;
+}

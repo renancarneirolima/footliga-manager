@@ -1,0 +1,191 @@
+.fl-load {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  background: #151517;
+  color: #f7f7f8;
+  text-align: center;
+}
+.fl-load-body {
+  width: min(100%, 570px);
+  position: relative;
+  z-index: 1;
+}
+.fl-load h1 {
+  font-size: clamp(1.4rem, 6vw, 2.6rem);
+  letter-spacing: 0.027em;
+  margin: 10px 0 5.5vh;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.fl-load-club {
+  min-height: 1.4em;
+  color: #cccbd0;
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+.fl-load-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(105px, 35vw, 190px);
+  aspect-ratio: 1;
+  margin: auto;
+  background: #25252780;
+  border-radius: 50%;
+}
+.fl-load-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 4px solid #ffffff31;
+  border-top-color: white;
+  animation: fl-load-spin 0.95s linear infinite;
+}
+.fl-load-crest {
+  font-weight: 900;
+  color: #f5fbff;
+}
+.fl-load ul {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 13px 0 0;
+  text-align: left;
+  font-size: clamp(0.78rem, 3.4vw, 1.13rem);
+}
+.fl-load li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid transparent;
+  background: #09090bc8;
+  color: #aaa9ad;
+  border-radius: 11px;
+  padding: 12px 13px;
+}
+.fl-load li span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  flex: none;
+}
+.fl-load[data-phase="1"] li:first-child,
+.fl-load[data-phase="2"] li:last-child {
+  color: #fff;
+  border-color: #ffffff38;
+  background: #ffffff14;
+  font-weight: 740;
+}
+.fl-load[data-phase="1"] li:first-child span,
+.fl-load[data-phase="2"] li:last-child span {
+  background: white;
+}
+.fl-load[data-phase="2"] li:first-child span {
+  background: #9bde76;
+  border-color: #9bde76;
+}
+.fl-load-watermark {
+  position: absolute;
+  inset: -4% -7%;
+  pointer-events: none;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  place-items: center;
+  mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+}
+.fl-load-watermark > * {
+  opacity: 0.19;
+  filter: saturate(0.72);
+}
+.fl-load[data-brazil] .fl-load-watermark::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 600px);
+  aspect-ratio: 1.43;
+  opacity: 0.21;
+  background: no-repeat center/contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 98'%3E%3Crect width='140' height='98' fill='%23159f5c'/%3E%3Cpath d='m70 12 58 37-58 37-58-37z' fill='%23ffdd49'/%3E%3Ccircle cx='70' cy='49' r='24' fill='%23284894'/%3E%3Cpath d='M48 43q22-2 45 14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E");
+}
+.fl-load-foot {
+  position: absolute;
+  bottom: 4%;
+  margin: 0;
+  color: #b6b4ba;
+  font-size: 0.71rem;
+}
+@keyframes fl-load-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-load-ring::before {
+    animation: none;
+  }
+}
+
+/* Portrait reference: flag fills 95% width at 26% from the top, centered ring at 47%. */
+.fl-load {
+  height: 100svh;
+  min-height: 550px;
+  padding: 0 5.85vw;
+}
+.fl-load-body {
+  transform: translateY(-3svh);
+}
+.fl-load h1 {
+  font-size: clamp(1.42rem, 6.3vw, 2.65rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  margin: 15px 0 5.8svh;
+}
+.fl-load-club {
+  font-size: clamp(0.73rem, 3.05vw, 1rem);
+  letter-spacing: 0.12em;
+}
+.fl-load-ring {
+  width: clamp(105px, 36.5vw, 190px);
+}
+.fl-load-ring > .foot-crest,
+.fl-load-ring > img {
+  max-width: 34%;
+  height: auto;
+  max-height: 34%;
+}
+.fl-load[data-brazil] .fl-load-watermark::after {
+  inset: 27.4% auto auto 50%;
+  transform: translateX(-50%);
+  width: min(95.4vw, 650px);
+  margin: 0;
+}
+.fl-load-watermark {
+  grid-template-rows: repeat(14, 1fr);
+}
+.fl-load li {
+  min-height: 41px;
+  padding: 10px 15px;
+}
+.fl-load ul {
+  margin-top: 16px;
+}
+.fl-load-foot {
+  bottom: max(4%, env(safe-area-inset-bottom));
+}

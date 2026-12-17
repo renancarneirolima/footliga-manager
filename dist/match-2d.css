@@ -1,0 +1,329 @@
+.m2-screen {
+  min-height: 100svh;
+  background: #111214;
+  color: #f6f7f6;
+}
+.m2-wrap {
+  max-width: 580px;
+  margin: auto;
+  padding: 0 7px 5px;
+  display: grid;
+  gap: 5px;
+}
+.m2-competition,
+.m2-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 27px;
+  font-size: 12px;
+  border-bottom: 1px solid #343942;
+}
+.m2-competition span {
+  margin-inline: auto;
+}
+.m2-competition button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.m2-score div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.m2-score i {
+  display: grid;
+  place-items: center;
+}
+.m2-score b {
+  color: #ff5757;
+}
+.m2-score em {
+  color: #83d65b;
+}
+.m2-score strong {
+  font-size: 17px;
+  margin: 0 5px;
+}
+.m2-field {
+  position: relative;
+  isolation: isolate;
+  height: clamp(295px, 69svh, 690px);
+  border: 7px solid #527761;
+  border-top: 9px solid #304d68;
+  border-bottom: 8px solid #648c70;
+  border-radius: 9px;
+  background: #235b38;
+  overflow: hidden;
+}
+.m2-grass {
+  position: absolute;
+  inset: 5px 6px;
+  border: 1px solid #8cbaa1;
+  background: repeating-linear-gradient(0deg, #285b38 0 11%, #2c623d 11% 22%);
+}
+.m2-grass:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    73deg,
+    transparent 0 47px,
+    #b2d3db40 48px 49px,
+    transparent 50px 67px
+  );
+  mask-image: repeating-linear-gradient(
+    165deg,
+    black 0 13px,
+    transparent 14px 50px
+  );
+}
+.m2-mid {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px solid #91bca0;
+}
+.m2-mid:before {
+  content: "";
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 1;
+  outline: 1px solid #91bca0;
+  border-radius: 50%;
+  left: 36%;
+  transform: translateY(-50%);
+}
+.m2-box {
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  height: 16%;
+  border: 1px solid #91bca0;
+}
+.m2-box i {
+  position: absolute;
+  left: 31%;
+  width: 38%;
+  height: 36%;
+  border: 1px solid #91bca0;
+}
+.m2-top,
+.m2-top i {
+  top: -1px;
+}
+.m2-bottom,
+.m2-bottom i {
+  bottom: -1px;
+}
+.m2-attack,
+.m2-share {
+  z-index: 3;
+  position: absolute;
+  right: 4px;
+  color: #fff;
+  background: #12201bdd;
+  border: 0;
+  border-radius: 8px;
+  padding: 4px;
+  top: 3px;
+  font-size: 10px;
+  font-weight: 850;
+}
+.m2-attack i {
+  display: inline-block;
+  background: white;
+  width: 24px;
+  height: 3px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.m2-share {
+  cursor: pointer;
+  top: auto;
+  bottom: 4px;
+  font-size: 17px;
+  width: 31px;
+}
+.m2-player {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-shadow: 0 1px 3px black;
+  white-space: nowrap;
+}
+.m2-player b {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(15px, 4.3vw, 22px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(35deg, #17191a, #6d7474);
+  border: 2px solid #f4f3e9;
+  font-size: 9px;
+}
+.m2-team1 b {
+  border-color: #7366ff;
+  background: #273076;
+}
+.m2-team2 b {
+  border-color: #f68d28;
+  background: #3a2919;
+}
+.m2-player small {
+  font-size: clamp(6px, 1.9vw, 10px);
+  line-height: 1.16;
+}
+.m2-ball {
+  z-index: 2;
+  position: absolute;
+  left: 38%;
+  top: 25%;
+  font-size: 10px;
+}
+.m2-playing .m2-ball {
+  animation: m2pass 5s infinite alternate ease-in-out;
+}
+@keyframes m2pass {
+  to {
+    left: 58%;
+    top: 46%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m2-playing .m2-ball {
+    animation: none;
+  }
+}
+.m2-status {
+  background: #090909;
+  border: 1px solid #34343a;
+  border-radius: 9px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.m2-status small {
+  margin-left: auto;
+  color: #c0cbc1;
+  font-size: 9px;
+}
+.m2-controls {
+  display: grid;
+  gap: 4px;
+}
+.m2-controls > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5px;
+}
+.m2-controls button {
+  cursor: pointer;
+  border: 0;
+  background: #232329;
+  color: #d8d9dc;
+  border-radius: 10px;
+  min-height: 38px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px;
+}
+.m2-controls small {
+  display: block;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.m2-controls button[aria-current],
+.m2-controls button[data-action="play"] {
+  color: #9add6c;
+  background: #21271d;
+}
+/* Keep the entire pitch and essential controls reachable on shorter phones. */
+.m2-screen {
+  min-height: 100svh;
+  padding-bottom: max(5px, env(safe-area-inset-bottom));
+}
+.m2-controls button {
+  min-height: 44px;
+}
+.m2-score :is(span, div) {
+  min-width: 0;
+}
+.m2-controls button:focus-visible,
+.m2-competition button:focus-visible,
+.m2-share:focus-visible {
+  outline: 2px solid #b2e68b;
+  outline-offset: 1px;
+}
+.m2-screen .m2-player small {
+  padding: 0 2px;
+  max-width: 12ch;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-height: 700px) {
+  .m2-screen .m2-field {
+    max-height: calc(100svh - 245px);
+    min-height: 295px;
+  }
+  .m2-screen .m2-controls button {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m2-playing .m2-ball {
+    animation: none;
+  }
+}
+.m2-screen {
+  height: 100dvh;
+  min-height: 500px;
+  padding: 0;
+}
+.m2-wrap {
+  height: 100%;
+  gap: 4px;
+  display: grid;
+  grid-template-rows: 28px 32px minmax(0, 1fr) 38px auto;
+}
+.m2-wrap .m2-field {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+.m2-grass {
+  background: repeating-linear-gradient(0deg, #2c6444 0 9%, #316b46 9% 18%);
+}
+.m2-face b {
+  background-image: url(match-media/ceara-lineups.webp);
+  background-size: 2200% 100%;
+  background-position: var(--face-x) center;
+  font-size: 0;
+}
+.m2-controls {
+  padding-bottom: max(3px, env(safe-area-inset-bottom));
+  gap: 4px;
+}
+.m2-controls button {
+  min-height: 40px;
+}
+.m2-field {
+  border-color: #797a75;
+  border-bottom-color: #5e6171;
+}
+.m2-status {
+  background: #09090a;
+  border-color: #353239;
+}

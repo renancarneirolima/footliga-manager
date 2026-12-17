@@ -1,0 +1,652 @@
+.flv {
+  max-width: 980px;
+  margin: auto;
+  min-height: 100dvh;
+  background: #151517;
+  color: #f7f7f7;
+  --flv-pace: 3s;
+}
+.flv button {
+  color: inherit;
+  background: #242429;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  padding: 7px;
+  font-size: 0.78rem;
+}
+.flv button:focus-visible {
+  outline: 2px solid #a1dc80;
+  outline-offset: 2px;
+}
+.flv-hero {
+  background:
+    linear-gradient(#15141ad4, #100d16a0 55%, #100e13e8),
+    url(stadium.svg) center/cover;
+  text-align: center;
+  border-bottom: 2px solid #818183;
+  padding: 8px 8px 4px;
+}
+.flv-top,
+.flv-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.flv-top button {
+  margin-right: auto;
+}
+.flv-league {
+  margin-right: auto;
+  display: grid;
+  font-size: 0.75rem;
+}
+.flv-league small,
+.flv-hero p {
+  color: #c0bfc3;
+  font-size: 0.66rem;
+}
+.flv-clock {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 2px solid #8ec861;
+  border-right-color: #484849;
+  border-bottom-color: #484849;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.flv-score {
+  min-height: 78px;
+}
+.flv-team {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: clamp(0.61rem, 2.4vw, 0.97rem);
+  overflow-wrap: anywhere;
+}
+.flv-num {
+  font-size: 1.6rem;
+  background: #0b0b0cb8;
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+.flv-hero .flv-preview {
+  letter-spacing: 0.09em;
+  color: #c2e2a9;
+  font-weight: 700;
+  margin: 0 0 17px;
+}
+.flv-venue,
+.flv-weather {
+  margin: 4px;
+}
+.flv-body {
+  padding: 7px;
+}
+.flv-events,
+.flv-controls,
+.flv-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.flv-events div {
+  display: grid;
+  place-items: center;
+  background: #242429;
+  color: #c0c0c4;
+  border-radius: 12px;
+  min-height: 45px;
+  font-size: 0.73rem;
+}
+.flv-running .flv-events div {
+  animation: flv-fade var(--flv-pace) ease-in-out infinite alternate;
+}
+@keyframes flv-fade {
+  from {
+    background: #242429;
+  }
+  to {
+    background: #2f3d29;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flv-running .flv-events div {
+    animation: none;
+  }
+}
+.flv-controls {
+  grid-template-columns: 0.45fr 0.65fr 1.5fr;
+}
+.flv-controls .flv-start {
+  color: #b4e880;
+  background: #293120;
+}
+.flv-controls .flv-sub {
+  color: #a4def1;
+}
+.flv-status {
+  display: block;
+  text-align: center;
+  color: #b9b9bd;
+  font-size: 0.65rem;
+  margin-bottom: 3px;
+}
+.flv-press,
+.flv-card {
+  background: #242429;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+.flv-pace-row,
+.flv-shots {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  font-size: 0.78rem;
+}
+.flv-bar {
+  height: 4px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #79c64e 39%, #83d5e8 39%);
+}
+.flv-press small {
+  display: block;
+  text-align: center;
+  color: #b9b9be;
+  font-size: 0.65rem;
+  margin: 3px 0;
+}
+.flv-shots span {
+  font-size: 0.71rem;
+  color: #c4c4c8;
+}
+.flv-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #1d1d1e;
+  border-radius: 10px;
+  padding: 3px;
+}
+.flv-tabs button {
+  background: none;
+}
+.flv-tabs button[aria-pressed="true"] {
+  background: #39393f;
+  box-shadow: inset 0 -2px #79c64e;
+}
+.flv-content {
+  padding-top: 5px;
+}
+.flv-card h2 {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #c1c1c7;
+  text-transform: uppercase;
+}
+.flv-group {
+  color: #a6da79;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  text-align: center;
+  font-weight: 750;
+  margin: 8px;
+}
+.flv-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  padding: 5px;
+  border-bottom: 1px solid #333339;
+  font-size: 0.7rem;
+}
+.flv-card h3:not(.flv-group) {
+  font-size: 0.76rem;
+  color: #ccc;
+}
+.flv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.58rem, 2.05vw, 0.84rem);
+  text-align: center;
+}
+.flv-table :is(td, th) {
+  border-bottom: 1px solid #333339;
+  padding: 4px 2px;
+}
+.flv-table tr.flv-current {
+  background: #273e2a;
+}
+.flv-teamcell :is(span, img, svg) {
+  vertical-align: middle;
+}
+.flv-key,
+.flv-empty {
+  color: #bfc0c3;
+  font-size: 0.72rem;
+  text-align: center;
+}
+.flv-pitch {
+  min-height: 170px;
+  border-radius: 10px;
+  background: #245c35;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.flv-pitch span {
+  font-size: 4rem;
+  color: #b4d9b1;
+}
+.flv-dialog {
+  background: #242429;
+  color: white;
+  border: 1px solid #4a4a4c;
+  border-radius: 10px;
+  max-width: calc(100vw - 24px);
+}
+.flv-dialog::backdrop {
+  background: #0009;
+}
+.flv-field-tabs button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.flv .flv-pitch {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2/3;
+  box-sizing: border-box;
+  max-width: 590px;
+  margin: 6px auto;
+  min-height: 390px;
+  padding: 12% 2% 3%;
+  background: repeating-linear-gradient(#1c3c24 0 9%, #1e4126 9% 18%);
+  overflow: hidden;
+}
+.flv-pitch:before {
+  content: "";
+  position: absolute;
+  inset: 2.5%;
+  border: 2px solid #b9d4b373;
+  border-radius: 6px;
+  z-index: -1;
+}
+.flv-pitch :is(.flv-mid, .flv-circle, .flv-area, .flv-small-area) {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #b9d4b373;
+}
+.flv-pitch .flv-mid {
+  left: 2.5%;
+  right: 2.5%;
+  top: 50%;
+  height: 0;
+}
+.flv-pitch .flv-circle {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  width: 27%;
+  aspect-ratio: 1;
+}
+.flv-area,
+.flv-small-area {
+  left: 50%;
+  translate: -50% 0;
+  width: 61%;
+  height: 13%;
+}
+.flv-small-area {
+  width: 37%;
+  height: 6.5%;
+}
+.flv-upper {
+  top: 2.5%;
+}
+.flv-lower {
+  bottom: 2.5%;
+}
+.flv-pitch-label {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  font-size: 0.67rem;
+  color: #c4d4bf;
+}
+.flv-line {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 3px;
+  z-index: 1;
+}
+.flv .flv-player {
+  display: grid;
+  justify-items: center;
+  padding: 2px;
+  background: transparent;
+  overflow-wrap: anywhere;
+  max-width: 25%;
+  font-size: clamp(0.56rem, 2.3vw, 0.78rem);
+  font-weight: 700;
+}
+.flv-pitch .flv-shirt {
+  position: relative;
+  width: clamp(22px, 7vw, 41px);
+  font-size: inherit;
+  color: #eee;
+}
+.flv-pitch .flv-shirt.flv-away {
+  color: #779ae3;
+}
+.flv-shirt svg {
+  display: block;
+  width: 100%;
+}
+.flv-shirt strong {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  background: #121a13;
+  border-radius: 50%;
+  padding: 2px 3px;
+  color: #fff;
+}
+.flv-pitch :is(.flv-pname, .flv-prole) {
+  color: #fff;
+  background: #112716ed;
+  border-radius: 4px;
+  padding: 1px 3px;
+  line-height: 1;
+  max-width: 100%;
+  font-size: inherit;
+}
+.flv-pitch .flv-prole {
+  color: #a7db83;
+  font-size: 0.57rem;
+}
+.flv-pitch .flv-hotspot {
+  position: absolute;
+  top: 18%;
+  left: 14%;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: #77160d;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 850;
+  isolation: isolate;
+}
+.flv-hotspot:before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #da311cb8,
+    #ee8b2799 35%,
+    #e3a33555 53%,
+    transparent 74%
+  );
+  z-index: -1;
+}
+.flv-controls {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.6fr);
+}
+.flv-controls > button {
+  min-width: 0;
+  padding-inline: 0.18rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(0.68rem, 2.85vw, 0.94rem);
+}
+.flv-controls > button,
+.flv-field-tabs button {
+  min-height: 42px;
+}
+.flv-team > img {
+  width: 22px;
+  height: 22px;
+}
+.flv .flv-player .flv-pname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .flv-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flv-score {
+    min-height: 62px;
+  }
+  .flv-hero .flv-preview {
+    margin-bottom: 9px;
+  }
+}
+/* Calibrated against the 652-wide Campo and 590-wide Rodada captures. */
+.flv-hero {
+  position: relative;
+  box-sizing: border-box;
+  height: clamp(195px, 59.5vw, 270px);
+  padding: 7px 8px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    linear-gradient(#0e0d10b8, #1210167a 52%, #0d0c11f7),
+    url(stadium.svg) center 57% / cover;
+}
+.flv-top {
+  padding: 3px 9px;
+  min-height: 40px;
+  background: #0b0a0bbc;
+  border-radius: 11px;
+  gap: 9px;
+}
+.flv-top > button {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  margin: 0;
+  background: #141416af;
+  width: 33px;
+}
+.flv-clock {
+  width: 37px;
+  height: 37px;
+  font-size: 0.81rem;
+  grid-template-rows: 1fr auto;
+  padding: 4px 0;
+}
+.flv-clock small {
+  line-height: 1;
+  font-size: 0.48rem;
+}
+.flv-league {
+  font-size: 0.73rem;
+  margin: 0;
+  text-align: left;
+}
+.flv-league small {
+  font-size: 0.61rem;
+  color: #bbb8c0;
+}
+.flv-score {
+  min-height: 81px;
+  gap: 7px;
+  max-width: 95%;
+}
+.flv-team {
+  position: relative;
+}
+.flv-score .flv-local {
+  flex-direction: row-reverse;
+}
+.flv-score .flv-team {
+  font-size: 0.82rem;
+  gap: 5px;
+}
+.flv-score .flv-team > .fl-real-crest {
+  width: 26px;
+  height: 29px;
+  object-fit: contain;
+}
+.flv-rank {
+  position: absolute;
+  top: 100%;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.flv-local .flv-rank {
+  right: 6px;
+}
+.flv-visiting .flv-rank {
+  left: 6px;
+}
+.flv-num {
+  line-height: 1.25;
+  padding: 6px 11px;
+}
+.flv-hero .flv-preview {
+  margin: auto 0 4px;
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  color: #b4c3ab;
+}
+.flv-venue,
+.flv-weather {
+  margin: 2px 0;
+  font-size: 0.65rem;
+  background: #0d0d10af;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.flv-body {
+  padding: 8px clamp(7px, 2.6vw, 15px);
+}
+.flv-events {
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.flv-events div {
+  height: clamp(65px, 20.7vw, 92px);
+  font-size: 0.75rem;
+  background: #242428;
+}
+.flv-controls {
+  grid-template-columns: 0.55fr 0.83fr 0.55fr 2.27fr !important;
+  gap: 6px;
+}
+.flv-controls > button {
+  min-height: 36px;
+}
+.flv-controls {
+  margin-bottom: 6px;
+}
+.flv-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.flv-press {
+  min-height: 78px;
+  margin: 6px 2px;
+  padding: 10px 12px;
+  display: grid;
+  align-content: space-between;
+}
+.flv-bar {
+  height: 6px;
+  max-width: 212px;
+  width: 100%;
+  justify-self: center;
+}
+.flv-press > small:before {
+  content: "";
+  display: block;
+  width: 65%;
+  height: 3px;
+  margin: 0 auto 2px;
+  background: linear-gradient(90deg, #9b76d3 4%, #e6dfeb 4%);
+  border-radius: 3px;
+}
+.flv-shots,
+.flv-pace-row {
+  font-size: 0.8rem;
+}
+.flv-tabs {
+  min-height: 45px;
+  padding: 4px;
+}
+.flv-tabs button[aria-pressed="true"] {
+  position: relative;
+  box-shadow: none;
+}
+.flv-tabs button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 3px;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #83c667;
+}
+.flv-content {
+  padding-top: 13px;
+}
+.flv-card {
+  padding: 10px 8px 9px;
+  margin-bottom: 14px;
+}
+.flv-result {
+  padding: 7px 3px;
+}
+.flv-table :is(th, td) {
+  padding: 8px 2px;
+  font-size: 0.68rem;
+}
+.flv-teamcell {
+  text-align: left;
+}
+.flv-teamcell > span {
+  margin-left: 3px;
+}
+@media (max-width: 350px) {
+  .flv-controls > button {
+    min-height: 36px;
+  }
+  .flv-top {
+    min-height: 36px;
+  }
+  .flv-score {
+    min-height: 68px;
+  }
+}

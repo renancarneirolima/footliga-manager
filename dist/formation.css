@@ -1,0 +1,99 @@
+.foot-formation {
+  box-sizing: border-box;
+  width: min(92vw, 34rem);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0 0.85rem 0.85rem;
+  overflow: auto;
+  border: 1px solid #363639;
+  border-radius: 1rem;
+  background: #1d1d20;
+  color: #f5f5f5;
+  box-shadow: 0 20px 80px #0008;
+}
+.foot-formation::backdrop {
+  background: #000b;
+}
+.foot-formation header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1d1d20;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr 2.25rem;
+  align-items: center;
+  padding: 0.7rem 0;
+}
+.foot-formation h2,
+.foot-formation h3 {
+  margin: 0;
+  text-transform: uppercase;
+  color: #b9b9c0;
+}
+.foot-formation h2 {
+  grid-column: 2;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+.foot-formation h3 {
+  font-size: 0.8rem;
+  margin: 0.3rem 0 0.5rem;
+}
+.foot-formation button {
+  border: 1px solid #3e3e43;
+  border-radius: 0.55rem;
+  background: #26262a;
+  color: #ececf0;
+  padding: 0.55rem 0.3rem;
+  min-width: 0;
+  min-height: 2.55rem;
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 650;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.foot-formation [data-close] {
+  grid-column: 3;
+  padding: 0.2rem;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.foot-formation button:focus-visible {
+  outline: 2px solid #89d763;
+  outline-offset: 2px;
+}
+.foot-formation button[aria-pressed="true"] {
+  border-color: #89d763;
+  color: white;
+  background: #213a27;
+}
+.foot-formation small,
+.foot-formation p {
+  display: block;
+  color: #b9b9c0;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.foot-formation p[hidden] {
+  display: none;
+}
+.ffm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.ffm-wide {
+  grid-column: span 2;
+}
+.ffm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.7rem 0 0.45rem;
+}
+.ffm-head button {
+  padding: 0.35rem 0.65rem;
+  min-height: 2rem;
+}

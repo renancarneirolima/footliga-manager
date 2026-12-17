@@ -1,0 +1,151 @@
+.fl-market {
+  --fm-accent: #83ce55;
+  max-width: 800px;
+  min-height: calc(100dvh - 5rem);
+  margin: auto;
+  color: #f5f6f5;
+  background: #151517;
+  display: flex;
+  flex-direction: column;
+}
+.fl-market * {
+  box-sizing: border-box;
+}
+.fl-market button,
+.fl-market select {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fl-market header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-bottom: 1px solid #343438;
+}
+.fl-market header svg {
+  color: var(--fm-accent);
+  flex: none;
+}
+.fl-market h1 {
+  font-size: clamp(1.25rem, 5vw, 1.9rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  margin: 0;
+}
+.fl-market p {
+  margin: 0;
+  color: #acacb4;
+}
+.fm-body {
+  padding: 1rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.fm-status,
+.fm-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.fm-status p,
+.fm-field select {
+  flex: 1;
+  min-width: 0;
+}
+.fm-status button,
+.fm-field select {
+  background: #232328;
+  border: 1px solid #3b3b42;
+  border-radius: 0.65rem;
+  padding: 0.65rem;
+}
+.fm-status button {
+  white-space: nowrap;
+}
+.fm-field {
+  font-weight: 700;
+}
+.fm-note,
+#fm-info {
+  font-size: 0.88rem;
+}
+#fm-info {
+  background: #202025;
+  border-radius: 0.65rem;
+  padding: 0.65rem;
+}
+.fm-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  background: #1e1e21;
+  border-radius: 0.8rem;
+  padding: 0.25rem;
+}
+.fm-switch button {
+  background: none;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.25rem;
+  font-weight: 700;
+  position: relative;
+}
+.fm-switch button[aria-pressed="true"] {
+  background: #37373d;
+}
+.fm-switch button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0.2rem;
+  left: calc(50% - 0.55rem);
+  width: 1.1rem;
+  height: 0.16rem;
+  border-radius: 10px;
+  background: var(--fm-accent);
+}
+.fm-results {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+.fm-empty {
+  text-align: center;
+  max-width: 26rem;
+}
+.fm-empty div {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  color: #a4a4ac;
+  background: #232328;
+}
+.fm-all {
+  display: block;
+}
+.fm-all section {
+  margin: 0.85rem 0;
+  padding: 0.7rem 0.8rem;
+  background: #232328;
+  border-radius: 0.65rem;
+}
+.fm-all h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #daebd3;
+}
+.fm-all ul {
+  margin: 0.35rem 0;
+  padding-left: 1rem;
+}
+.fm-all li {
+  margin: 0.3rem 0;
+}

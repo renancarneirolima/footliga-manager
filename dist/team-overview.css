@@ -1,0 +1,87 @@
+.fl-team-overview {
+  max-width: 800px;
+  margin: auto;
+  color: #f5f5f6;
+  background: #161618;
+  padding: 0 0.9rem 1rem;
+}
+.fl-team-overview header {
+  padding: 1rem 0;
+  border-bottom: 1px solid #37373a;
+}
+.fl-team-overview h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font-style: italic;
+  font-size: clamp(1.2rem, 5vw, 1.85rem);
+  font-weight: 900;
+}
+.fl-team-overview h2 {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: #b9b9c0;
+}
+.fl-team-overview p,
+.fl-team-overview small {
+  margin: 0.25rem 0;
+  color: #b9b9c0;
+}
+.fl-team-overview section {
+  padding: 0.85rem;
+  margin: 0.6rem 0;
+  background: #222225;
+  border: 1px solid #343438;
+  border-radius: 0.65rem;
+}
+.ft-fixtures article {
+  border-top: 1px solid #353538;
+  padding: 0.6rem 0;
+}
+.ft-fixtures small {
+  display: block;
+}
+.ft-outcome {
+  display: flex;
+  gap: 2px;
+  height: 0.3rem;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.ft-outcome i {
+  background: #80cd5b;
+}
+.ft-outcome i:nth-child(2) {
+  background: #d7b456;
+}
+.ft-outcome i:nth-child(3) {
+  background: #d47777;
+}
+.ft-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.ft-stats p {
+  background: #303033;
+  border-radius: 0.3rem;
+  padding: 0.35rem;
+  font-size: 0.85rem;
+}
+.ft-stats strong {
+  display: block;
+  color: #9bdd7f;
+  font-size: 1.15rem;
+}
+.fl-team-overview button {
+  margin-top: 0.4rem;
+  border: 1px solid #3d5841;
+  background: #244032;
+  color: #c7f0b5;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font: inherit;
+}

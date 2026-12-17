@@ -1,0 +1,302 @@
+.fy {
+  background: #151517;
+  color: #f7f7f8;
+  max-width: 980px;
+  margin: auto;
+  min-height: 100dvh;
+  padding-bottom: 4.5rem;
+}
+.fy button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+.fy button:focus-visible,
+.fy input:focus-visible {
+  outline: 2px solid #a6e387;
+}
+.fy-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-bottom: 1px solid #404043;
+}
+.fy-header h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font-style: italic;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  font-weight: 900;
+}
+.fy-header button,
+.fy-tools button,
+.fy-staff {
+  background: #242429;
+  border: 1px solid #424247;
+  border-radius: 9px;
+  padding: 8px;
+}
+.fy-header button:last-child {
+  margin-left: auto;
+}
+.fy-content {
+  padding: 8px;
+}
+.fy-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.fy-stats > div,
+.fy-row,
+.fy-bar,
+.fy-scout {
+  background: #1d1d1d;
+  border-radius: 10px;
+}
+.fy-stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+}
+.fy-stats small,
+.fy-tools,
+.fy-minor,
+.fy-score,
+.fy-note {
+  color: #b7b7bd;
+}
+.fy-staff {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 6px;
+  font-weight: 720 !important;
+}
+.fy-tools {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0 4px;
+  font-size: 0.71rem;
+}
+.fy-tools strong {
+  margin-right: auto;
+  text-transform: uppercase;
+}
+.fy-tools button {
+  padding: 5px;
+}
+.fy-status {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #a6dc82;
+}
+.fy-status:empty {
+  display: none;
+}
+.fy-bar {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  margin: 4px 0;
+  padding: 3px;
+}
+.fy-bar button {
+  flex: 1 0 auto;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: #b7b7bd;
+  padding: 8px 4px;
+  font-size: clamp(0.59rem, 2.2vw, 0.95rem);
+  white-space: nowrap;
+}
+.fy-bar button[aria-pressed="true"] {
+  background: #38383e;
+  color: #fff;
+  position: relative;
+}
+.fy-bar button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 38%;
+  right: 38%;
+  height: 2px;
+  background: #79c64e;
+}
+.fy-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+.fy-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  min-height: 42px;
+}
+.fy-main {
+  flex: 1;
+  min-width: 0;
+}
+.fy-primary,
+.fy-minor {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fy-primary strong {
+  font-size: clamp(0.68rem, 2.9vw, 1rem);
+  overflow-wrap: anywhere;
+}
+.fy-minor {
+  font-size: 0.64rem;
+  white-space: nowrap;
+}
+.fy-trait {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fy-age {
+  color: #a6dc82;
+}
+.fy-position {
+  font-size: 0.65rem;
+  background: #36363b;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-weight: 750;
+}
+.fy-G {
+  background: #423616;
+  color: #fbd549;
+}
+.fy-PE {
+  background: #452529;
+  color: #ff9393;
+}
+.fy-heart {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #bcbcc0 !important;
+}
+.fy-heart[aria-pressed="true"] {
+  color: #ef818e !important;
+}
+.fy-avatar {
+  flex: none;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  background: #2b2b31;
+  display: grid;
+  place-items: center;
+  font-size: 0.56rem;
+  font-weight: 800;
+}
+.fy-score {
+  font-size: 0.64rem;
+  white-space: nowrap;
+  text-align: right;
+}
+.fy-stars {
+  color: #ffd345;
+  margin-left: 4px;
+}
+.fy-growth {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+}
+.fy-growth progress {
+  width: 36px;
+  height: 5px;
+  accent-color: #79c64e;
+}
+.fy-trial {
+  margin-top: 10px;
+  border-top: 1px solid #3b3b3f;
+  padding-top: 6px;
+}
+.fy-trial h2 {
+  font-size: 0.85rem;
+  color: #b7b7bd;
+  margin: 2px;
+}
+.fy-trial .fy-trial-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: #79c64e;
+  color: #13180e;
+  font-weight: 850;
+  padding: 10px;
+}
+@media (max-width: 679px) {
+  .fy-content {
+    padding: 2.2vw 2.4vw;
+  }
+  .fy-header {
+    min-height: clamp(43px, 12vw, 58px);
+  }
+  .fy-header h1 {
+    font-size: clamp(1.1rem, 4.8vw, 1.5rem);
+  }
+  .fy-stats > div {
+    min-height: clamp(44px, 11.5vw, 54px);
+    justify-content: start;
+    align-content: center;
+  }
+  .fy-stats small {
+    font-size: 0.63rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fy-stats strong {
+    font-size: 0.83rem;
+  }
+  .fy-staff {
+    min-height: 40px;
+  }
+  .fy-bar {
+    min-height: 42px;
+    align-items: stretch;
+  }
+  .fy-bar button {
+    font-weight: 600;
+  }
+  .fy-list {
+    gap: 4px;
+  }
+  .fy-row {
+    min-height: clamp(49px, 12.85vw, 62px);
+    padding-inline: 2.5vw;
+    gap: 2.2vw;
+  }
+  .fy-avatar {
+    width: clamp(30px, 8.7vw, 44px);
+    height: clamp(30px, 8.7vw, 44px);
+    object-fit: cover;
+  }
+  .fy-primary strong {
+    font-size: clamp(0.74rem, 3.15vw, 0.96rem);
+  }
+  .fy-minor,
+  .fy-score {
+    font-size: clamp(0.52rem, 2.08vw, 0.69rem);
+  }
+  .fy-trial {
+    padding-inline: 2px;
+  }
+  .fy-trial .fy-trial-btn {
+    min-height: 46px;
+  }
+}

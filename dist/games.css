@@ -1,0 +1,125 @@
+.fg-page {
+  min-height: 100svh;
+  background: #15151a;
+  color: #f7f7f8;
+  padding: 0 0 74px;
+}
+.fg-shell {
+  width: min(100%, 680px);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 15px;
+}
+.fg-shell header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #232329;
+  border-radius: 12px;
+  padding: 13px;
+}
+.fg-shell header span {
+  color: #9ae471;
+  font-size: 23px;
+}
+.fg-shell h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font: italic 950 clamp(21px, 5vw, 31px) / 1 system-ui;
+}
+.fg-tabs,
+.fg-stats,
+.fg-calendar {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+}
+.fg-tabs {
+  grid-template-columns: 1fr 1fr;
+}
+.fg-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fg-tabs button,
+.fg-stats div,
+.fg-calendar {
+  background: #26262d;
+  border: 1px solid #3e3e46;
+  color: inherit;
+  border-radius: 9px;
+  text-align: center;
+  padding: 9px 3px;
+  font: inherit;
+}
+.fg-tabs button {
+  min-height: 44px;
+  cursor: pointer;
+}
+.fg-tabs button[aria-pressed="true"],
+.fg-calendar button {
+  background: #79c64e;
+  color: #131b10;
+  font-weight: 800;
+}
+.fg-stats div {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.fg-stats b {
+  display: block;
+  color: #a0e27c;
+  font-size: 19px;
+}
+.fg-note,
+.fg-fixture small {
+  color: #bdc0c7;
+  font-size: 11px;
+}
+.fg-month h2 {
+  font-size: 15px;
+  margin: 19px 0 8px;
+}
+.fg-fixture {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #25252c;
+  border: 1px solid #3c3c46;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 6px 0;
+}
+.fg-fixture time {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.fg-fixture strong {
+  font-size: 14px;
+}
+.fg-fixture small {
+  display: block;
+}
+.fg-next {
+  background: #213622;
+  border-color: #58894a;
+}
+.fg-fixture span {
+  color: #a2d888;
+}
+.fg-calendar {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  font-size: 12px;
+  padding: 7px;
+  align-items: center;
+}
+.fg-calendar button,
+.fg-calendar span {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+}
+.fg-calendar button {
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}

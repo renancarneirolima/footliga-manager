@@ -1,0 +1,125 @@
+.fp-screen {
+  min-height: 100svh;
+  background: #0a100c url("./stadium.svg") center/cover fixed;
+  color: #f8f9f6;
+  box-sizing: border-box;
+  padding-bottom: 65px;
+}
+.fp-wrap {
+  width: min(100%, 620px);
+  margin: auto;
+  padding: clamp(22px, 6vh, 70px) 16px 24px;
+  box-sizing: border-box;
+}
+.fp-hero {
+  text-align: center;
+  padding: 20px 10px 24px;
+  text-shadow: 0 2px 8px #000;
+}
+.fp-shield {
+  position: relative;
+  width: 65px;
+  height: 75px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+.fp-shield svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fp-shield b {
+  position: relative;
+  font-size: 15px;
+}
+.fp-hero p {
+  margin: 8px 0;
+  font-weight: 800;
+}
+.fp-hero h1 {
+  font-size: clamp(58px, 18vw, 103px);
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  margin: 10px 0;
+  color: #82d751;
+  font-weight: 950;
+}
+.fp-hero small,
+.fp-metrics small {
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #c4cbc4;
+}
+.fp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin: 8px 0 14px;
+}
+.fp-metrics div,
+.fp-match {
+  background: #232329;
+  border: 1px solid #3a3b41;
+  border-radius: 13px;
+  padding: 13px 7px;
+}
+.fp-metrics strong,
+.fp-metrics small {
+  display: block;
+}
+.fp-metrics strong {
+  font-size: 24px;
+  margin: 0 0 2px;
+}
+.fp-match {
+  padding: 16px;
+  text-align: center;
+}
+.fp-match h2 {
+  margin: 8px 0;
+  font-size: 23px;
+}
+.fp-match p {
+  margin: 8px 0 16px;
+}
+.fp-tag {
+  color: #a5eb84;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.fp-vs {
+  color: #9fd87e;
+  padding: 0 6px;
+}
+.fp-note {
+  font-size: 14px;
+  color: #c4cbc4;
+}
+.fp-match button {
+  width: 100%;
+  padding: 12px 6px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 800;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fp-match button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.fp-primary {
+  background: #79c64e;
+  color: #172012;
+}
+.fp-secondary {
+  background: #34343b;
+  color: #f8f9f6;
+  margin-top: 8px;
+}

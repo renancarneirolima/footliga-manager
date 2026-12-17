@@ -1,0 +1,239 @@
+.ft-staff {
+  background: #151517;
+  color: #fff;
+  max-width: 980px;
+  margin: auto;
+  min-height: 100dvh;
+  padding-bottom: 4.6rem;
+}
+.ft-staff button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+.ft-staff button:focus-visible {
+  outline: 2px solid #9ada75;
+}
+.ft-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #38383a;
+  padding: 10px 8px;
+}
+.ft-head h1 {
+  text-transform: uppercase;
+  font-style: italic;
+  font-size: clamp(0.85rem, 3.95vw, 1.55rem);
+  margin: 0;
+  font-weight: 900;
+}
+.ft-head .ft-back {
+  background: none;
+  border: 0;
+  padding: 3px 5px;
+}
+.ft-cash {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+  color: #afe575;
+}
+.ft-cash small {
+  color: #b6b6bb;
+  font-size: 0.6rem;
+}
+.ft-body {
+  padding: 10px;
+}
+.ft-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #1d1d1d;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+.ft-tabs button {
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  color: #b8b8bd;
+  font-size: 0.84rem;
+}
+.ft-tabs button[aria-pressed="true"] {
+  background: #38383e;
+  color: white;
+  box-shadow: inset 0 -2px #79c64e;
+}
+.ft-muted,
+.ft-description {
+  color: #bcbcc2;
+  font-size: 0.77rem;
+  line-height: 1.35;
+}
+.ft-description {
+  margin: 5px 7px 9px;
+}
+.ft-note {
+  text-align: center;
+  margin-top: 14px;
+}
+.ft-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #242429;
+  border: 1px solid #36363a;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 6px;
+}
+.ft-card h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.ft-column {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ft-card strong {
+  font-size: 0.85rem;
+}
+.ft-role {
+  color: #99d86e;
+}
+.ft-stars {
+  color: #ffce38;
+  font-size: 0.75rem;
+}
+.ft-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #333339;
+  font-size: 0.72rem;
+  color: #e0e0e0;
+  font-weight: 800;
+}
+.ft-actions {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ft-actions button {
+  font-size: 0.72rem;
+  background: #151517;
+  border: 1px solid #46464c;
+  border-radius: 7px;
+  padding: 5px;
+}
+.ft-actions .ft-danger {
+  color: #ff9999;
+  border-color: #ef8383;
+}
+.ft-pay {
+  justify-content: space-between;
+}
+.ft-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+.ft-filters button,
+.ft-country select {
+  background: #242429;
+  border: 1px solid #38383d;
+  border-radius: 7px;
+  padding: 6px 2px;
+  font-size: 0.72rem;
+  color: #eee;
+}
+.ft-filters button[aria-pressed="true"] {
+  background: #38383e;
+  box-shadow: inset 0 -2px #79c64e;
+}
+.ft-country {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+}
+.ft-country select {
+  flex: 1;
+  padding: 7px;
+}
+.ft-avatar:is(img) {
+  height: clamp(46px, 14vw, 64px);
+  width: clamp(40px, 12vw, 54px);
+  object-fit: contain;
+  background: #232328;
+  border-radius: 6px;
+}
+@media (max-width: 679px) {
+  .ft-head {
+    min-height: clamp(49px, 15.8vw, 70px);
+    padding-inline: 3%;
+  }
+  .ft-body {
+    padding: 3vw;
+  }
+  .ft-head .ft-back {
+    min-height: 40px;
+    min-width: 25px;
+  }
+  .ft-tabs {
+    min-height: 45px;
+  }
+  .ft-head h1 {
+    font-size: clamp(0.92rem, 4.4vw, 1.34rem);
+  }
+  .ft-card {
+    padding: 2.65vw;
+    gap: 3.3vw;
+  }
+  .ft-card:not(.ft-pay):not(.ft-advice) {
+    min-height: clamp(102px, 28vw, 133px);
+  }
+  .ft-advice {
+    min-height: clamp(132px, 38vw, 170px);
+  }
+  .ft-advice .ft-column {
+    gap: 6px;
+  }
+  .ft-actions button {
+    min-height: 32px;
+    padding-inline: 9px;
+  }
+  .ft-role {
+    font-size: 0.72rem;
+  }
+  .ft-description {
+    font-size: 0.69rem;
+  }
+  .ft-tabs button[aria-pressed="true"] {
+    box-shadow: none;
+    position: relative;
+  }
+  .ft-tabs button[aria-pressed="true"]:after {
+    content: "";
+    position: absolute;
+    width: 21px;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 3px;
+    border-radius: 2px;
+    background: #79c64e;
+  }
+}

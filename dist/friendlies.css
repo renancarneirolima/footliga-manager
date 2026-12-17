@@ -1,0 +1,125 @@
+.fl-friend {
+  --ff-green: #85d15d;
+  max-width: 800px;
+  margin: auto;
+  background: #161618;
+  color: #f4f5f5;
+}
+.fl-friend header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid #39393d;
+}
+.fl-friend h1 {
+  font-size: clamp(1.15rem, 4.7vw, 1.85rem);
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 900;
+  margin: 0;
+}
+.fl-friend button,
+.fl-friend select,
+.fl-friend input {
+  background: #242429;
+  color: inherit;
+  border: 1px solid #3a3a40;
+  border-radius: 0.65rem;
+  font: inherit;
+  padding: 0.6rem;
+  min-width: 0;
+}
+.fl-friend button {
+  cursor: pointer;
+}
+.fl-friend button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ff-tools {
+  padding: 0.65rem 0.85rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.ff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+.ff-grid label {
+  background: #242429;
+  border: 1px solid #3a3a40;
+  border-radius: 0.65rem;
+  display: grid;
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+  color: #b9b9c2;
+  font-size: 0.78rem;
+}
+.ff-grid label select {
+  border: 0;
+  padding: 0.25rem 0;
+  color: #f4f5f5;
+  font-size: 1rem;
+  font-weight: 750;
+}
+.ff-where {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+.ff-where button[aria-pressed="true"] {
+  background: #20412b;
+  border-color: #315338;
+}
+.ff-label,
+.ff-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0.65rem 0.95rem;
+}
+.ff-label {
+  background: #242429;
+  color: #b9b9c2;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.ff-list button {
+  background: none;
+  border-bottom: 1px solid #343438;
+}
+.ff-list button[aria-pressed="true"] {
+  background: #223b2a;
+  box-shadow: inset 3px 0 var(--ff-green);
+}
+.ff-list small {
+  display: block;
+  color: #b9b9c2;
+}
+.ff-list strong {
+  color: var(--ff-green);
+}
+.fl-friend footer {
+  padding: 1rem;
+  text-align: center;
+  background: #1e1e21;
+  color: #b9b9c2;
+}
+.fl-friend footer button {
+  width: 100%;
+  background: var(--ff-green);
+  color: #172516;
+  font-weight: 850;
+}
+.fl-friend [data-note] {
+  padding: 0 1rem;
+  color: #b9b9c2;
+}

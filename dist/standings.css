@@ -1,0 +1,136 @@
+.fst-page {
+  max-width: 60rem;
+  margin: auto;
+  padding: 1rem 0.65rem 6rem;
+  color: #eaf5f0;
+}
+.fst-page header,
+.fst-tabs,
+.fst-selects {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+.fst-page header {
+  justify-content: space-between;
+}
+.fst-page h1 {
+  font-size: 1.15rem;
+}
+.fst-page button,
+.fst-page select {
+  background: #15262b;
+  color: inherit;
+  border: 1px solid #49625e;
+  border-radius: 0.4rem;
+  padding: 0.45rem;
+}
+.fst-selects label {
+  width: 50%;
+  font-size: 0.75rem;
+}
+.fst-selects select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.fst-tabs {
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+.fst-tabs button {
+  flex: 1 0 auto;
+  font-size: 0.7rem;
+}
+.fst-tabs button[aria-pressed="true"] {
+  background: #b6f584;
+  color: #172119;
+}
+.fst-caption {
+  color: #afc5bd;
+  font-size: 0.7rem;
+}
+.fst-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+.fst-page th,
+.fst-page td {
+  padding: 0.38rem 0.08rem;
+  text-align: center;
+  border-bottom: 1px solid #284441;
+}
+.fst-page th:nth-child(2),
+.fst-page td:nth-child(2) {
+  text-align: left;
+}
+.fst-page thead {
+  background: #19322e;
+}
+.fst-page tbody tr:nth-child(even) {
+  background: #142825;
+}
+.fst-page tbody tr.fst-player {
+  color: #d9ffce;
+  background: #284b32;
+  font-weight: 700;
+}
+@media (max-width: 350px) {
+  .fst-page table {
+    font-size: 0.66rem;
+  }
+  .fst-page td:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+}
+.fst-page {
+  color: var(--text);
+  padding: 0 12px 6rem;
+}
+.fst-page header {
+  padding: 8px 3px;
+  min-height: 51px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.fst-page h1,
+.fa-page h1 {
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  font-weight: 900;
+  margin: 0;
+}
+.fst-page :is(button, select) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.fst-page .fst-tabs {
+  gap: 2px;
+  background: #1d1d1f;
+  border-radius: 8px;
+  padding: 3px;
+}
+.fst-tabs button {
+  background: transparent;
+  border: none;
+}
+.fst-tabs button[aria-pressed="true"] {
+  color: var(--text);
+  background: #39383d;
+  box-shadow: inset 0 -2px var(--accent);
+}
+.fst-page thead {
+  background: #1c1c1e;
+}
+.fst-page tbody tr:nth-child(even) {
+  background: #1c1c1e;
+}
+.fst-page :is(td, th) {
+  border-color: #303034;
+}
+.fst-caption {
+  color: var(--muted);
+}

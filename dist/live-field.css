@@ -1,0 +1,130 @@
+.fvl-field-dialog {
+  width: min(calc(100vw - 14px), 700px);
+  max-width: none;
+  max-height: calc(100dvh - 30px);
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid #35353b;
+  border-radius: 14px;
+  background: #1d1d1f;
+  color: #f7f7f8;
+  overscroll-behavior: contain;
+}
+.fvl-field-dialog::backdrop {
+  background: #000b;
+}
+.fvl-field-dialog button {
+  font: inherit;
+  color: inherit;
+  background: #28282c;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px;
+  cursor: pointer;
+}
+.fvl-field-dialog button:focus-visible {
+  outline: 2px solid #a8e186;
+  outline-offset: 1px;
+}
+.fvl-head,
+.fvl-score {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #38383f;
+  padding: 8px;
+}
+.fvl-head {
+  background: #242429;
+}
+.fvl-head small {
+  font-size: 0.62rem;
+  color: #bfbfc4;
+  margin-right: auto;
+}
+.fvl-head .fvl-swaps {
+  background: #34462f;
+  color: #cae5ae;
+  font-size: 0.75rem;
+}
+.fvl-score {
+  justify-content: center;
+  text-align: center;
+}
+.fvl-scoreline {
+  font-size: 1.18rem;
+  white-space: nowrap;
+}
+.fvl-team {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: 0.71rem;
+  overflow-wrap: anywhere;
+}
+.fvl-team :is(img, svg) {
+  flex: none;
+  max-width: 18px;
+}
+.fvl-tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--fvl-columns, 4), minmax(0, 1fr));
+  gap: 3px;
+}
+.fvl-tabs button {
+  background: transparent;
+  font-size: clamp(0.6rem, 2.45vw, 0.9rem);
+  padding: 8px 2px;
+  overflow-wrap: anywhere;
+}
+.fvl-tabs button[aria-current] {
+  background: #213a23;
+  color: #c7edae;
+}
+.fvl-tabs button[aria-pressed="true"] {
+  background: #38383e;
+  box-shadow: inset 0 -2px #79c64e;
+}
+.fvl-field-body {
+  padding: 7px;
+}
+.fvl-field-body .fvl-edit {
+  background: #79c64e;
+  color: #152011;
+  width: 100%;
+  font-weight: 850;
+  padding: 9px;
+  font-size: 0.86rem;
+}
+.fvl-picker {
+  margin-top: 5px;
+}
+.fvl-field-dialog .flv-pitch {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2/3;
+  box-sizing: border-box;
+  min-height: 330px;
+  padding: 11% 2% 3%;
+  background: repeating-linear-gradient(#1c3c24 0 9%, #1e4126 9% 18%);
+  overflow: hidden;
+}
+.fvl-field-dialog .flv-pitch .flv-player {
+  display: grid;
+  justify-items: center;
+  background: transparent;
+  font-size: 0.65rem;
+  padding: 1px;
+  max-width: 26%;
+}
+.fvl-footnote {
+  font-size: 0.7rem;
+  color: #c1c1c3;
+  margin: 0;
+  text-align: center;
+}

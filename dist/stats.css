@@ -1,0 +1,211 @@
+.fst-screen {
+  min-height: 100svh;
+  background: #15151a;
+  color: #f5f5f7;
+  padding: 0 0 74px;
+}
+.fst-wrap {
+  width: min(100%, 900px);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 12px;
+}
+.fst-wrap h1 {
+  margin: 0 0 12px;
+  padding: 14px;
+  border-radius: 11px;
+  background: #232329;
+  text-transform: uppercase;
+  font: italic 950 clamp(17px, 4.4vw, 30px) / 1.1 system-ui;
+}
+.fst-wrap h1 span {
+  color: #94dd68;
+  margin-right: 6px;
+}
+.fst-controls,
+.fst-tabs {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0;
+}
+.fst-controls label {
+  display: grid;
+  gap: 3px;
+  font-size: 10px;
+  color: #cacbd0;
+  flex: 1;
+  min-width: 0;
+}
+.fst-wrap select,
+.fst-tabs button {
+  background: #292930;
+  color: #f5f5f7;
+  border: 1px solid #44454d;
+  border-radius: 6px;
+  padding: 7px 5px;
+  font: inherit;
+  min-height: 34px;
+}
+.fst-tabs button {
+  font-size: clamp(9px, 2.35vw, 13px);
+  flex: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fst-tabs button[aria-pressed="true"] {
+  background: #79c64e;
+  color: #11190d;
+  font-weight: 800;
+}
+.fst-note {
+  color: #c5c7cb;
+  font-size: 11px;
+}
+.fst-scroll {
+  overflow-x: auto;
+  border: 1px solid #393942;
+  border-radius: 9px;
+}
+.fst-wrap table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+  font-size: clamp(9px, 2.5vw, 13px);
+  background: #232329;
+}
+.fst-wrap th,
+.fst-wrap td {
+  text-align: center;
+  padding: 6px 3px;
+  border-bottom: 1px solid #383840;
+}
+.fst-wrap tr th:first-child {
+  text-align: left;
+  padding-left: 7px;
+}
+.fst-wrap tbody tr:nth-child(even) {
+  background: #292930;
+}
+.fst-wrap tbody th small {
+  display: block;
+  color: #c1c4ca;
+  font-size: 0.88em;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.fst-wrap thead button {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 3px 0;
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fst-wrap .fst-force {
+  color: #b6e48a;
+  font-weight: 750;
+}
+.fst-wrap .fst-empty {
+  font-size: 13px;
+  padding: 16px;
+}
+.fst-screen {
+  background: #151517;
+}
+.fst-wrap {
+  padding: 0;
+}
+.fst-wrap h1 {
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid #343436;
+  padding: 14px 12px;
+}
+.fst-tip {
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: #aaa;
+  margin: 9px 11px;
+}
+.fst-controls,
+.fst-tabs {
+  margin-inline: 8px;
+}
+.fst-controls label {
+  font-size: 0.58rem;
+}
+.fst-tabs {
+  background: #1d1d1e;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 0;
+  overflow-x: auto;
+}
+.fst-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 7px;
+  font-size: 0.74rem;
+  color: #aaa;
+}
+.fst-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: #37373a;
+  position: relative;
+}
+.fst-tabs button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 22%;
+  width: 34%;
+  height: 2px;
+  background: #79c64e;
+}
+.fst-scroll {
+  border: 0;
+  border-radius: 0;
+}
+.fst-wrap tbody tr,
+.fst-wrap tbody tr:nth-child(even) {
+  background: #151517;
+}
+.fst-wrap tbody th,
+.fst-wrap tbody td {
+  border-color: #242426;
+  height: clamp(45px, 12.8vw, 57px);
+}
+.fst-wrap tbody th {
+  min-width: 116px;
+}
+.fst-wrap thead {
+  background: #242429;
+  color: #aaa;
+}
+.fst-wrap thead button {
+  font-weight: 650;
+}
+.fst-wrap .fst-force {
+  color: #ccc;
+}
+.fst-face {
+  width: clamp(25px, 7vw, 34px);
+  height: clamp(28px, 8.5vw, 38px);
+  border-radius: 40%;
+  object-fit: cover;
+  float: left;
+  margin-right: 4px;
+}
+.fst-wrap tbody th strong {
+  font-size: clamp(0.65rem, 2.86vw, 0.89rem);
+}
+.fst-wrap tbody th small {
+  font-size: 0.6rem;
+}
+.fst-wrap thead [aria-sort="ascending"],
+.fst-wrap thead [aria-sort="descending"] {
+  color: #91d368;
+}

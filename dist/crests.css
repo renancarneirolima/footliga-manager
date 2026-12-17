@@ -1,0 +1,26 @@
+.fl-real-crest {
+  display: inline-grid;
+  place-items: center;
+  object-fit: contain;
+  vertical-align: middle;
+  flex: none;
+  max-width: 100%;
+  line-height: 1;
+}
+.fl-crest-fallback {
+  box-sizing: border-box;
+  background: #353c43;
+  color: #d5e1e9;
+  border: 1px solid #59646c;
+  border-radius: 4px;
+  font-size: 0.58em;
+  font-weight: 800;
+}
+.fl-crest-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.fp-hero .fl-real-crest {
+  margin: auto;
+}

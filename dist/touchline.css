@@ -1,0 +1,149 @@
+.ftl-dialog {
+  box-sizing: border-box;
+  max-height: 93dvh;
+  width: min(96vw, 37rem);
+  padding: 0;
+  background: #1d1d20;
+  color: #f7f7fa;
+  border: 0;
+  border-radius: 0.9em;
+  overscroll-behavior: contain;
+}
+.ftl-dialog::backdrop {
+  background: #000b;
+}
+.ftl-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.62em 0.85em;
+  background: #27272d;
+  border-bottom: 1px solid #44444a;
+}
+.ftl-dialog header strong {
+  margin-right: auto;
+}
+.ftl-dialog button {
+  font: inherit;
+  color: inherit;
+  background: #27272d;
+  border: 1px solid #43434b;
+  border-radius: 0.55em;
+  cursor: pointer;
+}
+.ftl-dialog header button {
+  min-height: 38px;
+  min-width: 38px;
+}
+.ftl-dialog header .ftl-swaps {
+  background: #32452e;
+  padding: 0.25em 0.55em;
+}
+.ftl-swaps b,
+.ftl-score span:last-child {
+  color: #8ccc5e;
+}
+.ftl-score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.55em 0.3em;
+}
+.ftl-score span {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  min-width: 0;
+  font-size: 0.85em;
+}
+.ftl-score b {
+  font-size: 1.35em;
+  white-space: nowrap;
+}
+.ftl-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid #404047;
+}
+.ftl-tabs button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  min-height: 46px;
+  padding: 0.23em 0.1em;
+  color: #aaa9b1;
+}
+.ftl-tabs small {
+  display: block;
+  font-size: 0.72em;
+}
+.ftl-tabs button[aria-pressed="true"] {
+  background: #203c29;
+  color: #acf082;
+}
+.ftl-dialog main {
+  padding: 0.6em 0.7em;
+}
+.ftl-dialog h2 {
+  color: #c5c4cc;
+  font-size: 0.95em;
+  margin: 0.62em 0 0.26em;
+}
+.ftl-dialog p {
+  margin: 0.24em 0 0.6em;
+  color: #b4b3bc;
+  font-size: 0.83em;
+}
+.ftl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em;
+}
+.ftl-head button {
+  padding: 0.35em;
+  font-size: 0.8em;
+}
+.ftl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.37em;
+  margin-bottom: 0.52em;
+}
+.ftl-grid button {
+  display: grid;
+  grid-template-columns: 1.05em minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+  gap: 0.42em;
+  padding: 0.47em 0.4em;
+  min-height: 52px;
+  border-color: transparent;
+  line-height: 1.11;
+}
+.ftl-grid button i {
+  font-style: normal;
+  color: #aaa9b3;
+}
+.ftl-grid button b {
+  font-size: 0.9em;
+}
+.ftl-grid button small {
+  display: block;
+  font-size: 0.74em;
+  font-style: italic;
+  color: #b8b6c1;
+  margin-top: 0.16em;
+}
+.ftl-grid:last-child button:last-child {
+  grid-column: 1/-1;
+}
+.ftl-grid button[aria-pressed="true"] {
+  border-color: #83c952;
+  background: #263f2c;
+}
+.ftl-dialog button:focus-visible {
+  outline: 2px solid #9bdf69;
+  outline-offset: -2px;
+}

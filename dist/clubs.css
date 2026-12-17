@@ -1,0 +1,110 @@
+.fl-clubs {
+  background: #151517;
+  color: #f7f7fa;
+  min-height: 100dvh;
+}
+.fl-clubs header {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.85em 1em;
+  border-bottom: 1px solid #38383f;
+}
+.fl-clubs header h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.25em;
+}
+.fl-clubs header svg,
+.fcl-my {
+  color: #83cb56;
+}
+.fl-clubs output {
+  margin-left: auto;
+  color: #b4b3bc;
+  font-size: 0.88em;
+}
+.fl-clubs main {
+  max-width: 760px;
+  margin: auto;
+  padding: 0.5em 0.75em 5em;
+}
+.fcl-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: #202022;
+  border-radius: 0.7em;
+  padding: 0.22em 0.8em;
+  color: #aaa9b3;
+}
+.fcl-search input,
+.fcl-filters select {
+  font: inherit;
+  color: inherit;
+  min-height: 40px;
+  min-width: 0;
+}
+.fcl-search input {
+  background: none;
+  border: 0;
+  width: 100%;
+  color: #f7f7fa;
+}
+.fcl-filters {
+  display: grid;
+  grid-template-columns: 1.27fr 1fr;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+.fcl-filters select {
+  background: #26262b;
+  border: 1px solid #4a4a51;
+  border-radius: 0.6em;
+  padding: 0.15em 0.35em;
+}
+.fcl-note {
+  font-size: 0.75em;
+  color: #b4b3bc;
+}
+.fcl-legend,
+.fl-clubs li {
+  display: grid;
+  grid-template-columns: 1.65em minmax(0, 1fr) auto;
+  gap: 0.55em;
+  align-items: center;
+  padding: 0.4em 0.65em;
+}
+.fcl-legend {
+  text-transform: uppercase;
+  font-size: 0.72em;
+  color: #b4b3bc;
+}
+.fl-clubs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.17em;
+}
+.fl-clubs li {
+  min-height: 2.45em;
+  box-sizing: border-box;
+  border-radius: 0.6em;
+  background: #24242a;
+}
+.fcl-badge {
+  display: grid;
+  place-items: center;
+  color: #a3a6b3;
+}
+.fl-clubs .fcl-current {
+  background: #1c3726;
+}
+.fl-clubs .fcl-empty {
+  display: block;
+  color: #b4b3bc;
+  padding: 0.75em;
+}

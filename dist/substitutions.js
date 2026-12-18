@@ -28,6 +28,7 @@
   window.openFootSubstitutions = (ctx, onChange) => {
     if (document.querySelector(".foot-subs[open]")) return;
     const demo = ctx.activeSave?.club === "Ceará";
+    const match = window.footMatchView(ctx.activeSave);
     const old = Array.isArray(ctx.activeSave?.demoSubs)
         ? ctx.activeSave.demoSubs.slice(0, 5)
         : [],
@@ -46,13 +47,15 @@
     d.className = "foot-subs";
     d.setAttribute("aria-labelledby", "fs-title");
     d.innerHTML =
-      '<div class="fs-wrap"><header><h2 id="fs-title">9′</h2><strong>⇄ Trocas <span></span></strong><button data-close type="button" autofocus aria-label="Cancelar e fechar">×</button></header><div class="fs-score"><span></span><b>0 x 0</b><span></span></div><nav aria-label="Controles da partida"></nav><div class="fs-view"></div><footer><button data-apply type="button">▶ Voltar ao jogo</button></footer></div>';
+      '<div class="fs-wrap"><header><h2 id="fs-title">0′</h2><strong>⇄ Trocas <span></span></strong><button data-close type="button" autofocus aria-label="Cancelar e fechar">×</button></header><div class="fs-score"><span></span><b></b><span></span></div><nav aria-label="Controles da partida"></nav><div class="fs-view"></div><footer><button data-apply type="button">▶ Voltar ao jogo</button></footer></div>';
     const q = (s) => d.querySelector(s),
       nav = q("nav"),
       score = q(".fs-score");
-    score.firstElementChild.textContent = demo ? "Iguatu" : "Adversário";
+    q("#fs-title").textContent = match.minute + "′";
+    score.querySelector("b").textContent = match.score;
+    score.firstElementChild.textContent = match.opponent;
     score.lastElementChild.textContent = ctx.activeSave?.club || "Seu clube";
-    const a = window.footCrest?.(demo ? "Iguatu" : "Adversário", 24),
+    const a = window.footCrest?.(match.opponent, 24),
       h = window.footCrest?.(ctx.activeSave?.club || "Seu clube", 24);
     if (a instanceof Node) score.firstElementChild.append(a);
     if (h instanceof Node) score.lastElementChild.prepend(h);

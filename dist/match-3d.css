@@ -313,3 +313,15 @@
     animation: none;
   }
 }
+
+.fl-m3-updated .fl-m3-ball {
+  position: absolute;
+  z-index: 2;
+  font-size: clamp(9px, 2.8vw, 14px);
+  transform: translate(-50%, -50%);
+  transition: left 0.25s ease, top 0.25s ease;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-m3-updated .fl-m3-ball { transition: none; }
+}

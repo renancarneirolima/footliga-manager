@@ -327,3 +327,34 @@
   background: #09090a;
   border-color: #353239;
 }
+
+/* Ball locations follow simulated shots instead of an unrelated loop. */
+.m2-screen .m2-ball {
+  transform: translate(-50%, -50%);
+  transition: left 0.25s ease, top 0.25s ease;
+  animation: none;
+}
+.football-camera-highlights {
+  width: min(92vw, 405px);
+  max-height: min(68vh, 450px);
+  padding: 16px;
+  color: #eff0ee;
+  background: #19191c;
+  border: 1px solid #414145;
+  border-radius: 12px;
+}
+.football-camera-highlights::backdrop { background: #050506bd; }
+.football-camera-highlights h2 { margin: 0 0 10px; font-size: 1rem; }
+.football-camera-highlights ol { padding-inline-start: 24px; }
+.football-camera-highlights li { padding: 4px 0; }
+.football-camera-highlights button {
+  min-height: 38px;
+  padding: 5px 12px;
+  background: #25282a;
+  color: #eff0ee;
+  border: 0;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .m2-screen .m2-ball { transition: none; }
+}

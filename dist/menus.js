@@ -166,6 +166,16 @@
     Configurações:
       "M3 5h7m5 0h6M3 12h11m5 0h2M3 19h3m5 0h10M10 3h5v4h-5zm4 7h5v4h-5zm-8 7h5v4H6z",
   };
+  Object.assign(labelledPaths, {
+    Resultados: "M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1",
+    "Marcar amistosos": "M3 6h18v15H3zM3 10h18M8 3v5m8-5v5M9 15h6m-3-3v6",
+    "X1 com meu clube": "M13 2 4 14h7l-1 8 10-12h-7z",
+    "Dança dos técnicos": "M7 3v17m-4-4 4 4 4-4M17 21V4m-4 4 4-4 4 4",
+    "Reiniciar temporada": "M20 8a8.4 8.4 0 1 0 .5 7M20 3v5h-5",
+    "Meu perfil": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-6 7v-1a6 6 0 0 1 12 0v1",
+    Atualizações: "M5 17h14l-2-3v-3a5 5 0 0 0-10 0v3zM9.5 20a2.5 2.5 0 0 0 5 0M12 4V2",
+    "Voltar ao menu": "M14 6 8 12l6 6",
+  });
   labelledPaths["Salvar jogo"] = labelledPaths["Jogo salvo"];
   labelledPaths["Comissão técnica"] = labelledPaths.Juniores;
   labelledPaths["Ligas online"] = labelledPaths.Juniores;
@@ -200,7 +210,10 @@
       const b = document.createElement("button");
       b.type = "button";
       const i = symbol(icon, label);
-      b.append(i, document.createTextNode(label));
+      const text = document.createElement("span");
+      text.className = "fgm-label";
+      text.textContent = label;
+      b.append(i, text);
       if (label === "Caixa de entrada") {
         const count = Math.max(
           0,
@@ -227,22 +240,24 @@
         w = v?.width ?? innerWidth,
         y = v?.offsetTop ?? 0,
         x = v?.offsetLeft ?? 0;
-      const reach = Math.min(box.top, y + h);
-      el.style.top = "auto";
-      el.style.bottom =
-        Math.max(0, innerHeight - reach + (w <= 620 ? 9 : 4)) + "px";
-      el.style.maxHeight = Math.max(80, reach - y - 14) + "px";
-      const width = Math.min(420, w * 0.73);
+      const mobile = w <= 620;
+      const gutter = Math.min(9, w * 0.035);
+      const bottomEdge = Math.min(box.top - (mobile ? 3 : 6), y + h - gutter);
+      const available = bottomEdge - y - gutter;
+      const above = available >= 84;
+      const topEdge = Math.max(y + gutter, box.bottom + 3);
+      el.style.top = above ? "auto" : Math.min(topEdge, y + h - gutter) + "px";
+      el.style.bottom = above ? Math.max(0, innerHeight - bottomEdge) + "px" : "auto";
+      el.style.maxHeight = Math.max(
+        0,
+        above ? available : y + h - gutter - topEdge,
+      ) + "px";
+      const width = Math.min(420, w - gutter * 2, Math.max(232, w * 0.728));
       el.style.width = width + "px";
-      el.style.left =
-        (w <= 620
-          ? key === "career"
-            ? x + w * 0.098
-            : x + w - width - 8
-          : Math.max(
-              x + 8,
-              Math.min(x + w - width - 8, box.left + box.width / 2 - width / 2),
-            )) + "px";
+      const left = mobile
+        ? key === "career" ? x + w * 0.098 : x + w - width - gutter
+        : box.left + box.width / 2 - width / 2;
+      el.style.left = Math.max(x + gutter, Math.min(x + w - width - gutter, left)) + "px";
     }
     function outside(e) {
       if (!el.contains(e.target) && !anchor.contains(e.target)) close(false);
@@ -251,10 +266,29 @@
       if (!el.contains(e.target) && !anchor.contains(e.target)) close(false);
     }
     function keyboard(e) {
+      if (
+        e.defaultPrevented ||
+        (!el.contains(e.target) && !anchor.contains(e.target))
+      ) return;
       if (e.key === "Escape") {
         e.preventDefault();
-        close(true);
+        if (previewTrigger) returnToMenu();
+        else close(true);
+        return;
       }
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+      const rows = [...el.querySelectorAll("button:not([disabled])")];
+      if (!rows.length) return;
+      const index = rows.indexOf(document.activeElement);
+      const next = e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? rows.length - 1
+          : index < 0
+            ? e.key === "ArrowDown" ? 0 : rows.length - 1
+            : (index + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length;
+      e.preventDefault();
+      rows[next].focus();
     }
     function close(focus) {
       el.remove();
@@ -265,13 +299,26 @@
       document.removeEventListener("focusin", focusLeave);
       window.removeEventListener("resize", layout);
       window.visualViewport?.removeEventListener("resize", layout);
+      window.visualViewport?.removeEventListener("scroll", layout);
       if (current?.anchor === anchor) current = null;
       if (focus && anchor.isConnected) anchor.focus();
     }
+    let previewTrigger = null;
+    let previewScroll = 0;
+    function returnToMenu() {
+      const label = previewTrigger;
+      const scrollTop = previewScroll;
+      previewTrigger = null;
+      render(label);
+      el.scrollTop = scrollTop;
+    }
     function preview(label) {
+      previewTrigger = label;
+      previewScroll = el.scrollTop;
+      el.dataset.preview = "true";
       el.replaceChildren();
       el.setAttribute("aria-label", label);
-      const back = control("‹", "Voltar ao menu", render),
+      const back = control("‹", "Voltar ao menu", returnToMenu),
         h = document.createElement("h3"),
         p = document.createElement("p");
       h.textContent = label;
@@ -284,7 +331,8 @@
       el.append(back, h, p);
       back.focus({ preventScroll: true });
     }
-    function render() {
+    function render(focusLabel) {
+      delete el.dataset.preview;
       el.replaceChildren();
       el.setAttribute("aria-label", names[key]);
       for (const [title, ...items] of data[key]) {
@@ -309,7 +357,9 @@
           );
         el.append(sec);
       }
-      el.querySelector("button")?.focus({ preventScroll: true });
+      const rows = [...el.querySelectorAll("button")];
+      const target = focusLabel ? rows.find((row) => row.querySelector(".fgm-label")?.textContent === focusLabel) : rows[0];
+      target?.focus({ preventScroll: true });
     }
     current = { anchor, close, el };
     layout();
@@ -319,5 +369,6 @@
     document.addEventListener("focusin", focusLeave);
     window.addEventListener("resize", layout);
     window.visualViewport?.addEventListener("resize", layout);
+    window.visualViewport?.addEventListener("scroll", layout);
   };
 })();

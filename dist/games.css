@@ -123,3 +123,15 @@
   border-radius: 5px;
   cursor: pointer;
 }
+
+.fg-friendly-action {
+  margin-inline-start: auto;
+  min-height: 40px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  border: 1px solid #679c50;
+  background: #254a29;
+  color: #eef4e8;
+  font-weight: 750;
+  cursor: pointer;
+}

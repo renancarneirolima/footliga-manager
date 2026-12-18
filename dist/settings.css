@@ -522,3 +522,26 @@
 [data-colorblind="on"] .fs-body .fs-opt:has(input:checked) {
   background: var(--selected);
 }
+
+/* Preserve layout while distinguishing options this offline build cannot change. */
+.fs-row:has(.fs-switch:disabled) {
+  color: var(--muted, #b9b8bf);
+}
+.fs-switch:disabled,
+.fs-opt:has(input:disabled) label {
+  cursor: default;
+}
+.fs-switch:disabled {
+  opacity: 0.58;
+}
+.fs-opt:has(input:disabled) {
+  color: var(--muted, #b9b8bf);
+}
+.fs-volume button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fs-group .fs-note[id] {
+  margin: 0;
+  padding: 9px 14px;
+}

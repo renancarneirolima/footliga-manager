@@ -21,6 +21,133 @@
       ["Fortaleza", 0, 0, 0, 0, 0, 0],
     ],
   ];
+  // Local deterministic simulation. Store the seed so a saved match can resume.
+  const orderEffects = {
+    "Incentivar": [0.045, 0, 0.015],
+    "Cobrar mais": [0.035, 0.02, 0],
+    "Pilhar o time": [0.035, 0.03, 0],
+    "Concentração": [0, -0.015, 0.02],
+    "Elogiar": [0.025, 0, 0.015],
+    "Acalmar": [-0.015, -0.03, 0],
+    "Fechar a casinha": [-0.04, -0.035, 0.015],
+    "Fazer cera": [-0.035, -0.02, -0.01],
+    "Ligação direta": [0.04, 0.02, -0.025],
+    "Chuveirinho": [0.03, 0.015, -0.02],
+    "Toque de bola": [0.005, -0.025, 0.025],
+    "Abafa": [0.07, 0.03, 0.01],
+    "Bola pro mato": [-0.035, -0.035, 0],
+  };
+  const styleEffects = {
+    "Ataque Total": [0.065, 0.035, 0.015],
+    "Contra-ataque": [0.015, 0.005, -0.025],
+    "Retranca": [-0.06, -0.045, -0.02],
+    "Posse de bola": [0.005, -0.015, 0.055],
+    "Jogo direto": [0.035, 0.02, -0.02],
+    "Jogo vertical": [0.04, 0.015, -0.01],
+    "Pressão alta": [0.025, 0.025, 0.045],
+    "Pressão pós-perda": [0.02, 0.015, 0.03],
+    "Bloco baixo": [-0.025, -0.025, -0.025],
+  };
+  const below = (value, limit) => Math.max(0, Math.min(limit, value));
+
+  function createMatch(seed, opponent) {
+    return {
+      version: 1,
+      seed: (seed >>> 0) || 1,
+      opponent,
+      minute: 0,
+      homeScore: 0,
+      awayScore: 0,
+      shots: [0, 0],
+      onTarget: [0, 0],
+      chances: [],
+      possession: [],
+    };
+  }
+
+  function stepMatch(state, save = {}) {
+    if (state.minute >= 90) return state;
+    const next = {
+      ...state,
+      minute: state.minute + 1,
+      shots: [...state.shots],
+      onTarget: [...state.onTarget],
+      chances: [...state.chances],
+      possession: [...state.possession],
+    };
+    function random() {
+      next.seed = (Math.imul(next.seed, 1664525) + 1013904223) >>> 0;
+      return next.seed / 4294967296;
+    }
+    const style = Object.hasOwn(styleEffects, save.tactics?.game)
+      ? styleEffects[save.tactics.game]
+      : [0, 0, 0];
+    const order = Object.hasOwn(orderEffects, save.touchlineOrder)
+      ? orderEffects[save.touchlineOrder]
+      : [0, 0, 0];
+    const subs = Array.isArray(save.demoSubs) ? below(save.demoSubs.length, 5) : 0;
+    const fatigue = Math.max(0, (next.minute - 55) / 1000 - subs * 0.006);
+    const pressure = 0.52 + style[2] + order[2];
+    next.possession.push(random() < pressure ? 1 : 0);
+    if (next.possession.length > 15) next.possession.shift();
+
+    for (let side = 0; side < 2; side++) {
+      const club = side === 1;
+      const chance = club
+        ? 0.135 + style[0] + order[0] - fatigue
+        : 0.12 + style[1] + order[1] + fatigue;
+      if (random() >= below(chance, 1)) continue;
+      const onTarget = random() < (club && save.tactics?.focus === "Pelo meio" ? 0.43 : 0.37);
+      const goal = onTarget && random() < (club ? 0.27 : 0.25);
+      const x = 18 + Math.floor(random() * 65);
+      const y = club ? 13 + Math.floor(random() * 28) : 60 + Math.floor(random() * 28);
+      next.shots[side]++;
+      if (onTarget) next.onTarget[side]++;
+      if (goal) next[club ? "homeScore" : "awayScore"]++;
+      next.chances.push({ minute: next.minute, side, onTarget, goal, x, y });
+    }
+    return next;
+  }
+
+  window.footMatchEngine = { createMatch, stepMatch };
+  window.footMatchView = (save = {}) => {
+    const match = save.liveMatch ?? {};
+    const club = save.club || "Seu clube";
+    const count = (n) => Number.isSafeInteger(n) ? below(n, 90) : 0;
+    const pair = (xs) => [count(xs?.[0]), count(xs?.[1])];
+    const possession = Array.isArray(match.possession)
+      ? match.possession.slice(-15).filter((v) => v === 0 || v === 1)
+      : [];
+    const ownPossession = possession.length
+      ? Math.round(100 * possession.filter(Boolean).length / possession.length)
+      : 50;
+    return {
+      club,
+      opponent: typeof match.opponent === "string" && match.opponent ? match.opponent : club === "Ceará" ? "Iguatu" : "Adversário",
+      minute: count(match.minute),
+      score: count(match.awayScore) + " × " + count(match.homeScore),
+      shots: pair(match.shots),
+      onTarget: pair(match.onTarget),
+      possession: [100 - ownPossession, ownPossession],
+      chances: Array.isArray(match.chances)
+        ? match.chances.filter((event) => event && (event.side === 0 || event.side === 1) &&
+            Number.isFinite(event.x) && Number.isFinite(event.y) &&
+            below(event.x, 100) === event.x && below(event.y, 100) === event.y)
+        : [],
+    };
+  };
+  window.footReportMatchTick = (state, ctx) => {
+    const goals = state.chances.filter((event) => event.goal && event.minute === state.minute);
+    const say = (detail) => window.footMatchFeedback?.({ minute: state.minute, ...detail }, ctx.prefs) || "";
+    const messages = goals.map((event) => say({
+      goal: true,
+      team: event.side ? ctx.activeSave?.club || "Seu clube" : state.opponent,
+    }));
+    if (state.minute === 45 || state.minute === 90) {
+      messages.push(say({ halfTime: state.minute === 45, fullTime: state.minute === 90 }));
+    }
+    return messages.filter(Boolean).join(" ");
+  };
   function e(tag, cl, txt) {
     const x = document.createElement(tag);
     if (cl) x.className = cl;
@@ -40,7 +167,14 @@
       p = ctx.prefs || {},
       club = ctx.activeSave?.club || "Meu clube";
     const ce = club === "Ceará",
-      home = ce ? "Iguatu" : "Adversário";
+      saved = ctx.activeSave?.liveMatch,
+      home = saved?.version === 1 && typeof saved.opponent === "string"
+        ? saved.opponent
+        : ce ? "Iguatu" : "Adversário";
+    let state = saved?.version === 1
+      ? saved
+      : createMatch(Date.now() ^ Math.floor(Math.random() * 4294967296), home);
+    let currentView = 0;
     function crest(name, size) {
       const c =
         p.crests !== false && ce ? window.footCrest?.(name, size) : null;
@@ -63,13 +197,15 @@
     const top = e("div", "flv-top"),
       back = b("", "←", () => ctx.go("match"));
     back.setAttribute("aria-label", "Voltar à preparação");
-    const clock = e("span", "flv-clock", "7′"),
+    const clock = e("span", "flv-clock"),
+      minute = e("span", "", "0′"),
+      period = e("small", "", "1ºT"),
       league = e("div", "flv-league");
     league.append(
-      e("strong", "", ce ? "Cearense · 1ª rodada" : "Prévia de partida"),
-      e("small", "", ce ? "Dom., 10/01/2027" : "Modo demonstração"),
+      e("strong", "", ce && !state.fixtureKey ? "Cearense · 1ª rodada" : "Partida amistosa"),
+      e("small", "", ce ? "Dom., 10/01/2027" : "Modo offline"),
     );
-    clock.append(e("small", "", "1ºT"));
+    clock.append(minute, period);
     top.append(back, clock, league);
     const score = e("div", "flv-score");
     function team(name) {
@@ -87,17 +223,20 @@
       local.append(e("small", "flv-rank", "3º"));
       visiting.append(e("small", "flv-rank", "2º"));
     }
+    const awayGoals = e("strong", "flv-num", "0"),
+      clubGoals = e("strong", "flv-num", "0"),
+      phase = e("p", "flv-preview", "Aguardando início");
     score.append(
       local,
-      e("strong", "flv-num", "0"),
+      awayGoals,
       e("span", "", "×"),
-      e("strong", "flv-num", "0"),
+      clubGoals,
       visiting,
     );
     header.append(
       top,
       score,
-      e("p", "flv-preview", "Prévia · placar fixo"),
+      phase,
       e(
         "p",
         "flv-venue",
@@ -113,34 +252,77 @@
           : "Sem condições registradas",
       ),
     );
-    const events = e("div", "flv-events");
-    events.append(
-      e("div", "", "⚽ " + (ce ? "IGU" : "CAS")),
-      e("div", "", "⚽ " + (ce ? "CEA" : "VIS")),
-    );
+    const events = e("div", "flv-events"),
+      recent = [e("div"), e("div")];
+    events.append(...recent);
     const controls = e("div", "flv-controls"),
-      status = e("span", "flv-status", "Prévia pausada");
-    status.setAttribute("role", "status");
+      status = e("span", "flv-status");
+    const voice = e("span", "flv-sr-only");
+    voice.setAttribute("role", "status");
     let running = false,
+      atInterval = state.minute === 45,
+      timer = null,
       speed = 0;
-    const speeds = ["20s", "10s", "5s"];
+    const speeds = ["20s", "10s", "5s"],
+      tickMs = [440, 220, 110];
+    function stop() {
+      running = false;
+      clearTimeout(timer);
+      timer = null;
+    }
+    function schedule() {
+      if (timer !== null) clearTimeout(timer);
+      timer = setTimeout(tick, tickMs[speed]);
+    }
+    function tick() {
+      if (!root.isConnected) return stop();
+      if (document.querySelector("dialog[open]")) return schedule();
+      const next = stepMatch(state, ctx.activeSave);
+      const patch = { liveMatch: next };
+      if (state.minute < 90 && next.minute === 90) {
+        const previous = Array.isArray(ctx.activeSave?.matchHistory)
+          ? ctx.activeSave.matchHistory
+          : [];
+        patch.matchHistory = [{
+          opponent: next.opponent,
+          clubGoals: next.homeScore,
+          opponentGoals: next.awayScore,
+          ...(next.fixtureKey ? { fixtureKey: next.fixtureKey } : {}),
+          playedAt: new Date().toISOString(),
+        }, ...previous].slice(0, 50);
+      }
+      if (ctx.updateCurrent?.(patch) === false) {
+        stop();
+        ctx.toast?.("Não foi possível salvar o andamento da partida.");
+      } else {
+        state = next;
+        voice.textContent = window.footReportMatchTick(state, ctx);
+        atInterval = state.minute === 45;
+        if (atInterval || state.minute >= 90) stop();
+      }
+      refresh();
+      if (running) schedule();
+    }
     const start = b("flv-start", "▶", () => {
-      running = !running;
-      start.textContent = running ? "Ⅱ" : "▶";
-      start.setAttribute("aria-pressed", String(running));
-      status.textContent = running
-        ? "Prévia ativa · placar fixo"
-        : "Prévia pausada";
-      root.classList.toggle("flv-running", running);
+      if (state.minute >= 90) return;
+      if (running) stop();
+      else {
+        window.footPrimeMatchAudio?.(ctx.prefs);
+        if (!state.minute) voice.textContent = window.footMatchFeedback?.({ kickoff: true, minute: 0 }, ctx.prefs) || "";
+        running = true;
+        atInterval = false;
+        schedule();
+      }
+      refresh();
     });
-    start.setAttribute("aria-label", "Alternar animação de prévia");
-    start.setAttribute("aria-pressed", "false");
+    start.setAttribute("aria-label", "Iniciar ou pausar a partida");
     const pace = b("", "◴ " + speeds[0], () => {
       speed = (speed + 1) % speeds.length;
       pace.textContent = "◴ " + speeds[speed];
       root.style.setProperty("--flv-pace", ["3s", "1.5s", ".75s"][speed]);
+      if (running) schedule();
     });
-    pace.setAttribute("aria-label", "Alterar velocidade visual da prévia");
+    pace.setAttribute("aria-label", "Alterar velocidade da partida");
     const count = () =>
       Array.isArray(ctx.activeSave?.demoSubs)
         ? ctx.activeSave.demoSubs.length
@@ -157,16 +339,72 @@
     const tacticalField = b("", "◎", () => window.openFootLiveField?.(ctx));
     tacticalField.setAttribute("aria-label", "Campo tático na partida");
     controls.append(start, pace, guide, sub);
+    const rematch = b("flv-rematch", "Jogar revanche", () => {
+      const next = createMatch(Date.now() ^ Math.floor(Math.random() * 4294967296), home);
+      if (ctx.updateCurrent?.({ liveMatch: next, demoSubs: [], touchlineOrder: null }) === false) {
+        ctx.toast?.("Não foi possível criar a revanche.");
+        return;
+      }
+      state = next;
+      atInterval = false;
+      sub.textContent = "⇄ Sub (0/5)";
+      refresh();
+    });
+    rematch.hidden = true;
     const press = e("div", "flv-press"),
       bar = e("div", "flv-bar"),
       labels = e("div", "flv-pace-row"),
       shots = e("div", "flv-shots");
-    labels.append(e("strong", "", "39%"), bar, e("strong", "", "61%"));
+    const leftPressure = e("strong"), rightPressure = e("strong"),
+      leftShots = e("strong"), rightShots = e("strong");
+    labels.append(leftPressure, bar, rightPressure);
     shots.append(
-      e("strong", "", "1 (0)"),
+      leftShots,
       e("span", "", "Finalizações (no gol)"),
-      e("strong", "", "1 (0)"),
+      rightShots,
     );
+    function refresh() {
+      minute.textContent = state.minute + "′";
+      period.textContent = state.minute >= 90 ? "FIM" : state.minute > 45 ? "2ºT" : "1ºT";
+      awayGoals.textContent = state.awayScore;
+      clubGoals.textContent = state.homeScore;
+      phase.textContent = state.minute >= 90
+        ? "Fim de jogo"
+        : atInterval
+          ? "Intervalo"
+          : running ? "Em andamento" : state.minute ? "Pausada" : "Aguardando início";
+      start.textContent = running ? "Ⅱ" : "▶";
+      start.disabled = state.minute >= 90;
+      rematch.hidden = state.minute < 90;
+      sub.disabled = state.minute >= 90;
+      guide.disabled = state.minute >= 90;
+      start.setAttribute("aria-pressed", String(running));
+      root.classList.toggle("flv-running", running);
+      const latestGoal = state.chances.find((event) =>
+        event.minute === state.minute && event.goal
+      );
+      if (latestGoal || atInterval || state.minute === 90 || state.minute === 0) {
+        status.textContent = (latestGoal ? "Gol! " : phase.textContent + ". ") +
+          home + " " + state.awayScore + " × " + state.homeScore + " " + club;
+      }
+      const local = state.possession.length
+        ? Math.round(100 * (1 - state.possession.reduce((sum, x) => sum + x, 0) / state.possession.length))
+        : 50;
+      leftPressure.textContent = local + "%";
+      rightPressure.textContent = 100 - local + "%";
+      bar.style.setProperty("--flv-pressure", local + "%");
+      leftShots.textContent = state.shots[0] + " (" + state.onTarget[0] + ")";
+      rightShots.textContent = state.shots[1] + " (" + state.onTarget[1] + ")";
+      recent.forEach((box, side) => {
+        const goals = state.chances.filter((x) => x.side === side && x.goal);
+        const name = side ? club : home;
+        box.replaceChildren(
+          e("strong", "", name),
+          e("small", "", goals.length ? "⚽ " + goals.map((x) => x.minute + "′").join(", ") : "Sem gols"),
+        );
+      });
+      if (currentView === 1 && heat) updateHeat();
+    }
     press.append(labels, e("small", "", "Pressão nos últimos 15 min"), shots);
     const tabs = e("div", "flv-tabs"),
       content = e("div", "flv-content");
@@ -179,25 +417,16 @@
       return btn;
     });
     function draw(i) {
+      currentView = i;
       buttons.forEach((btn, j) =>
         btn.setAttribute("aria-pressed", String(i === j)),
       );
       content.replaceChildren();
-      if (i === 2) {
-        content.append(
-          e(
-            "p",
-            "flv-card flv-empty",
-            "A visualização 2D/3D não está disponível nesta demonstração.",
-          ),
-        );
-        return;
-      }
       if (i === 1) {
         drawField();
         return;
       }
-      if (!ce) {
+      if (!ce || state.fixtureKey) {
         content.append(
           e(
             "p",
@@ -274,6 +503,24 @@
       ["Ramos", 2, "LD"],
       ["Costa", 1, "G"],
     ];
+    function updateHeat() {
+      const pitch = content.querySelector(".flv-pitch");
+      if (!pitch) return;
+      pitch.querySelectorAll(".flv-hotspot").forEach((point) => point.remove());
+      state.chances
+        .filter(({ side }) => heatSide === "Os dois" || heatSide === (side ? club : home))
+        .forEach(({ x, y, minute, goal }) => {
+          const point = e("span", "flv-hotspot", goal ? "⚽" : "·");
+          point.style.left = x + "%";
+          point.style.top = y + "%";
+          point.title = (goal ? "Gol" : "Finalização") + " aos " + minute + "′";
+          pitch.append(point);
+        });
+      const note = content.querySelector(".flv-heat-note");
+      if (note) note.textContent = state.chances.some(({ side }) =>
+        heatSide === "Os dois" || heatSide === (side ? club : home)
+      ) ? "Finalizações registradas nesta partida." : "Sem finalizações registradas nesta vista.";
+    }
     function drawField() {
       content.replaceChildren();
       function makeTabs(labels, active, change, withCrest) {
@@ -341,21 +588,8 @@
             heatSide === "Os dois" ? home + " × " + club : heatSide,
           ),
         );
-        if (ce && heatSide !== club)
-          pitch.append(e("span", "flv-hotspot", "2"));
-        content.append(
-          type,
-          side,
-          pitch,
-          e(
-            "p",
-            "flv-empty",
-            "Lado do ataque · " +
-              (ce && heatSide !== club
-                ? home + " · pontos ilustrativos"
-                : "Sem pontos registrados nesta vista."),
-          ),
-        );
+        content.append(type, side, pitch, e("p", "flv-empty flv-heat-note"));
+        updateHeat();
       } else {
         const real = ce && lineSide === club,
           formation = real
@@ -420,9 +654,10 @@
         );
       }
     }
-    body.append(events, controls, status, press, tabs, content);
+    body.append(events, controls, rematch, status, voice, press, tabs, content);
     root.append(header, body);
     app.replaceChildren(root);
     draw(0);
+    refresh();
   };
 })();

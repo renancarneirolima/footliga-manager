@@ -99,11 +99,40 @@
       30,
     ],
   ];
+  // Complementos vindos da base demonstrativa de Escalação e Estatísticas.
+  // Dados não presentes nessa base ficam nulos, em vez de serem fabricados.
+  const otherRosterRows = [
+    [3, "ZD", "Pedro Gilmar", null, null, 30],
+    [null, "ZD", "Luiz Otávio", "🇧🇷", 38, 30],
+    [33, "ZD", "Éder", "🇧🇷", 31, 38],
+    [4, "ZD", "Luizão", "🇧🇷", 33, 39],
+    [null, "VOL", "João Gabriel", "🇧🇷", 20, 30],
+    [5, "VOL", "Lucas Marques", "🇧🇷", 31, 31],
+    [7, "VOL", "Giovanni Pavani", "🇧🇷", 29, 37],
+    [26, "VOL", "Richardson", "🇧🇷", 35, 38],
+    [25, "VOL", "Zanocelo", null, null, 39],
+    [8, "MC", "Matheus Araújo", null, null, 39],
+    [10, "MC", "Lucas Mugni", "🇦🇷", 34, 39],
+    [20, "MA", "Melk", "🇧🇷", 20, 31],
+    [29, "MA", "Vina", "🇧🇷", 35, 39],
+    [17, "PD", "Kauã", "🇧🇷", 20, 31],
+    [99, "ATA", "Lucca", "🇧🇷", 23, 37],
+    [39, "ATA", "Saulo Mineiro", null, null, 38],
+    [9, "ATA", "Renzo López", "🇺🇾", null, 39],
+  ].map(([number, position, name, flag, age, power]) => [
+    number, position, name, flag, null, null, age, null, null, power,
+  ]);
+  rows.push(...otherRosterRows);
   const groups = {
     G: "Goleiros",
     LE: "Laterais",
     LD: "Laterais",
     ZD: "Zagueiros",
+    VOL: "Volantes",
+    MC: "Meio-campistas",
+    MA: "Meias ofensivos",
+    PD: "Pontas",
+    ATA: "Atacantes",
   };
   function e(tag, cl, txt) {
     const el = document.createElement(tag);
@@ -177,6 +206,10 @@
       team: '<circle cx="9" cy="8" r="3"/><path d="M2 19q1-6 7-6t7 6m0-13q5 0 4 5m-3 2q4 0 5 5"/>',
       strength: '<path d="M2 12h5l3-5 3 10 3-5h6"/>',
       list: '<path d="M4 5h16M4 12h16M4 19h16"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/>',
+      sort: '<path d="M8 4v16m-4-4 4 4 4-4M16 20V4m-4 4 4-4 4 4"/>',
+      fans: '<path d="M3 9v6h4l9 4V5l-9 4H3Zm4 6 2 5m11-12 2-2m-2 6h3m-3 4 2 2"/>',
+      bolt: '<path d="m13 2-8 12h6l-1 8 9-12h-6z" fill="currentColor" stroke="none"/>',
     };
     function icon(key) {
       const n = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -199,19 +232,27 @@
     titles.append(e("h1", "", club), manager);
     info.append(titles);
     const actions = e("div", "fr-actions");
-    const notice = () => ctx.toast("Área não disponível neste protótipo.");
     let asc = true;
     const file = btn("", "Dossiê", () => ctx.go("opponent")),
-      duel = btn("", "Confrontos", notice);
+      duel = btn("", "Confrontos", () => openConfrontos());
     file.prepend(icon("dossier"));
     duel.prepend(icon("duel"));
     actions.append(file, duel);
-    const sort = btn("fr-sort", "Ordenar por Força ↑", () => {
+    const sort = btn("fr-sort", "", () => {
       asc = !asc;
-      sort.textContent = "Ordenar por Força " + (asc ? "↑" : "↓");
+      updateSortLabel();
       draw();
     });
-    sort.setAttribute("aria-label", "Inverter ordem por força");
+    function updateSortLabel() {
+      sort.replaceChildren(
+        icon("sort"),
+        e("span", "", "Ordenar por"),
+        e("b", "", "Força"),
+        e("strong", "fr-direction", asc ? "↑" : "↓"),
+      );
+      sort.setAttribute("aria-label", "Ordenar por força: " + (asc ? "crescente" : "decrescente"));
+    }
+    updateSortLabel();
     actions.append(sort);
     const fixture = e("div", "fr-fixture");
     if (ce) {
@@ -236,36 +277,68 @@
         : String(s.season || "Temporada"),
     );
     season.prepend(icon("calendar"));
+    const tools = e("div", "fr-hero-tools");
+    const copyText = async (allowShare) => {
+      const message = [club + " · " + data.length + " jogadores (amostra)", ...data.map((player) =>
+        [player[0], player[1], player[2]].filter((part) => part != null).join(" "),
+      )].join("\n");
+      try {
+        if (allowShare && navigator.share) {
+          await navigator.share({ title: "Elenco de " + club, text: message });
+          return;
+        }
+        await navigator.clipboard.writeText(message);
+        ctx.toast("Elenco copiado.");
+      } catch (error) {
+        if (error?.name !== "AbortError")
+          ctx.toast("Não foi possível compartilhar ou copiar o elenco neste navegador.");
+      }
+    };
+    for (const [shape, label, allowShare] of [
+      ["share", "Compartilhar elenco", true],
+      ["dossier", "Copiar elenco", false],
+    ]) {
+      const tool = btn("fr-hero-tool", "", () => copyText(allowShare));
+      tool.title = label;
+      tool.setAttribute("aria-label", label);
+      tool.append(icon(shape));
+      tools.append(tool);
+    }
+    if (!data.length) {
+      file.disabled = duel.disabled = sort.disabled = true;
+      tools.hidden = true;
+    }
     hero.append(
       kit,
       season,
+      tools,
       info,
       ce ? fixture : e("p", "fr-tag", "ELENCO · AMOSTRA"),
       actions,
     );
     const stats = e("div", "fr-stats");
-    const age = data.length
-      ? (data.reduce((t, r) => t + r[6], 0) / data.length)
-          .toFixed(1)
-          .replace(".", ",")
+    const ages = data.map((row) => row[6]).filter(Number.isFinite);
+    const age = ages.length
+      ? (ages.reduce((sum, n) => sum + n, 0) / ages.length).toFixed(1)
       : "—";
     function stat(key, value, label) {
       const n = e("span", "fr-stat", value);
       n.prepend(icon(key));
       n.title = label;
-      n.setAttribute("aria-label", label);
+      n.setAttribute("aria-label", label + ": " + value);
       return n;
     }
     const cash = e("span", "fr-cash");
-    cash.append(e("small", "", "CAIXA"), e("b", "", ce ? "€ 13.9M" : "—"));
+    cash.append(icon("wallet"), e("small", "", "CAIXA"), e("b", "", ce ? "€ 13.9M" : "—"));
     cash.title = "Valor demonstrativo";
     const intl = data.filter((r) => r[3] && r[3] !== "🇧🇷").length;
     stats.append(
       stat("team", String(data.length), data.length + " jogadores na amostra"),
-      stat("clock", age, "Idade média: " + age),
+      stat("clock", age, "Idade média dos jogadores com idade conhecida"),
       stat("globe", ce ? intl + "/8" : "—", "Estrangeiros na amostra: " + intl),
       stat("activity", ce ? "100%" : "—", "Energia ilustrativa"),
       stat("strength", ce ? "85%" : "—", "Forma ilustrativa"),
+      stat("fans", "—", "Apoio da torcida sem dados na amostra"),
       cash,
     );
 
@@ -291,34 +364,40 @@
     select.onchange = () => draw();
     wrap.append(select);
     const list = e("div", "fr-list");
-    function detail(row, trigger) {
+    function openDialog(title, trigger) {
       const dialog = e("dialog", "fr-dialog");
-      const [n, pos, name, flag, traits, foot, a, value, wages, power] = row;
-      dialog.append(
-        e("h2", "", name),
-        e("p", "", n + " · " + pos + " · " + a + " anos"),
-        e(
-          "p",
-          "",
-          "Pé " +
-            (foot === "D" ? "direito" : "esquerdo") +
-            " · Força " +
-            power +
-            " · Valor " +
-            value,
-        ),
-      );
-      if (p.traits !== false && traits) dialog.append(e("p", "", traits));
-      if (p.wages !== false)
-        dialog.append(e("p", "", "Salário " + wages + "k/m"));
-      if (p.energy !== false) dialog.append(e("p", "", "Energia 100"));
-      dialog.append(btn("", "Fechar", () => dialog.close()));
+      dialog.setAttribute("aria-label", title);
+      const content = e("div", "fr-dialog-content");
+      dialog.append(e("h2", "", title), content, btn("", "Fechar", () => dialog.close()));
       root.append(dialog);
       dialog.addEventListener("close", () => {
         dialog.remove();
-        trigger.focus();
+        trigger?.focus();
       });
       dialog.showModal();
+      return content;
+    }
+    function openConfrontos() {
+      const content = openDialog("Confrontos", duel);
+      renderConfrontos(content, ctx.activeSave);
+      content.append(btn("", "Meus jogos", () => ctx.go("games")));
+    }
+    function detail(row, trigger) {
+      const [n, pos, name, flag, traits, foot, a, value, wages, power] = row;
+      const content = openDialog(name, trigger);
+      const specs = [
+        ["Camisa", n], ["Posição", pos], ["Nacionalidade", p.flags !== false ? flag : null],
+        ["Idade", a == null ? null : a + " anos"],
+        ["Pé", foot == null ? null : foot === "D" ? "Direito" : "Esquerdo"],
+        ["Força", power], ["Valor", value],
+        ["Salário", p.wages !== false && wages != null ? wages + "k/m" : null],
+        ["Energia", p.energy !== false ? "100" : null],
+        ["Características", p.traits !== false ? traits : null],
+      ];
+      const list = e("dl", "fr-player-details");
+      for (const [label, value] of specs)
+        if (value != null && value !== "") list.append(e("dt", "", label), e("dd", "", value));
+      content.append(list);
     }
     function draw() {
       list.replaceChildren();
@@ -351,20 +430,27 @@
               sub = e("span", "fr-sub"),
               strength = e("span", "fr-strength");
             if (p.photos !== false) {
-              const avatar = e(ce ? "img" : "span", "fr-avatar");
-              avatar.setAttribute("aria-hidden", "true");
+              const fallbackAvatar = () => {
+                const placeholder = e("span", "fr-avatar fr-avatar-fallback", name.split(/\s+/).slice(0, 2).map((part) => part[0]).join(""));
+                placeholder.setAttribute("aria-hidden", "true");
+                return placeholder;
+              };
               if (ce) {
+                const avatar = e("img", "fr-avatar");
+                avatar.setAttribute("aria-hidden", "true");
                 avatar.src = "portraits/" + ascii(name) + ".webp";
                 avatar.alt = "";
                 avatar.width = 36;
                 avatar.height = 36;
+                avatar.loading = "lazy";
+                avatar.addEventListener("error", () => avatar.replaceWith(fallbackAvatar()), { once: true });
+                b.append(avatar);
               } else {
-                avatar.textContent = "●";
+                b.append(fallbackAvatar());
               }
-              b.append(avatar);
             }
             main.append(
-              e("span", "fr-number", n),
+              e("span", "fr-number", n ?? "–"),
               e(
                 "span",
                 "fr-pos " +
@@ -374,17 +460,22 @@
               e("strong", "", name),
             );
             if (p.flags !== false && flag) sub.append(e("span", "", flag));
-            if (p.traits !== false && traits)
-              sub.append(e("span", "fr-traits", traits));
+            sub.append(e("span", "fr-traits", p.traits !== false && traits ? traits : ""));
             sub.append(
-              e("span", "fr-foot", "Pé:" + foot),
-              e("span", "fr-age", a + "a"),
-              e("span", "fr-value", value),
+              e("span", "fr-foot", foot ? "Pé:" + foot : "—"),
+              e("span", "fr-age " + (a == null ? "fr-age-unknown" : a >= 34 ? "fr-age-senior" : a >= 30 ? "fr-age-prime" : a <= 23 ? "fr-age-young" : "fr-age-neutral"), a == null ? "—" : a + "a"),
+              e("span", "fr-value", value ?? "—"),
             );
             if (p.wages !== false)
-              sub.append(e("span", "fr-wage", wages + "k/m"));
-            strength.append(e("strong", "", "− " + power));
-            if (p.energy !== false) strength.append(e("small", "", "ϟ100"));
+              sub.append(e("span", "fr-wage", wages == null ? "—" : wages + "k/m"));
+            const rating = e("strong", "", power);
+            rating.prepend(e("span", "fr-trend", "−"));
+            strength.append(rating);
+            if (p.energy !== false) {
+              const energy = e("small", "", "100");
+              energy.prepend(icon("bolt"));
+              strength.append(energy);
+            }
             body.append(main, sub);
             b.append(body, strength);
             list.append(b);
@@ -396,4 +487,23 @@
     app.replaceChildren(root);
     draw();
   };
+  function renderConfrontos(content, save) {
+    const results = Array.isArray(save?.matchHistory) ? save.matchHistory.filter(
+      (r) => r && typeof r.opponent === "string" &&
+        Number.isInteger(r.clubGoals) && r.clubGoals >= 0 &&
+        Number.isInteger(r.opponentGoals) && r.opponentGoals >= 0,
+    ) : [];
+    if (!results.length) {
+      content.append(e("p", "", "Nenhum confronto registrado nesta carreira."));
+      return;
+    }
+    const list = e("ul", "fr-history");
+    for (const r of results.slice(0, 12)) {
+      const row = e("li", "fr-history-row");
+      const score = r.clubGoals + " × " + r.opponentGoals;
+      row.append(e("span", "", save.club), e("b", "", score), e("span", "", r.opponent));
+      list.append(row);
+    }
+    content.append(list);
+  }
 })();

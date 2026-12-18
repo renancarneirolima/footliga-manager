@@ -1,6 +1,7 @@
 window.openFootLiveTactics = (ctx) => {
   const save = ctx.activeSave || {},
     t = { ...save.tactics };
+  const match = window.footMatchView(save);
   const groups = [
     [
       "game",
@@ -26,23 +27,20 @@ window.openFootLiveTactics = (ctx) => {
     ["keeper", "Distribuição do goleiro", ["Curta", "Normal", "Longa"], 1],
   ];
   const stats = [
-    ["Posse", 32, 68, true],
-    ["Finalizações", 1, 1],
-    ["No gol", 0, 0],
-    ["Faltas cometidas", 1, 1],
-    ["Passes", 43, 55],
-    ["Precisão de passes", 71, 81, true],
+    ["Posse", ...match.possession, true],
+    ["Finalizações", ...match.shots],
+    ["No gol", ...match.onTarget],
   ];
   const dialog = document.createElement("dialog");
   dialog.className = "flt-dialog";
   dialog.setAttribute("aria-label", "Táticas durante a partida");
   const subCount = Array.isArray(save.demoSubs) ? save.demoSubs.length : 0;
   const formation =
-    String(save.formation || "4-4-2").replace(/[^0-9-]/g, "") || "4-4-2";
+    String(save.formation || "4-4-2").replace(/[–—]/g, "-").replace(/[^0-9-]/g, "") || "4-4-2";
   dialog.innerHTML =
-    "<header><b>9′</b><span>⇄ Trocas " +
+    "<header><b>" + match.minute + "′</b><span>⇄ Trocas " +
     Math.min(subCount, 5) +
-    '/5</span><button type="button" data-close aria-label="Fechar">×</button></header><div class="flt-score"><span></span><i data-away></i><strong>0 × 0</strong><i data-home></i><span></span></div><nav aria-label="Ações da partida"><button data-route="subs">⇄<small>Substituição</small></button><button aria-current="true">♙<small>Táticas</small></button><button data-route="guide">♟<small>Orientar</small></button><button data-route="field">◎<small>Campo</small></button></nav><div class="flt-metrics"><h2>Estatísticas (9′) <small>Exemplo</small></h2>' +
+    '/5</span><button type="button" data-close aria-label="Fechar">×</button></header><div class="flt-score"><span></span><i data-away></i><strong></strong><i data-home></i><span></span></div><nav aria-label="Ações da partida"><button data-route="subs">⇄<small>Substituição</small></button><button aria-current="true">♙<small>Táticas</small></button><button data-route="guide">♟<small>Orientar</small></button><button data-route="field">◎<small>Campo</small></button></nav><div class="flt-metrics"><h2>Estatísticas (' + match.minute + '′)</h2>' +
     stats
       .map(
         ([label, a, b, pct]) =>
@@ -89,7 +87,8 @@ window.openFootLiveTactics = (ctx) => {
       )
       .join("");
   const home = save.club || "Ceará",
-    away = /ceará/i.test(home) ? "Iguatu" : "Adversário";
+    away = match.opponent;
+  dialog.querySelector(".flt-score strong").textContent = match.score;
   dialog.querySelector(".flt-score span:first-child").textContent = away;
   dialog.querySelector(".flt-score span:last-child").textContent = home;
   for (const [side, club] of [
@@ -102,7 +101,7 @@ window.openFootLiveTactics = (ctx) => {
   }
   dialog.querySelector("[data-close]").onclick = () => dialog.close();
   dialog.querySelector("[data-info]").onclick = () =>
-    ctx.toast("Ajustes salvos no seu jogo. Os números acima são ilustrativos.");
+    ctx.toast("Os ajustes ficam no save. O estilo e o foco de ataque afetam a simulação local.");
   dialog.querySelectorAll("[data-key]").forEach(
     (b) =>
       (b.onclick = () => {

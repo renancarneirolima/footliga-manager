@@ -19,7 +19,7 @@
     Alemanha: ["🇩🇪", "Bayern de Munique", "Borussia Dortmund"],
     Espanha: ["🇪🇸", "Real Madrid", "Barcelona"],
     França: ["🇫🇷", "Paris Saint-Germain", "Olympique de Marseille"],
-    Inglaterra: ["🏴", "Arsenal", "Liverpool"],
+    Inglaterra: ["🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}", "Arsenal", "Liverpool"],
     Itália: ["🇮🇹", "Inter de Milão", "Milan"],
     Portugal: ["🇵🇹", "Benfica", "Porto"],
   };
@@ -45,7 +45,10 @@
     (c === "Brasil" ? " – Série " + (d === 1 ? "A" : "B") : "");
   const countries = Object.keys(teams),
     south = countries.slice(0, 7),
-    eu = countries.slice(7);
+    eu = countries.slice(7),
+    topEurope = ["Alemanha", "Espanha", "França", "Inglaterra", "Itália"];
+  const countLabel = (value, singular, plural) =>
+    value + " " + (value === 1 ? singular : plural);
   const comps = [
     ["estaduais", "Estaduais"],
     ["varzea", "Modo Fantasia: Várzea e Distritais"],
@@ -61,7 +64,7 @@
       "Janelas de transferência reais",
       "O mercado abre e fecha nas datas reais de cada país: no Brasil, no início do ano e no meio do ano; na Europa, no verão e em janeiro. Fora da janela, nada de compra, venda ou empréstimo. Desligado, o mercado fica aberto o ano todo.",
     ],
-    ["mercado", "Mercado de transferências", "Normal"],
+    ["mercado", "Mercado de transferências"],
     [
       "bloquear",
       "Bloquear propostas de clubes",
@@ -137,8 +140,8 @@
             " " +
             c +
             "</span><small>" +
-            (teams[c].length - 1) +
-            " times</small></label>",
+            countLabel(teams[c].length - 1, "time", "times") +
+            "</small></label>",
         )
         .join("");
     }
@@ -175,13 +178,10 @@
           : "<p>Marque os países que você quer na carreira.</p>") +
         '<div class="w-count"><strong>' +
         icon("globe") +
-        "" +
-        selected.size +
-        " " +
-        (selected.size === 1 ? "país" : "países") +
-        " · " +
-        n +
-        " times</strong>" +
+        countLabel(selected.size, "país", "países") +
+        " | " +
+        countLabel(n, "time", "times") +
+        "</strong>" +
         btn("none", "Limpar") +
         "</div>" +
         group("América do Sul", members(south)) +
@@ -223,12 +223,15 @@
               : "") +
             "><span>" +
             t +
-            (d ? "<small>" + d + "</small>" : "") +
+            (k === "mercado"
+              ? "<small>" + (rules.mercado ? "Marcado" : "Normal") + "</small>"
+              : d ? "<small>" + d + "</small>" : "") +
             "</span></label>",
         )
         .join("");
     }
     function second() {
+      // These choices are persisted, not claims that the offline engine enforces them.
       return (
         group(
           "Sistema de disputa",
@@ -263,7 +266,8 @@
         group(
           "Opções da carreira",
           '<div class="w-stack">' + checks(options) + "</div>",
-        )
+        ) +
+        '<p class="w-help">As regras escolhidas ficam no save. Nem todas são aplicadas pelo modo offline desta versão.</p>'
       );
     }
     function eligible() {
@@ -291,25 +295,6 @@
         .slice(1)
         .filter((t) => divisionOf(region, t) === division);
       if (!clubs.includes(club)) club = clubs[0];
-      const field = (label, key, vals, val, labeler = (x) => x) =>
-        '<label class="w-field">' +
-        label +
-        '<select name="' +
-        key +
-        '">' +
-        vals
-          .map(
-            (x) =>
-              '<option value="' +
-              x +
-              '" ' +
-              (x === val ? "selected" : "") +
-              ">" +
-              labeler(x) +
-              "</option>",
-          )
-          .join("") +
-        "</select></label>";
       const countryLabel = (c) => teams[c][0] + " " + c;
       const tile = (
         key,
@@ -368,7 +353,8 @@
         label +
         "</label>";
       const man =
-        '<details class="w-map"><summary>◎ &nbsp; Procurar no mapa-múndi</summary><div class="w-map-regions">' +
+        '<details class="w-map"><summary>' + icon("globe") +
+        ' Procurar por região</summary><div class="w-map-regions">' +
         [south, eu]
           .map(
             (group, i) =>
@@ -396,7 +382,7 @@
           region,
           countryLabel,
           region,
-          teams[region].length - 1 + " times",
+          countLabel(teams[region].length - 1, "time", "times"),
           teams[region][0],
         ) +
         tile(
@@ -406,7 +392,7 @@
           division,
           (d) => divisionName(d, region),
           divisionName(division, region),
-          clubs.length + " clubes",
+          countLabel(clubs.length, "clube", "clubes"),
           icon("trophy"),
         ) +
         tile(
@@ -419,6 +405,7 @@
           club === "Ceará" ? "CE" : "",
           '<span class="w-club-mark"></span>',
         );
+      const eligibleCount = eligible().length;
       const rand =
         '<div class="w-picker">' +
         btn("euroPool", "Selecionar Europa") +
@@ -433,8 +420,10 @@
           .map((d) => picker("levels", d, divisionName(d), levels.has(d)))
           .join("") +
         '</div></fieldset><p role="status">' +
-        eligible().length +
-        " clubes elegíveis na amostra</p></div>";
+        (eligibleCount
+          ? countLabel(eligibleCount, "clube elegível", "clubes elegíveis")
+          : "Nenhum clube elegível. Marque outro país ou divisão.") +
+        "</p></div>";
       return group(
         "Escolha o time para treinar",
         (start === "random" ? "" : man) +
@@ -463,7 +452,7 @@
           toggle(
             "free",
             "Começar sem clube",
-            "O país e a divisão escolhidos definem de onde vêm os convites.",
+            "Salva a carreira sem equipe e registra o país e a divisão de preferência.",
           ) +
           toggle(
             "random",
@@ -578,7 +567,7 @@
           if (step === 1) return ctx.go("home");
           step--;
         } else if (a === "next") {
-          if (!selected.size) return;
+          if (!selected.size || control.disabled) return;
           if (step < 3) step++;
           else {
             const choices =
@@ -635,11 +624,11 @@
           return draw("[name=region]");
         } else if (a === "euroPool" || a === "allPool")
           pool = new Set(a === "euroPool" ? eu : countries);
-        else
-          selected = new Set(
-            { none: [], all: countries, south, top: eu.slice(0, 5), eu }[a] ||
-              [],
-          );
+        else {
+          const preset = { none: [], all: countries, south, top: topEurope, eu };
+          if (!Object.hasOwn(preset, a)) return;
+          selected = new Set(preset[a]);
+        }
         const transition = a === "back" || a === "next";
         draw(transition ? "h1" : '[data-act="' + a + '"]', transition);
         if (transition) window.scrollTo({ top: 0, behavior: "instant" });

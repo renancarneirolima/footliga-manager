@@ -207,3 +207,62 @@
 .fl-game-menu[data-keyboard="false"] .fgm-online button:focus-visible {
   background: var(--accent);
 }
+
+/* Match the popover sheet against the tab bar; the label and counts are
+   independent cells so enlarged system text can wrap without badge overlap. */
+.fl-game-menu[data-menu] {
+  background: #1c1c1e;
+  color: #f7f7f9;
+  font-family: FLMenu, system-ui, sans-serif;
+}
+.fl-game-menu[data-menu] button {
+  grid-template-columns: 1.08rem minmax(0, 1fr) auto;
+}
+.fl-game-menu[data-menu] button .fgm-label {
+  color: inherit;
+  font-size: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.fl-game-menu[data-menu] .fgm-count {
+  position: static;
+  min-width: 1.08rem;
+  flex-shrink: 0;
+}
+.fl-game-menu[data-menu] .fgm-online button {
+  background: var(--accent);
+  color: #151c0f;
+}
+.fl-game-menu[data-menu] .fgm-online button .fgm-label {
+  padding-inline-end: 1em;
+}
+.fl-game-menu[data-preview="true"] {
+  min-height: min(170px, 28dvh);
+}
+.fl-game-menu[data-preview="true"] h3,
+.fl-game-menu[data-preview="true"] p {
+  margin-inline: 7px;
+}
+@media (max-width: 620px) {
+  .fl-game-menu[data-menu] {
+    padding-block: 8px 5px;
+  }
+  .fl-game-menu[data-menu] button {
+    grid-template-columns: 1.06rem minmax(0, 1fr) auto;
+    column-gap: clamp(9px, 4.3vw, 18px);
+    min-height: clamp(39px, 10.56vw, 46px);
+    font-weight: 700;
+    font-size: clamp(0.8rem, 3.68vw, 0.99rem);
+  }
+  .fl-game-menu[data-menu="settings"] button {
+    min-height: 49px;
+  }
+  .fl-game-menu[data-menu="settings"] {
+    padding-block: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-game-menu {
+    scroll-behavior: auto;
+  }
+}

@@ -29,60 +29,68 @@
     return b;
   }
   function frame(app, ctx, title, back) {
-    var section = el("section", "fs-screen");
-    section.append(
-      btn("← Voltar", "fs-back", function () {
+    var section = el("section", "fl-save"),
+      head = el("header", "fl-save-head"),
+      backButton = btn("←", "fl-save-back", function () {
         ctx.go(back);
-      }),
-      el("p", "fs-kicker", "FOOTLIGA / OFFLINE"),
-      el("h1", "fs-title", title),
-    );
+      });
+    backButton.setAttribute("aria-label", "Voltar ao menu inicial");
+    head.append(backButton, el("h1", "fl-save-title", title));
+    section.append(head);
     app.replaceChildren(section);
     return section;
   }
   window.renderFootSaves = function (app, ctx) {
     var page = frame(app, ctx, "Carregar jogo", "home");
-    var saves = Array.isArray(ctx.saves) ? ctx.saves.filter(Boolean) : [];
+    var content = el("div", "fl-save-content");
+    page.append(content);
+    var saves = Array.isArray(ctx.saves)
+      ? ctx.saves.filter(function (save) {
+          return save && typeof save.id === "string" && save.id.length > 0;
+        })
+      : [];
+    var heading = el("h2", "fl-save-kicker", "Jogos salvos");
+    content.append(heading);
     if (!saves.length) {
-      var empty = el("div", "fs-panel");
+      var empty = el("div", "fl-save-empty");
       empty.append(
-        el("h2", "", "Nenhuma carreira salva"),
-        el(
-          "p",
-          "fs-muted",
-          "Comece um novo jogo para guardar sua carreira neste navegador.",
-        ),
-        btn("Novo jogo", "fs-main", function () {
+        el("h3", "", "Nenhuma carreira salva"),
+        el("p", "fl-save-meta", "Comece um novo jogo para guardar sua carreira neste navegador."),
+        btn("Novo jogo", "fl-save-main", function () {
           ctx.go("new");
         }),
       );
-      page.append(empty);
+      content.append(empty);
       return;
     }
-    page.append(
-      el("p", "fs-muted", "Escolha uma carreira salva neste navegador."),
-    );
-    var list = el("ul", "fs-list");
+    var list = el("ul", "fl-save-list");
+    list.setAttribute("aria-label", "Jogos salvos neste navegador");
     saves.forEach(function (s) {
       var li = el("li"),
-        b = btn("", "fs-row", function () {
+        b = btn("", "fl-save-row", function () {
           ctx.openSave(s.id);
         });
-      var info = el("span", "fs-info"),
-        meta = [label(s.club), label(s.season), date(s.createdAt)].filter(
-          Boolean,
-        );
+      var info = el("span", "fl-save-info");
+      var club = label(s.club);
+      var meta = [club, label(s.season), date(s.updatedAt || s.createdAt)].filter(Boolean);
+      var sign = el("span", "fl-save-crest");
+      sign.setAttribute("aria-hidden", "true");
+      if (club && club !== "Sem clube" && typeof window.footCrest === "function") {
+        sign.append(window.footCrest(club, 26));
+      } else {
+        sign.textContent = "⚽";
+      }
       info.append(
         el("strong", "", label(s.name) || "Carreira sem nome"),
-        el("span", "fs-muted", meta.join(" · ")),
+        el("span", "fl-save-meta", meta.join(" · ")),
       );
-      var arrow = el("span", "fs-arrow", "→");
+      var arrow = el("span", "fl-save-chevron", "›");
       arrow.setAttribute("aria-hidden", "true");
-      b.append(info, arrow);
+      b.append(sign, info, arrow);
       li.append(b);
       list.append(li);
     });
-    page.append(list);
+    content.append(list);
   };
   window.renderFootCareer = function (app, ctx) {
     var s = ctx.activeSave;

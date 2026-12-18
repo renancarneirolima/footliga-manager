@@ -1,94 +1,126 @@
-.fs-screen {
-  max-width: 800px;
-  margin: auto;
-  padding: clamp(16px, 4vw, 44px);
-  color: #f4f4f1;
+.fl-save {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
   overflow-wrap: anywhere;
 }
-.fs-screen button {
+.fl-save-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 4px max(10px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.fl-save-title {
+  margin: 0;
+  color: var(--text);
+  font: italic 850 clamp(1rem, 4.4vw, 1.35rem)/1.12 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+.fl-save-content {
+  width: min(100%, 640px);
+  margin: auto;
+  padding: 18px clamp(12px, 4vw, 24px) 32px;
+}
+.fl-save-kicker {
+  margin: 0 0 8px 2px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 740;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.fl-save button {
   font: inherit;
   cursor: pointer;
 }
-.fs-back {
-  color: #91d76b;
+.fl-save button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.fl-save .fl-save-back {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
   background: transparent;
-  border: 0;
-  padding: 10px 0;
+  color: var(--accent);
+  border: none;
+  font-size: 1.45rem;
 }
-.fs-kicker {
-  font-size: 0.73rem;
-  letter-spacing: 0.14em;
-  color: #91d76b;
-  font-weight: 750;
-  margin: 25px 0 4px;
+.fl-save-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8em;
+  line-height: 1.36;
 }
-.fs-title {
-  font-size: clamp(2rem, 7vw, 3.7rem);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-  margin: 0 0 22px;
+.fl-save-empty,
+.fl-save .fl-save-row {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
 }
-.fs-muted,
-.fs-details dt {
-  color: #bcbec4;
-  font-size: 0.92rem;
-  line-height: 1.5;
+.fl-save-empty {
+  padding: 24px 16px;
+  text-align: center;
 }
-.fs-panel,
-.fs-row {
-  background: #242429;
-  border: 1px solid #414147;
-  border-radius: 9px;
-  color: inherit;
+.fl-save-empty h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
 }
-.fs-panel {
-  padding: clamp(18px, 4vw, 32px);
+.fl-save-empty p {
+  margin: 0 0 14px;
 }
-.fs-panel h2 {
-  margin: 0;
-  font-size: 1.22rem;
-}
-.fs-main {
-  background: #79c64e;
+.fl-save .fl-save-main {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
   color: #10170c;
-  border: 0;
-  border-radius: 5px;
-  padding: 11px 20px;
-  margin-top: 8px;
-  font-weight: 700 !important;
+  font-weight: 750;
 }
-.fs-list {
+.fl-save-list {
+  margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
-.fs-row {
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  justify-content: space-between;
+.fl-save .fl-save-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  padding: 8px 12px;
   text-align: left;
-  padding: 16px 20px;
 }
-.fs-row:hover {
-  border-color: #79c64e;
+.fl-save .fl-save-row:hover {
+  border-color: var(--accent);
 }
-.fs-info {
+.fl-save-crest {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--bg);
+}
+.fl-save-info {
   display: grid;
   gap: 3px;
   min-width: 0;
 }
-.fs-arrow {
+.fl-save-chevron {
+  color: var(--muted);
   font-size: 1.4rem;
-  color: #91d76b;
-}
-.fs-screen button:focus-visible {
-  outline: 3px solid #9ce96f;
-  outline-offset: 3px;
+  line-height: 1;
 }
 .fs-details {
   margin: 12px 0 0;

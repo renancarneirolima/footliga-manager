@@ -650,3 +650,48 @@
     min-height: 68px;
   }
 }
+
+/* Match statistics use the same panel geometry as the visual reference. */
+.flv-bar {
+  background: linear-gradient(90deg, #79c64e var(--flv-pressure, 50%), #83d5e8 var(--flv-pressure, 50%));
+}
+.flv-events div {
+  align-content: center;
+  gap: 4px;
+  padding: 4px;
+  text-align: center;
+  overflow-y: auto;
+}
+.flv-events small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.67rem;
+}
+.flv-hotspot {
+  transform: translate(-50%, -50%);
+}
+.flv .flv-rematch:not([hidden]) {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px 12px;
+  min-height: 36px;
+  background: #79c64e;
+  color: #18220f;
+  font-weight: 800;
+  border: 0;
+  border-radius: 8px;
+}
+.flv-controls > button:disabled {
+  opacity: 0.55;
+}
+
+.flv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

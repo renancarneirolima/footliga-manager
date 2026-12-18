@@ -1,478 +1,3 @@
-.fh-home {
-  background: #080e11 url("./stadium.svg") center bottom/cover no-repeat;
-  color: #f7faf8;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  font-family: system-ui, sans-serif;
-  position: relative;
-  padding: clamp(18px, 4vw, 48px);
-  box-sizing: border-box;
-}
-.fh-wrap {
-  width: min(100%, 650px);
-  padding: 74px 0 28px;
-  box-sizing: border-box;
-}
-.fh-home button {
-  font: inherit;
-  cursor: pointer;
-  color: inherit;
-  border: 1px solid #435052;
-  background: #263032;
-  border-radius: 7px;
-  font-weight: 750;
-}
-.fh-home button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
-}
-.fh-lang {
-  position: absolute;
-  right: clamp(16px, 4vw, 48px);
-  top: 22px;
-  padding: 7px 12px;
-  font-size: 12px !important;
-  background: #111a1c !important;
-}
-.fh-brand {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  margin: 0 0 clamp(28px, 6vh, 64px);
-  color: white;
-}
-.fh-ball {
-  width: clamp(50px, 9vw, 76px);
-  color: #77ef8e;
-  transform: rotate(-7deg);
-}
-.fh-ball svg,
-.fh-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.fh-brand h1 {
-  font-size: clamp(44px, 10vw, 84px);
-  line-height: 1;
-  margin: 8px 0 0;
-  font-weight: 1000;
-  font-style: italic;
-  letter-spacing: -0.075em;
-}
-.fh-brand h1 span {
-  color: #7ef08d;
-}
-.fh-brand small {
-  display: block;
-  font-size: 0.22em;
-  letter-spacing: 0.55em;
-  font-weight: 600;
-  font-style: normal;
-  margin: 7px 0 0 0.55em;
-}
-.fh-modes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 16px);
-}
-.fh-mode {
-  border: 1px solid #34413e;
-  border-radius: 13px;
-  background: #161e20f5;
-  padding: clamp(12px, 2.7vw, 24px);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  box-shadow: 0 8px 20px #0004;
-}
-.fh-icon {
-  display: block;
-  padding: 8px;
-  box-sizing: content-box;
-  width: 22px;
-  height: 22px;
-  color: #85efa1;
-  background: #294337;
-  border-radius: 8px;
-}
-.fh-online .fh-icon {
-  color: #8ccbff;
-  background: #223746;
-}
-.fh-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.fh-beta {
-  font-size: 9px;
-  color: #a2daff;
-  border: 1px solid #42627a;
-  border-radius: 8px;
-  padding: 2px 5px;
-}
-.fh-mode h2 {
-  font-size: clamp(16px, 3.8vw, 27px);
-  line-height: 1.1;
-  margin: 16px 0 6px;
-}
-.fh-mode p {
-  color: #b8c4c5;
-  font-size: clamp(12px, 2vw, 15px);
-  margin: 0 0 20px;
-  flex: 1;
-}
-.fh-mode button {
-  min-height: 44px;
-  text-transform: uppercase;
-  font-size: clamp(11px, 2vw, 14px);
-  letter-spacing: 0.035em;
-  margin-top: 6px;
-}
-.fh-mode .fh-primary {
-  background: #82ed96;
-  color: #0b2514;
-  border-color: #82ed96;
-}
-.fh-mode button:disabled {
-  color: #aab4b7;
-  background: #222d31;
-  cursor: not-allowed;
-  border-color: #354044;
-}
-.fh-settings {
-  width: 100%;
-  min-height: 48px;
-  margin: 12px 0 0;
-  background: #162023f5 !important;
-}
-.fh-settings span {
-  margin-right: 6px;
-}
-@media (min-width: 800px) {
-  .fh-wrap {
-    padding-top: 38px;
-  }
-  .fh-brand {
-    margin-bottom: 40px;
-  }
-}
-.fh-home {
-  align-items: start;
-  padding-inline: 14px;
-}
-.fh-wrap {
-  padding-top: clamp(95px, 18svh, 180px);
-}
-.fh-lang {
-  right: 14px;
-  top: 15px;
-  border-radius: 30px;
-}
-.fh-brand {
-  margin-bottom: clamp(26px, 5svh, 49px);
-}
-.fh-ball {
-  width: 58px;
-  color: #79c64e;
-  transform: none;
-}
-.fh-brand h1 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: clamp(205px, 57vw, 340px);
-  color: #151719;
-  letter-spacing: -0.035em;
-  font-size: clamp(34px, 9.3vw, 56px);
-  overflow: hidden;
-  border-radius: 5px;
-  background: #16191a;
-}
-.fh-brand h1 b,
-.fh-brand h1 span {
-  padding: 3px 8px 4px;
-  color: #151719;
-}
-.fh-brand h1 b {
-  background: #79c64e;
-}
-.fh-brand h1 span {
-  background: #fafafa;
-}
-.fh-brand small {
-  grid-column: 1/-1;
-  color: #fff;
-  margin: 0;
-  line-height: 2;
-  font-size: 0.25em;
-}
-.fh-modes {
-  gap: 10px;
-}
-.fh-mode {
-  background: #232329;
-  border-color: #38383f;
-  border-radius: 15px;
-}
-.fh-mode button {
-  background: #34343b;
-  border-color: #34343b;
-}
-.fh-mode .fh-primary {
-  background: #79c64e;
-  border-color: #79c64e;
-  color: #171e13;
-}
-.fh-mode button:disabled {
-  background: #303039;
-  border-color: #3b3b45;
-}
-.fh-settings {
-  background: #232329 !important;
-  border-color: #38383f !important;
-  border-radius: 12px !important;
-}
-.fh-footer {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  margin-top: 24px;
-  color: #adafb3;
-  font-size: 12px;
-}
-.fh-footer span {
-  color: #edc46a;
-  letter-spacing: 0.1em;
-  border: 1px solid #736139;
-  background: #241f14;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 9px;
-  font-weight: 800;
-}
-@media (min-width: 800px) {
-  .fh-wrap {
-    padding-top: clamp(80px, 14svh, 150px);
-  }
-}
-/* Mobile-only UI density: dark camera-frame mood, contrasting mode panes, and one settings row. */
-@media (max-width: 540px) {
-  .fh-home .fh-settings i {
-    color: #b5b7b9;
-  }
-  .fh-home .fh-lang {
-    min-height: 33px;
-  }
-  .fh-home .fh-mode p {
-    min-height: 2.32em;
-  }
-  .fh-home .fh-footer {
-    margin-top: clamp(25px, 5svh, 52px);
-  }
-}
-@media (max-width: 340px) {
-  .fh-home .fh-mode {
-    padding-inline: 9px;
-  }
-  .fh-home .fh-mode button {
-    letter-spacing: 0;
-    padding-inline: 3px;
-  }
-  .fh-home .fh-mode h2 {
-    font-size: 14px;
-  }
-}
-
-/* Geometry from the 983×2048 mobile reference, with the Editor row intentionally absent. */
-.fh-home {
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.06),
-      rgba(0, 0, 0, 0.04) 65%,
-      rgba(0, 0, 0, 0.4)
-    ),
-    url("stadium-night.webp"), url("stadium.svg");
-  background-position: center, center, center;
-  background-size: cover;
-}
-.fh-home .fh-ball-mark {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.fh-home .fh-brand h1:focus {
-  outline: none;
-}
-.fh-home .fh-mode {
-  background: #242329;
-  border-color: transparent;
-  box-shadow: none;
-}
-.fh-home .fh-mode button:not(.fh-primary) {
-  background: #2f2e33;
-  border-color: transparent;
-}
-.fh-home .fh-icon {
-  color: var(--accent);
-  background: #34432f;
-  border-radius: 11px;
-}
-.fh-home .fh-online .fh-icon,
-.fh-home .fh-beta {
-  color: #81d3ed;
-  background: #33414a;
-}
-.fh-home .fh-beta {
-  font-weight: 750;
-  letter-spacing: 0.035em;
-  border: 0;
-  border-radius: 6px;
-  align-self: center;
-}
-.fh-home .fh-mode h2,
-.fh-home .fh-settings {
-  font-weight: 750;
-  letter-spacing: -0.035em;
-}
-.fh-home .fh-settings span {
-  display: grid;
-  place-items: center;
-  color: #aaa9ac;
-  margin: 0;
-}
-.fh-home .fh-lang {
-  background: #080809 !important;
-  border: 1px solid #27262a;
-  color: #b5b4b7;
-  letter-spacing: 0.01em;
-  border-radius: 99px;
-}
-@media (max-width: 540px) {
-  .fh-home {
-    padding: 0 clamp(14px, 4.9vw, 26px);
-    align-items: start;
-  }
-  .fh-home .fh-wrap {
-    padding: clamp(65px, 14.4svh, 165px) 0 32px;
-  }
-  .fh-home .fh-ball {
-    width: clamp(45px, 14.4vw, 66px);
-    border-radius: 0;
-    filter: none;
-  }
-  .fh-home .fh-brand {
-    margin: 0 0 clamp(24px, 4.16svh, 45px);
-  }
-  .fh-home .fh-brand h1 {
-    width: 49.3vw;
-    max-width: 247px;
-    margin: clamp(13px, 2.4svh, 24px) 0 0;
-    border-radius: 5px;
-    background: #0b0b0c;
-  }
-  .fh-home .fh-brand h1 b,
-  .fh-home .fh-brand h1 span {
-    font-size: clamp(26px, 8.05vw, 40px);
-    font-family: system-ui, sans-serif;
-    font-weight: 950;
-    line-height: 1.1;
-    letter-spacing: -0.045em;
-    padding: 2px 1px 3px;
-  }
-  .fh-home .fh-brand small {
-    font-size: clamp(9px, 2.7vw, 13px);
-    color: #aaa9a8;
-    line-height: 2;
-    letter-spacing: 0.45em;
-  }
-  .fh-home .fh-lang {
-    top: 1.2svh;
-    right: 2.9vw;
-    min-height: 0;
-    height: 4.2svh;
-    padding: 0 12px;
-    font-size: clamp(11px, 2.85vw, 14px) !important;
-    font-weight: 650;
-  }
-  .fh-home .fh-modes {
-    gap: 2.45vw;
-  }
-  .fh-home .fh-mode {
-    min-height: clamp(195px, 58.4vw, 270px);
-    padding: clamp(9px, 2.9vw, 14px);
-    border: 0;
-    border-radius: clamp(12px, 4.1vw, 22px);
-  }
-  .fh-home .fh-mode h2 {
-    font-size: clamp(14px, 4.45vw, 22px);
-    margin: clamp(9px, 2.9vw, 15px) 0 4px;
-    line-height: 1.13;
-  }
-  .fh-home .fh-mode p {
-    font-size: clamp(10px, 2.9vw, 14px);
-    line-height: 1.27;
-    color: #aaa8ae;
-    margin: 0 0 auto;
-    min-height: 0;
-  }
-  .fh-home .fh-icon {
-    box-sizing: border-box;
-    width: clamp(32px, 9.8vw, 49px);
-    height: clamp(32px, 9.8vw, 49px);
-    padding: clamp(7px, 2.4vw, 12px);
-  }
-  .fh-home .fh-mode button {
-    position: relative;
-    margin-top: clamp(6px, 1.9vw, 9px);
-    min-height: clamp(36px, 9.8vw, 46px);
-    font-size: clamp(11px, 3.1vw, 15px);
-    border-radius: clamp(7px, 2.55vw, 13px);
-    letter-spacing: 0.005em;
-    font-weight: 700;
-  }
-  .fh-home .fh-mode button::after {
-    content: "";
-    position: absolute;
-    inset: -3px 0;
-  }
-  .fh-home .fh-settings {
-    min-height: clamp(44px, 11.6vw, 58px);
-    margin-top: 2.9vw;
-    padding-inline: 4vw;
-    gap: 3.4vw;
-    font-size: clamp(14px, 3.75vw, 18px) !important;
-  }
-  .fh-home .fh-footer {
-    margin-top: clamp(28px, 4.6svh, 48px);
-  }
-  .fh-home .fh-footer span {
-    font-size: clamp(10px, 2.95vw, 14px);
-    font-weight: 700;
-    color: #ecc22f;
-    background: #39300099;
-    border: 0;
-    letter-spacing: 0.01em;
-    padding: 5px 13px;
-  }
-}
-
-.fh-home .fh-brand h1 {
-  display: block;
-  line-height: 0;
-  background: transparent;
-}
-.fh-home .fh-brand h1 img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.fh-home .fh-brand h1:focus:not(:focus-visible) {
-  outline: none;
-}
-
 @font-face {
   font-family: FLMenu;
   src: url("fonts/dm-sans-regular.woff") format("woff");
@@ -485,66 +10,283 @@
   font-weight: 700;
   font-display: swap;
 }
-.fh-home {
+
+#app .fh-home {
+  --fh-green: #77c451;
+  --fh-card: #232227;
+  --fh-button: #302f33;
+  position: relative;
+  min-height: 100svh;
+  padding-inline: clamp(14px, 4.88vw, 40px);
+  background:
+    linear-gradient(180deg, #0001, #0000 56%, #0005 90%, #000d),
+    #0b0b0c url("stadium-night.webp") center bottom / cover no-repeat;
+  color: #fff;
   font-family: FLMenu, system-ui, sans-serif;
 }
-.fh-home .fh-brand h1 {
+
+html:is([data-theme="blue"], [data-colorblind="on"]) #app .fh-home {
+  --fh-green: var(--accent);
+}
+
+#app .fh-home .fh-wrap {
+  width: min(100%, 650px);
+  margin-inline: auto;
+  padding-block: clamp(70px, 14.2svh, 150px) 36px;
+}
+
+.fh-home button {
+  cursor: pointer;
+  font-family: inherit;
+}
+.fh-home button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+#app .fh-home .fh-lang {
+  position: absolute;
+  top: max(env(safe-area-inset-top), clamp(8px, 1.16svh, 17px));
+  right: max(env(safe-area-inset-right), clamp(10px, 2.85vw, 28px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-height: 34px;
+  padding: 0.3em 0.95em;
+  border: 1px solid #292929;
+  border-radius: 99px;
+  background: #070809;
+  color: #c4c4c4;
+  font-size: clamp(12px, 3.05vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.fh-lang svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+#app .fh-home .fh-brand {
   display: grid;
-  grid-template-columns: 47% 53%;
-  background: #0b0b0d;
+  justify-items: center;
+  margin-bottom: clamp(25px, 4.15svh, 47px);
+  text-align: center;
+}
+#app .fh-home .fh-ball {
+  width: clamp(46px, 14.25vw, 72px);
+}
+.fh-ball-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#app .fh-home .fh-brand h1 {
+  width: clamp(158px, 49.3vw, 320px);
+  display: grid;
+  grid-template-columns: minmax(max-content, 47fr) minmax(max-content, 53fr);
+  margin: clamp(15px, 2.45svh, 26px) 0 0;
+  border-radius: clamp(4px, 1.3vw, 8px);
+  overflow: hidden;
+  background: #0b0b0c;
+  color: #10110e;
+  font-size: clamp(26px, 8vw, 49px);
   line-height: 1;
 }
-.fh-home .fh-brand h1 b,
-.fh-home .fh-brand h1 span {
+#app .fh-home .fh-brand h1 :is(b, span) {
+  display: block;
+  padding: 0.19em 0.14em 0.2em;
+  color: #10110e !important;
   font-family: FLMenu, system-ui, sans-serif;
-  font-style: italic;
   font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.042em;
+  text-shadow: 0.025em 0 currentColor, -0.025em 0 currentColor;
 }
-.fh-home .fh-brand small {
+#app .fh-home .fh-brand h1 b {
+  background: var(--fh-green);
+}
+#app .fh-home .fh-brand h1 span {
+  background: #f2f2f2;
+}
+#app .fh-home .fh-brand small {
   grid-column: 1/-1;
-  text-indent: 0.45em;
+  color: #aaa9a8;
+  font-size: 0.34em;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.50em;
+  text-indent: 0.5em;
+  line-height: 2;
 }
-.fh-home .fh-brand h1:focus {
+.fh-brand h1:focus:not(:focus-visible) {
   outline: none;
 }
-:root:not([data-colorblind="on"]):not([data-theme="blue"]) .fh-home {
-  --accent: #74c451;
+
+.fh-home .fh-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2.44vw, 15px);
 }
-@media (max-width: 540px) {
-  .fh-home .fh-brand h1 b,
-  .fh-home .fh-brand h1 span {
-    line-height: 1.15;
-    letter-spacing: -0.075em;
-  }
-  .fh-home .fh-mode h2 {
-    letter-spacing: -0.033em;
-  }
+#app .fh-home .fh-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: clamp(195px, 58.4vw, 284px);
+  padding: clamp(9px, 2.9vw, 18px);
+  border-radius: clamp(13px, 4.1vw, 21px);
+  background: var(--fh-card);
+}
+.fh-mode .fh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.fh-mode .fh-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(31px, 9.77vw, 47px);
+  aspect-ratio: 1;
+  border-radius: 31%;
+  background: #34432e;
+  color: var(--fh-green);
+}
+.fh-mode .fh-icon svg {
+  width: 53%;
+  height: 53%;
+}
+.fh-online .fh-icon,
+.fh-mode .fh-beta {
+  background: #33414a;
+  color: #81d3ed;
+}
+.fh-mode .fh-beta {
+  padding: 0.25em 0.62em;
+  border-radius: 0.65em;
+  font-size: clamp(8px, 2.38vw, 12px);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: 0.045em;
+}
+#app .fh-home .fh-mode h2 {
+  margin: clamp(9px, 2.99vw, 16px) 0 3px;
+  color: #fff;
+  font-size: clamp(14px, 4.4vw, 24px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+#app .fh-home .fh-mode p {
+  flex: 1 0 auto;
+  margin: 0 0 clamp(10px, 2.7vw, 14px);
+  color: #adaaaf;
+  font-size: clamp(10px, 2.81vw, 15px);
+  line-height: 1.25;
+}
+#app .fh-home .fh-mode button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: clamp(35px, 9.77vw, 49px);
+  margin-top: clamp(6px, 1.9vw, 9px);
+  padding: 5px;
+  border: none;
+  border-radius: clamp(7px, 2.55vw, 13px);
+  background: var(--fh-button);
+  color: #fff;
+  font-size: clamp(10px, 3.05vw, 16px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+#app .fh-home .fh-mode .fh-primary {
+  background: var(--fh-green) !important;
+  color: #111815 !important;
+}
+.fh-bolt {
+  display: inline-flex;
+  width: 1.12em;
+  color: #f4bc1e;
+}
+
+#app .fh-home .fh-settings {
+  display: flex;
+  width: 100%;
+  min-height: clamp(44px, 11.63vw, 59px);
+  align-items: center;
+  text-align: left;
+  gap: clamp(10px, 3.2vw, 16px);
+  margin-top: clamp(9px, 2.9vw, 14px);
+  padding-inline: clamp(14px, 3.9vw, 20px);
+  border: none;
+  border-radius: clamp(13px, 4.1vw, 21px);
+  background: var(--fh-card);
+  color: #fff;
+  font-size: clamp(14px, 3.75vw, 19px) !important;
+  font-weight: 700;
+}
+.fh-settings span {
+  display: inline-flex;
+  color: #a2a2a7;
+  width: 1.27em;
+}
+#app .fh-home .fh-settings i {
+  display: flex;
+  margin-inline-start: auto;
+  width: 0.92em;
+  color: #96939b;
+}
+
+#app .fh-home .fh-footer {
+  display: grid;
+  justify-items: center;
+  gap: clamp(7px, 1.25svh, 12px);
+  margin-top: clamp(29px, 4.7svh, 48px);
+  color: #aaaaac;
+}
+.fh-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.61em 1.12em;
+  border-radius: 99px;
+  background: #403506b5;
+  color: #f5c629;
+  font-size: clamp(11px, 3vw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.fh-footer svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.fh-footer small {
+  font-size: clamp(9px, 2.48vw, 12px);
+  line-height: 1.25;
+}
+
+html[data-contrast="on"] #app .fh-home {
+  --fh-card: #141416;
+  --fh-button: #363639;
+}
+html[data-contrast="on"] #app .fh-home .fh-mode p {
+  color: #f0f0f0;
 }
 
 @media (max-width: 540px) {
-  .fh-home.fh-home {
-    padding-inline: clamp(14px, 4.9vw, 26px);
-    background-color: #0b0b0c;
-    background-image:
-      linear-gradient(
-        180deg,
-        transparent 61%,
-        rgba(0, 0, 0, 0.18) 88%,
-        rgba(8, 8, 9, 0.75)
-      ),
-      url("stadium-night.webp");
-    background-repeat: no-repeat;
-    background-position:
-      center,
-      center bottom 3.6svh;
-    background-size:
-      100% 100%,
-      100% 122%;
+  #app .fh-home {
+    background-position: center, center bottom 3.6svh;
+    background-size: 100% 100%, 100% 122%;
   }
-  .fh-home .fh-brand h1 b,
-  .fh-home .fh-brand h1 span {
-    text-shadow:
-      0.5px 0 currentColor,
-      -0.5px 0 currentColor;
+}
+@media (max-width: 344px) {
+  #app .fh-home .fh-mode {
+    padding-inline: 8px;
+  }
+  #app .fh-home .fh-mode h2 {
+    font-size: 13px;
   }
 }

@@ -35,8 +35,9 @@
       panel = el("section", "fvl-panel");
     d.setAttribute("aria-label", "Campo durante a partida");
     const save = ctx.activeSave || {},
-      club = save.club || "Meu clube",
-      opp = club === "Ceará" ? "Iguatu" : "Adversário";
+      match = window.footMatchView(save),
+      club = match.club,
+      opp = match.opponent;
     let heat = false,
       side = club,
       heatSide = "Os dois";
@@ -64,14 +65,14 @@
       } else ctx.toast("Controle não disponível nesta versão.");
     }
     head.append(
-      el("strong", "", "9′"),
-      el("small", "", "Demonstração"),
+      el("strong", "", match.minute + "′"),
+      el("small", "", "Partida offline"),
       button("fvl-swaps", "⇄ Trocas " + count + "/5", () =>
         route(window.openFootSubstitutions),
       ),
       button("", "×", () => d.close()),
     );
-    score.append(team(opp), el("strong", "fvl-scoreline", "0 × 0"), team(club));
+    score.append(team(opp), el("strong", "fvl-scoreline", match.score), team(club));
     for (const [text, key] of [
       ["⇄ Substituição", "openFootSubstitutions"],
       ["▤ Táticas", "openFootLiveTactics"],
@@ -131,8 +132,13 @@
         ),
       );
       if (heat) {
-        if (club === "Ceará" && current !== club)
-          pitch.append(el("span", "flv-hotspot", "2"));
+        for (const event of match.chances) {
+          if (current !== "Os dois" && event.side !== (current === club ? 1 : 0)) continue;
+          const point = el("span", "flv-hotspot", event.goal ? "⚽" : "·");
+          point.style.left = event.x + "%";
+          point.style.top = event.y + "%";
+          pitch.append(point);
+        }
       } else {
         const records =
           club === "Ceará" && side === club

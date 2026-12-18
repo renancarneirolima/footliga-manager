@@ -18,6 +18,9 @@
       countries = (save.countries || Object.keys(c)).filter((k) =>
         Array.isArray(c[k]),
       );
+    const season = [save.season, save.year].find((year) =>
+      Number.isInteger(year) && year > 1900 && year < 2200
+    ) ?? 2027;
     let opponent = "",
       home = true;
     app.innerHTML =
@@ -39,7 +42,7 @@
     function dates() {
       date.replaceChildren();
       for (let d of ["03", "06", "10", "13", "17", "20", "24", "27", "31"]) {
-        const v = "2027-01-" + d;
+        const v = season + "-01-" + d;
         if (!booked().some((x) => x.date === v))
           date.add(new Option(d + "/01", v));
       }

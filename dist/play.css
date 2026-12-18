@@ -1,125 +1,82 @@
 .fp-screen {
   min-height: 100svh;
-  background: #0a100c url("./stadium.svg") center/cover fixed;
-  color: #f8f9f6;
   box-sizing: border-box;
-  padding-bottom: 65px;
+  padding-bottom: calc(69px + env(safe-area-inset-bottom));
+  color: #f8f9f6;
+  background:
+    linear-gradient(180deg, #090c0bb0 0%, #10161368 48%, #080a09 94%),
+    url("./stadium.svg") center top / cover no-repeat #080a09;
 }
 .fp-wrap {
   width: min(100%, 620px);
-  margin: auto;
-  padding: clamp(22px, 6vh, 70px) 16px 24px;
   box-sizing: border-box;
+  margin-inline: auto;
+  padding: clamp(28px, 6.4svh, 55px) 15px 6px;
 }
-.fp-hero {
-  text-align: center;
-  padding: 20px 10px 24px;
-  text-shadow: 0 2px 8px #000;
-}
+.fp-hero { text-align: center; text-shadow: 0 2px 10px #000; }
 .fp-shield {
-  position: relative;
-  width: 65px;
-  height: 75px;
-  margin: auto;
+  height: clamp(70px, 14svh, 108px);
   display: grid;
   place-items: center;
 }
-.fp-shield svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.fp-shield b {
-  position: relative;
-  font-size: 15px;
-}
-.fp-hero p {
-  margin: 8px 0;
-  font-weight: 800;
-}
+.fp-club { margin: clamp(12px, 3.6svh, 28px) 0 12px; font-weight: 800; }
+.fp-season-label { color: #c0c5bf; }
 .fp-hero h1 {
-  font-size: clamp(58px, 18vw, 103px);
-  letter-spacing: -0.065em;
-  line-height: 0.9;
-  margin: 10px 0;
-  color: #82d751;
-  font-weight: 950;
+  margin: 3px 0 7px;
+  font-size: clamp(56px, 18vw, 109px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+  color: #fff;
 }
-.fp-hero small,
-.fp-metrics small {
-  font-size: 0.63rem;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  color: #c4cbc4;
-}
+.fp-intro { max-width: 330px; margin: 0 auto 18px; color: #c4c7c4; font-size: .9rem; }
 .fp-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  text-align: center;
-  margin: 8px 0 14px;
+  margin: 0 0 11px;
 }
-.fp-metrics div,
-.fp-match {
-  background: #232329;
-  border: 1px solid #3a3b41;
+.fp-panel {
+  min-width: 0;
+  background: #0c0f0dba;
+  border: 1px solid #ffffff25;
   border-radius: 13px;
-  padding: 13px 7px;
 }
-.fp-metrics strong,
-.fp-metrics small {
-  display: block;
-}
-.fp-metrics strong {
-  font-size: 24px;
-  margin: 0 0 2px;
-}
-.fp-match {
-  padding: 16px;
-  text-align: center;
-}
-.fp-match h2 {
-  margin: 8px 0;
-  font-size: 23px;
-}
-.fp-match p {
-  margin: 8px 0 16px;
-}
-.fp-tag {
-  color: #a5eb84;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-.fp-vs {
-  color: #9fd87e;
-  padding: 0 6px;
-}
-.fp-note {
-  font-size: 14px;
-  color: #c4cbc4;
-}
-.fp-match button {
+.fp-metrics .fp-panel { padding: 10px 10px 9px; }
+.fp-panel small { display: block; color: #bec1bd; font-size: .72rem; }
+.fp-metrics strong { display: block; margin-top: 7px; font-size: clamp(.95rem, 5.1vw, 1.5rem); }
+.fp-match { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; padding: 9px 10px; }
+.fp-date { padding-inline-end: 9px; border-inline-end: 1px solid #ffffff25; }
+.fp-opponent { display: flex; gap: 8px; align-items: center; }
+.fp-match strong { font-size: .97rem; }
+.fp-calendar { background: none; border: 0; color: #c8ccc7; min-width: 40px; min-height: 40px; cursor: pointer; }
+.fp-action {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  padding: 12px 6px;
-  min-height: 44px;
+  min-height: clamp(68px, 11svh, 92px);
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid #ffffff38;
+  border-radius: 14px;
   font: inherit;
-  font-weight: 800;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  text-align: start;
   cursor: pointer;
 }
-.fp-match button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.fp-action-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff25;
 }
-.fp-primary {
-  background: #79c64e;
-  color: #172012;
-}
-.fp-secondary {
-  background: #34343b;
-  color: #f8f9f6;
-  margin-top: 8px;
-}
+.fp-action-body strong { display: block; font-size: clamp(.96rem, 4.5vw, 1.18rem); font-weight: 800; }
+.fp-action-body small { display: block; margin-top: 3px; font-size: .82rem; line-height: 1.2; }
+.fp-arrow { font-size: 1.4rem; }
+.fp-primary { background: linear-gradient(110deg, var(--accent) 0 82%, #9bd87c 82% 94%, var(--accent) 94%); color: #14210f; }
+.fp-secondary { background: #0c0e0de6; color: #fff; }
+.fp-secondary small { color: #c4c7c4; }
+.fp-screen button:focus-visible { outline: 2px solid white; outline-offset: 2px; }

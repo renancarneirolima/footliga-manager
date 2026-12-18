@@ -39,7 +39,7 @@
       match = s.liveMatch ?? s.match ?? {},
       club = s.club || "Ceará",
       rival = match.opponent || "Iguatu";
-    const minute = Number.isFinite(match.minute) ? match.minute : 9,
+    const minute = Number.isFinite(match.minute) ? match.minute : 0,
       swaps = Array.isArray(ctx.activeSave?.demoSubs)
         ? ctx.activeSave.demoSubs.length
         : 0;
@@ -51,7 +51,7 @@
       minute +
       '′</strong><button type="button" class="ftl-swaps" data-tab="subs">⇄ Trocas <b>' +
       swaps +
-      '/5</b></button><button type="button" aria-label="Fechar" data-tab="close">×</button></header><div class="ftl-score"><span></span><b></b><span></span></div><div class="ftl-tabs" role="group" aria-label="Ações da partida"><button type="button" data-tab="subs">⇄<small>Substituição</small></button><button type="button" data-tab="tactics">▤<small>Táticas</small></button><button type="button" aria-pressed="true">♙<small>Orientar</small></button><button type="button" data-tab="liveMatch">⚽<small>Campo</small></button></div><main><div class="ftl-head"><h2>Gritos da beira do campo</h2><button type="button" data-info aria-expanded="false" aria-controls="ftl-info">ⓘ Info</button></div><p>Vale uma orientação por vez. Toque de novo para cancelar.</p><p id="ftl-info" hidden>A seleção fica no save, mas não muda o comportamento do time nesta versão.</p>' +
+      '/5</b></button><button type="button" aria-label="Fechar" data-tab="close">×</button></header><div class="ftl-score"><span></span><b></b><span></span></div><div class="ftl-tabs" role="group" aria-label="Ações da partida"><button type="button" data-tab="subs">⇄<small>Substituição</small></button><button type="button" data-tab="tactics">▤<small>Táticas</small></button><button type="button" aria-pressed="true">♙<small>Orientar</small></button><button type="button" data-tab="liveMatch">⚽<small>Campo</small></button></div><main><div class="ftl-head"><h2>Gritos da beira do campo</h2><button type="button" data-info aria-expanded="false" aria-controls="ftl-info">ⓘ Info</button></div><p>Vale uma orientação por vez. Toque de novo para cancelar.</p><p id="ftl-info" hidden>A orientação fica no save e influencia as próximas jogadas da partida offline.</p>' +
       cards(shouts) +
       "<h2>Ordens de jogo</h2><p>Valem até você trocar.</p>" +
       cards(orders) +

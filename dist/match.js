@@ -81,7 +81,9 @@
     const s = ctx.activeSave || {},
       p = ctx.prefs || {},
       club = s.club || "Meu clube",
-      ce = club === "Ceará";
+      ce = club === "Ceará",
+      friendly = s.liveMatch?.fixtureKey,
+      opponent = s.liveMatch?.opponent || (ce ? "Iguatu" : "Adversário");
     const root = e("section", "fm-match"),
       hero = e("header", "fm-hero"),
       teams = e("div", "fm-teams"),
@@ -126,13 +128,14 @@
     const badge = e(
       "h1",
       "fm-league",
-      ce ? "Cearense · 1ª rodada" : "Preparação da partida",
+      friendly ? "Amistoso · " + (s.liveMatch.homeFixture ? "Em casa" : "Fora")
+        : ce ? "Cearense · 1ª rodada" : "Preparação da partida",
     );
     own.textContent = formation;
     teams.append(
       side(
-        ce ? "Iguatu" : "Adversário",
-        e("span", "", ce ? "4–4–2 ofensivo" : "—"),
+        opponent,
+        e("span", "", ce && !friendly ? "4–4–2 ofensivo" : "—"),
       ),
       e("span", "fm-cross", "×"),
       side(club, own),

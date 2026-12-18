@@ -39,37 +39,109 @@
     "Redonda",
     "Redonda com contorno",
   ];
+  const unavailable = new Set(["titles", "nationalFlag", "standingsColor", "music"]);
+  const normalizeVolume = (value) =>
+    typeof value === "number" && Number.isFinite(value)
+      ? Math.max(0, Math.min(100, Math.round(value)))
+      : defaults.volume;
   let audio;
   function sample(n, volume) {
-    if (!volume) return;
+    if (volume <= 0) return false;
     const C = window.AudioContext || window.webkitAudioContext;
-    if (!C) throw Error("Áudio indisponível");
-    audio = audio || new C();
-    audio.resume().catch(() => {});
-    const beat = 0.14;
-    [
+    const notes = [
       [392, 494, 587, 784],
       [330, 330, 392, 494],
       [392, 523, 659, 659],
       [262, 392, 330, 392],
-    ][n].forEach((v, i) => {
-      let t = audio.currentTime + i * beat,
-        o = audio.createOscillator(),
-        g = audio.createGain();
-      o.type = n === 3 ? "triangle" : "sine";
-      o.frequency.value = v;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime((0.14 * volume) / 100, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.23);
-      o.connect(g);
-      g.connect(audio.destination);
-      o.start(t);
-      o.stop(t + 0.25);
-    });
+      [932, 1046],
+      [1046, 932, 784],
+    ][n];
+    if (!C || !notes) return false;
+    try {
+      if (!audio || audio.state === "closed") audio = new C();
+      if (audio.state !== "running") audio.resume().catch(() => {});
+      const beat = 0.14;
+      notes.forEach((v, i) => {
+        const t = audio.currentTime + i * beat;
+        const o = audio.createOscillator();
+        const g = audio.createGain();
+        o.type = n === 3 ? "triangle" : "sine";
+        o.frequency.value = v;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime((0.14 * volume) / 100, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.23);
+        o.connect(g);
+        g.connect(audio.destination);
+        o.onended = () => {
+          o.disconnect();
+          g.disconnect();
+        };
+        o.start(t);
+        o.stop(t + 0.25);
+      });
+      return true;
+    } catch {
+      return false;
+    }
   }
+  function playGoal(index, volume, team = "") {
+    if (index === 1 && volume > 0) {
+      const Voice = window.SpeechSynthesisUtterance;
+      const synth = window.speechSynthesis;
+      try {
+        const voice = synth?.getVoices().find(
+          (v) => v.localService && /^pt(?:-|_|$)/i.test(v.lang),
+        );
+        if (Voice && voice) {
+          const utterance = new Voice(team ? "Gol de " + team + "!" : "Gol!");
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+          utterance.volume = volume / 100;
+          synth.speak(utterance);
+          return true;
+        }
+      } catch {
+        // Fall back to the local synthesizer, never to a remote voice.
+      }
+    }
+    return sample(index, volume);
+  }
+  // Called once per match event, never on re-render or save reload.
+  window.footMatchFeedback = function (event, prefs = {}) {
+    if (!event) return "";
+    const minute = Number.isInteger(event.minute) && event.minute >= 0 ? event.minute : null;
+    const description = event.goal
+      ? (minute === null ? "" : minute + " minutos. ") +
+        (event.team ? "Gol de " + event.team + "!" : "Gol!")
+      : event.kickoff ? "Início da partida!" : event.fullTime ? "Fim de jogo!" :
+        event.halfTime ? "Intervalo!" : "";
+    const volume = normalizeVolume(prefs.volume);
+    if (prefs.sounds !== false && volume > 0) {
+      if (event.goal) {
+        const index = song.indexOf(prefs.goalSound);
+        if (index !== 4) playGoal(index < 0 ? 0 : index, volume, event.team);
+      } else if (event.kickoff || event.fullTime || event.halfTime) {
+        sample(event.fullTime ? 5 : 4, volume);
+      }
+    }
+    return prefs.announce === true ? description : "";
+  };
+  window.footPrimeMatchAudio = function (prefs = {}) {
+    if (prefs.sounds === false || !normalizeVolume(prefs.volume)) return;
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      if (!audio || audio.state === "closed") audio = new C();
+      if (audio.state !== "running") audio.resume().catch(() => {});
+    } catch {
+      // A silent match still works when the browser blocks audio.
+    }
+  };
   window.renderFootSettings = function (app, ctx) {
     let p = Object.assign({}, defaults, ctx.prefs),
       themeOpen = false;
+    p.volume = normalizeVolume(p.volume);
+    if (!song.includes(p.goalSound)) p.goalSound = defaults.goalSound;
     const write = (k, v) => {
       p[k] = v;
       ctx.setPrefs({ [k]: v });
@@ -109,7 +181,8 @@
         '</span><input class="fs-switch" type="checkbox" data-k="' +
         k +
         '" ' +
-        (p[k] ? "checked" : "") +
+        (p[k] ? "checked " : "") +
+        (unavailable.has(k) ? 'disabled aria-describedby="fs-offline-note"' : "") +
         "></label>"
       );
     }
@@ -124,7 +197,7 @@
         "</section>"
       );
     }
-    function radio(k, v, index, icon) {
+    function radio(k, v, icon) {
       return (
         '<div class="fs-opt" data-choice="' +
         k +
@@ -135,7 +208,8 @@
         '" value="' +
         v +
         '" ' +
-        (p[k] === v ? "checked" : "") +
+        (p[k] === v ? "checked " : "") +
+        (k === "flagFormat" ? "disabled" : "") +
         "><span>" +
         v +
         "</span></label>" +
@@ -147,6 +221,7 @@
       return (
         '<button type="button" class="fs-command" data-act="' +
         act +
+        (act === "theme" ? '" aria-expanded="' + themeOpen : "") +
         '">' +
         title +
         ' <span aria-hidden="true">›</span></button>' +
@@ -172,13 +247,12 @@
               "⚐",
               "Mostra a bandeira do país no lugar do escudo da federação.",
             ) +
-            '<div class="fs-sub">Formato das bandeiras<small>Vale para as bandeiras de país nas listas, fichas e partidas.</small></div>' +
+            '<div class="fs-sub">Formato das bandeiras<small>Prévia. A troca de formato não está disponível nesta versão.</small></div>' +
             flags
               .map((v, i) =>
                 radio(
                   "flagFormat",
                   v,
-                  i,
                   '<span aria-hidden="true" class="fs-flag flag-' +
                     i +
                     '"></span>',
@@ -186,7 +260,8 @@
               )
               .join("") +
             row("positionColor", "Cor por posição", "◈") +
-            row("standingsColor", "Cor da linha na classificação", "≡"),
+            row("standingsColor", "Cor da linha na classificação", "≡") +
+            '<p class="fs-note" id="fs-offline-note">Opções desativadas ainda não estão disponíveis no modo offline.</p>',
         ) +
         group(
           "Colunas do elenco",
@@ -206,7 +281,6 @@
                 radio(
                   "goalSound",
                   v,
-                  i,
                   i < 4
                     ? '<button aria-label="Ouvir ' +
                         v +
@@ -217,8 +291,9 @@
                 ),
               )
               .join(""),
+          "Prévia dos sons gerada no aparelho. Gol narrado usa voz instalada, quando disponível.",
         ) +
-        group("Música de fundo", row("music", "Música de fundo", "♫")) +
+        group("Música de fundo", row("music", "Música de fundo", "♫"), "Sem faixa de música nesta versão.") +
         group(
           "Aparência",
           command("Personalizar tema", "theme") +
@@ -268,8 +343,8 @@
         ) +
         group(
           "Idioma",
-          '<label class="fs-lang"><span class="fs-icon" aria-hidden="true">文</span><select aria-label="Idioma" data-lang><option value="auto">Automático (idioma do celular)</option><option value="pt-BR">Português (Brasil)</option></select></label>',
-          "Interface disponível em português do Brasil.",
+          '<div class="fs-static"><span class="fs-icon" aria-hidden="true">文</span> Português (Brasil)</div>',
+          "Idioma desta edição offline.",
         ) +
         group(
           "Imagens offline",
@@ -279,17 +354,15 @@
         '<h2 class="fs-saves-title"><span aria-hidden="true">▣</span> Saves</h2>' +
         group("Jogos salvos", command("Ver jogos salvos", "saves")) +
         "</div></div>";
-      app.querySelector("[data-lang]").value = p.language;
       app.querySelector("[data-act=up]").disabled = p.volume >= 100;
       app.querySelector("[data-act=down]").disabled = p.volume <= 0;
     }
     draw();
     const change = (ev) => {
       const e = ev.target;
-      if (!e.closest(".fl-settings")) return;
+      if (!e.closest(".fl-settings") || e.disabled) return;
       if (e.dataset.k) write(e.dataset.k, e.checked);
       if (e.dataset.radio) write(e.dataset.radio, e.value);
-      if (e.matches("[data-lang]")) write("language", e.value);
     };
     if (app._flSettingsChange)
       app.removeEventListener("change", app._flSettingsChange);
@@ -307,12 +380,9 @@
         return;
       }
       if (d.preview !== undefined) {
-        try {
-          sample(+d.preview, p.volume);
-          if (!p.volume) ctx.toast("Volume em 0%.");
-        } catch {
+        if (!p.volume) ctx.toast("Volume em 0%.");
+        else if (!playGoal(Number(d.preview), p.volume))
           ctx.toast("Prévia indisponível neste dispositivo.");
-        }
         return;
       }
       if (d.size) write("fontScale", +d.size);

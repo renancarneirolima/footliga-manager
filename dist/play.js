@@ -1,73 +1,80 @@
 window.renderFootPlay = function (app, ctx) {
-  const save = ctx.activeSave;
-  const club = save?.club || "Seu clube";
-  const initials = club
-    .trim()
-    .split(/\s+/)
-    .slice(0, 3)
-    .map((w) => w.charAt(0))
-    .join("")
-    .toUpperCase();
-  const rawYear = Number(save?.year);
-  const year =
-    Number.isInteger(rawYear) && rawYear > 1900 && rawYear < 2200
-      ? rawYear
-      : 2026;
-  const esc = (s) =>
-    String(s).replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
-  const crest =
-    '<div class="fp-shield" aria-hidden="true"><svg viewBox="0 0 60 70" fill="none"><path d="M30 4 54 11v20c0 15-12 25-24 34C18 56 6 46 6 31V11z" fill="#232e25" stroke="#8ed465" stroke-width="3"/><path d="M19 11v35m22-35v35" stroke="#79c64e" opacity=".45" stroke-width="4"/></svg><b>' +
-    esc(initials) +
-    "</b></div>";
-  let fixture = false;
-  function draw() {
-    app.innerHTML =
-      '<section class="fp-screen"><div class="fp-wrap"><header class="fp-hero">' +
-      crest +
-      "<p>" +
-      esc(club) +
-      "</p><h1>" +
-      year +
-      '</h1><small>INÍCIO DE TEMPORADA</small></header><div class="fp-metrics"><div><strong>0</strong><small>JOGOS</small></div><div><strong>0</strong><small>VITÓRIAS</small></div><div><strong>0</strong><small>GOLS</small></div></div><article class="fp-match"><span class="fp-tag">DEMONSTRAÇÃO</span><h2>' +
-      (fixture ? "Prévia da estreia" : "Sua estreia") +
-      "</h2><p>" +
-      esc(club) +
-      ' <b class="fp-vs">×</b> Adversário da estreia</p>' +
-      (fixture
-        ? '<p class="fp-note">Esta tela demonstra o pré-jogo. Não há simulação de partida no protótipo.</p><button class="fp-secondary" data-action="back">Voltar à temporada</button>'
-        : '<button class="fp-primary" data-action="debut">Ir direto para a estreia</button><button class="fp-secondary" data-action="roster">Preparar o time</button>') +
-      "</article></div></section>";
-    const section = app.querySelector(".fp-screen");
-    if (window.footCrest)
-      section
-        .querySelector(".fp-shield")
-        .replaceWith(window.footCrest(club, 68));
-    if (typeof window.renderFootNav === "function") {
-      const nav = window.renderFootNav(ctx, "play");
-      if (nav instanceof Node) section.append(nav);
+  const save = ctx.activeSave ?? {};
+  const club = save.club || "Seu clube";
+  const ceara = club === "Ceará";
+  const noClub = club === "Sem clube";
+  const year = [save.season, save.year].find((value) =>
+    Number.isInteger(value) && value > 1900 && value < 2200,
+  ) || 2027;
+
+  function element(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function action(label, hint, symbol, cls, callback) {
+    const button = element("button", "fp-action " + cls);
+    const icon = element("span", "fp-action-icon", symbol);
+    icon.setAttribute("aria-hidden", "true");
+    const arrow = element("span", "fp-arrow", "›");
+    arrow.setAttribute("aria-hidden", "true");
+    const body = element("span", "fp-action-body");
+    body.append(element("strong", "", label), element("small", "", hint));
+    button.type = "button";
+    button.append(icon, body, arrow);
+    button.onclick = callback;
+    return button;
+  }
+
+  const root = element("section", "fp-screen");
+  const wrap = element("div", "fp-wrap");
+  const hero = element("header", "fp-hero");
+  const shield = element("div", "fp-shield");
+  const crest = !noClub && window.footCrest?.(club, 98);
+  if (crest) shield.append(crest);
+  hero.append(
+    shield,
+    element("p", "fp-club", club),
+    element("small", "fp-season-label", "Temporada"),
+    element("h1", "", String(year)),
+    element("p", "fp-intro", noClub
+      ? "Encontre um clube para começar sua carreira."
+      : "Pré-temporada: ajuste o elenco, o mercado e as finanças antes de começar."),
+  );
+  wrap.append(hero);
+
+  if (noClub) {
+    wrap.append(action("Vagas no mercado", "Veja as oportunidades disponíveis.", "▣", "fp-primary", () => ctx.go("market")));
+  } else {
+    const metrics = element("div", "fp-metrics");
+    for (const [label, value] of [["Elenco", ceara ? "28" : "—"], ["Força média", ceara ? "34" : "—"], ["Finanças", ceara ? "€ 13,9M" : "—"]]) {
+      const metric = element("div", "fp-panel");
+      metric.append(element("small", "", label), element("strong", "", value));
+      metrics.append(metric);
     }
-    section.querySelectorAll("[data-action]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const action = btn.dataset.action;
-        if (action === "roster") return ctx.go("roster");
-        if (action === "debut") return ctx.go("match");
-        fixture = action === "debut";
-        draw();
-        const heading = app.querySelector(".fp-match h2");
-        heading.tabIndex = -1;
-        heading.focus();
-      }),
+
+    const fixture = element("article", "fp-match fp-panel");
+    const date = element("div", "fp-date");
+    date.append(element("small", "", "Estreia"), element("strong", "", ceara ? "Dom., 10/01" : "A confirmar"));
+    const opponent = element("div", "fp-opponent");
+    const awayCrest = ceara && window.footCrest?.("Iguatu", 34);
+    if (awayCrest) opponent.append(awayCrest);
+    const description = element("div", "");
+    description.append(element("strong", "", ceara ? "Iguatu" : "Adversário"), element("small", "", ceara ? "Cearense" : "Amistoso"));
+    opponent.append(description);
+    const calendar = element("button", "fp-calendar", "▦");
+    calendar.type = "button";
+    calendar.setAttribute("aria-label", "Meus jogos");
+    calendar.onclick = () => ctx.go("games");
+    fixture.append(date, opponent, calendar);
+    wrap.append(metrics, fixture,
+      action("Ir direto para a estreia", "Abra a preparação da primeira partida.", "⚽", "fp-primary", () => ctx.go("match")),
+      action("Preparar o time", "Veja o elenco antes de entrar em campo.", "⚒", "fp-secondary", () => ctx.go("roster")),
     );
   }
-  draw();
+  root.append(wrap);
+  const nav = window.renderFootNav?.(ctx, "play");
+  if (nav) root.append(nav);
+  app.replaceChildren(root);
 };

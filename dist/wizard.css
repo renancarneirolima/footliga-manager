@@ -697,3 +697,23 @@ html:has(.flw)::-webkit-scrollbar {
 #app .flw[data-stage="3"] .w-enter {
   transform: none;
 }
+
+/* Keep the mobile header and stage-three control proportions aligned. */
+#app .flw .w-map summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#app .flw .w-map summary svg {
+  color: var(--accent);
+}
+#app .flw .w-help {
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+#app .flw .w-choice:has(input:disabled) {
+  color: var(--muted);
+  cursor: not-allowed;
+}
